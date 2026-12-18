@@ -1,0 +1,64 @@
+{
+    "name": "Freelancer Follow-Up Lines",
+    "description": "Short follow-up reminders for freelancers, shown on your new tab page. Day 2, Day 5 and Day 9 lines you can copy, edit and send after sending a quote.",
+    "author": "faasss",
+    "language": "en",
+    "keywords": [
+        "freelance",
+        "quotes",
+        "follow-up",
+        "clients",
+        "productivity",
+        "reminders"
+    ],
+    "quotes": [
+        {
+            "quote": "Day 2 check-in: \"Hi [name], just checking the quote for [project] landed safely. Happy to walk through any part of it.\"",
+            "author": ""
+        },
+        {
+            "quote": "Sent a quote two days ago? A one-line check-in beats waiting in silence.",
+            "author": ""
+        },
+        {
+            "quote": "\"Hi [name], no rush at all. If a smaller first step helps, I can split [project] into phases.\"",
+            "author": ""
+        },
+        {
+            "quote": "Day 5 follow-up: add one useful detail instead of asking \"any updates?\"",
+            "author": ""
+        },
+        {
+            "quote": "\"Hi [name], one thing I should have mentioned: [useful detail]. It is already included in the quote.\"",
+            "author": ""
+        },
+        {
+            "quote": "\"Hi [name], if timing is the issue, I can hold the same price until [date]. Just say the word.\"",
+            "author": ""
+        },
+        {
+            "quote": "Day 9 closing line: give an easy yes, a later date, or a clean no.",
+            "author": ""
+        },
+        {
+            "quote": "\"Hi [name], should I keep [project] on my list for this month, or park it for later?\"",
+            "author": ""
+        },
+        {
+            "quote": "\"Hi [name], I will close the loop on my side after today. Reply with a date if you want me to check back then.\"",
+            "author": ""
+        },
+        {
+            "quote": "A quote without a follow-up date is just a hope. Pick Day 2, Day 5 and Day 9 before you send it.",
+            "author": ""
+        },
+        {
+            "quote": "Short beats clever. One clear question gets more replies than three paragraphs.",
+            "author": ""
+        },
+        {
+            "quote": "Write the follow-up while the project is fresh in your head, not when you are already anxious about the silence.",
+            "author": ""
+        }
+    ]
+}
