@@ -1,4 +1,4 @@
-import fse from 'fs-extra';
+import fs from 'node:fs/promises';
 import crypto from 'crypto';
 import type { SimpleGit, DefaultLogFields, LogResult } from 'simple-git';
 
@@ -12,7 +12,7 @@ export interface GitTimestamps {
 }
 
 export async function computeFileHash(filePath: string): Promise<string> {
-  const content = await fse.readFile(filePath, 'utf8');
+  const content = await fs.readFile(filePath, 'utf8');
   return crypto.createHash('sha256').update(content).digest('hex').slice(0, 16);
 }
 

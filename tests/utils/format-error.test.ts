@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 
-import { formatValidationError } from '../../scripts/utils.js';
+import { formatValidationError } from '@/utils.js';
 
 describe('formatValidationError', () => {
   it('should format error with field name', () => {

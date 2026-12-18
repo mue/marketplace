@@ -1,7 +1,23 @@
 import crypto from 'crypto';
+import fs from 'node:fs/promises';
 
 import type { ItemData, FolderType, PhotoPackItem, QuotePackItem } from './types.js';
 import { ID_CONFIG, VALIDATION_CONFIG } from './config.js';
+
+export async function readJSON<T = unknown>(path: string): Promise<T> {
+  return JSON.parse(await fs.readFile(path, 'utf8')) as T;
+}
+
+export async function writeJSON(path: string, data: unknown, spaces?: number): Promise<void> {
+  await fs.writeFile(path, JSON.stringify(data, null, spaces) + '\n');
+}
+
+export function pathExists(path: string): Promise<boolean> {
+  return fs.access(path).then(
+    () => true,
+    () => false,
+  );
+}
 
 export interface Result<T, E = Error> {
   success: boolean;
@@ -129,6 +145,7 @@ export function validateItem(
 
   if (folder === 'quote_packs') {
     const quotes = (file as QuotePackItem).quotes;
+
     if (!Array.isArray(quotes) || quotes.length === 0) {
       return {
         success: false,

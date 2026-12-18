@@ -1,7 +1,7 @@
-import fse from 'fs-extra';
+import { readdirSync } from 'node:fs';
 import type { SimpleGit } from 'simple-git';
 
-import { generateStableHash } from '../utils.js';
+import { generateStableHash, readJSON } from '../utils.js';
 import type {
   FolderType,
   DataStructure,
@@ -18,8 +18,8 @@ export async function processCollections(
 ): Promise<Collections> {
   const collections: Collections = {};
 
-  for (const item of fse.readdirSync('./dist/collections')) {
-    const file = (await fse.readJSON(`./dist/collections/${item}`)) as CollectionFile;
+  for (const item of readdirSync('./dist/collections')) {
+    const file = await readJSON<CollectionFile>(`./dist/collections/${item}`);
 
     if (file.draft === true) continue;
 

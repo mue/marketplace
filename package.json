@@ -11,37 +11,27 @@
   "license": "MIT",
   "version": "1.0.0",
   "scripts": {
-    "build": "tsx scripts/bundle.ts",
-    "build:full": "tsx scripts/bundle.ts --full",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "pretty": "prettier . --write",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage"
+    "build": "bun scripts/bundle.ts",
+    "build:full": "bun scripts/bundle.ts --full",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "test:coverage": "bun test --coverage"
   },
   "dependencies": {
     "blurhash": "^2.0.5",
     "fast-average-color-node": "^3.2.0",
-    "fs-extra": "^11.3.4",
     "p-limit": "^7.3.0",
     "sharp": "^0.34.5",
     "simple-git": "^3.36.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.5",
-    "@eslint/js": "^10.0.1",
-    "@types/fs-extra": "^11.0.4",
-    "@types/node": "^25.6.0",
-    "@vitest/ui": "^4.1.5",
-    "eslint": "^10.2.1",
-    "eslint-config-prettier": "^10.1.8",
-    "globals": "^17.5.0",
-    "prettier": "^3.8.3",
-    "tsx": "^4.21.0",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.59.0",
-    "vitest": "^4.1.5"
+    "@types/bun": "^1.4.5",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000"
   }
 }

@@ -1,7 +1,7 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, spyOn, beforeEach } from 'bun:test';
 
-import { BuildCache } from '../../scripts/cache.js';
-import { CACHE_CONFIG } from '../../scripts/config.js';
+import { BuildCache } from '@/cache.js';
+import { CACHE_CONFIG } from '@/config.js';
 
 describe('BuildCache.get / set', () => {
   let cache: BuildCache;
@@ -73,7 +73,7 @@ describe('BuildCache.get / set', () => {
   });
 
   it('should return undefined for an expired entry', () => {
-    const dateSpy = vi.spyOn(Date, 'now');
+    const dateSpy = spyOn(Date, 'now');
 
     dateSpy.mockReturnValue(0);
     cache.set('photo_packs/nature', {
@@ -90,7 +90,7 @@ describe('BuildCache.get / set', () => {
   });
 
   it('should return the entry when it is just within the expiry window', () => {
-    const dateSpy = vi.spyOn(Date, 'now');
+    const dateSpy = spyOn(Date, 'now');
 
     dateSpy.mockReturnValue(0);
     cache.set('photo_packs/nature', {

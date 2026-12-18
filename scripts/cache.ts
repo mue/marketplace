@@ -1,7 +1,8 @@
-import fse from 'fs-extra';
 import crypto from 'crypto';
+import fs from 'node:fs/promises';
 
 import { CACHE_CONFIG } from './config.js';
+import { pathExists, readJSON, writeJSON } from './utils.js';
 
 export interface CacheEntry {
   created_at: string;
@@ -34,10 +35,10 @@ export class BuildCache {
 
   async load(): Promise<void> {
     try {
-      await fse.ensureDir(CACHE_CONFIG.CACHE_DIR);
+      await fs.mkdir(CACHE_CONFIG.CACHE_DIR, { recursive: true });
 
-      if (await fse.pathExists(this.cachePath)) {
-        const data = await fse.readJSON(this.cachePath);
+      if (await pathExists(this.cachePath)) {
+        const data = await readJSON<CacheStorage>(this.cachePath);
 
         if (data.version !== this.cache.version) {
           console.log('Cache version mismatch, invalidating cache');
@@ -56,8 +57,8 @@ export class BuildCache {
     try {
       this.cleanExpired();
 
-      await fse.ensureDir(CACHE_CONFIG.CACHE_DIR);
-      await fse.writeJSON(this.cachePath, this.cache, { spaces: 2 });
+      await fs.mkdir(CACHE_CONFIG.CACHE_DIR, { recursive: true });
+      await writeJSON(this.cachePath, this.cache, 2);
       console.log(`Saved build cache with ${Object.keys(this.cache.entries).length} entries`);
     } catch (error) {
       console.error('Failed to save cache:', error);

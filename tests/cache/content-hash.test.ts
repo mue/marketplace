@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 
-import { computeContentHash } from '../../scripts/cache.js';
+import { computeContentHash } from '@/cache.js';
 
 describe('computeContentHash', () => {
   it('should return a 64-character hex string', () => {

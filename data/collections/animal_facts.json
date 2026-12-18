@@ -1,7 +1,7 @@
 {
   "draft": true,
   "name": "Animal Facts",
-  "img": "",
+  "img": "https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1200&q=80",
   "description": "A collection of animal facts from Some Random API. Thank you, Telk.",
   "items": [
     "quote_packs/bird_facts",

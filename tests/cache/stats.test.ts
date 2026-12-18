@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, spyOn, beforeEach } from 'bun:test';
 
-import { BuildCache } from '../../scripts/cache.js';
+import { BuildCache } from '@/cache.js';
 
 describe('BuildCache.getStats', () => {
   let cache: BuildCache;
@@ -35,7 +35,7 @@ describe('BuildCache.getStats', () => {
   });
 
   it('should track oldest and newest entry timestamps', () => {
-    const dateSpy = vi.spyOn(Date, 'now');
+    const dateSpy = spyOn(Date, 'now');
 
     dateSpy.mockReturnValue(1000);
     cache.set('photo_packs/a', {
@@ -61,7 +61,7 @@ describe('BuildCache.getStats', () => {
   });
 
   it('should report the same value for oldest and newest when there is one entry', () => {
-    const dateSpy = vi.spyOn(Date, 'now').mockReturnValue(3000);
+    const dateSpy = spyOn(Date, 'now').mockReturnValue(3000);
     cache.set('photo_packs/a', {
       created_at: '2025-01-01T00:00:00Z',
       updated_at: '2025-01-01T00:00:00Z',

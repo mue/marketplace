@@ -1,4 +1,5 @@
-import fse from 'fs-extra';
+import fs from 'node:fs/promises';
+import { existsSync, readdirSync } from 'node:fs';
 import simpleGit from 'simple-git';
 import pLimit from 'p-limit';
 
@@ -22,6 +23,7 @@ import {
   buildSearchIndex,
   buildStats,
 } from './lib/output-writers.js';
+import { pathExists, readJSON, writeJSON } from './utils.js';
 
 // START
 const perfStart = Date.now();
@@ -32,16 +34,16 @@ const FULL_REBUILD = args.includes('--full');
 const CACHE_DIR = '.build-cache';
 const CACHE_FILE = `${CACHE_DIR}/build-cache.json`;
 
-await fse.ensureDir('dist');
-await fse.ensureDir(CACHE_DIR);
-await fse.copy('data', 'dist');
+await fs.mkdir('dist', { recursive: true });
+await fs.mkdir(CACHE_DIR, { recursive: true });
+await fs.cp('data', 'dist', { recursive: true });
 
 // LOAD CACHE
 let cache: BuildCacheData = { gitHistory: {}, colorCache: {}, photoBlurhashCache: {} };
 
-if (!FULL_REBUILD && (await fse.pathExists(CACHE_FILE))) {
+if (!FULL_REBUILD && (await pathExists(CACHE_FILE))) {
   try {
-    cache = await fse.readJSON(CACHE_FILE);
+    cache = await readJSON<BuildCacheData>(CACHE_FILE);
     cache.photoBlurhashCache ??= {};
     console.log(
       `Loaded cache: ${Object.keys(cache.gitHistory).length} git, ` +
@@ -81,9 +83,9 @@ const curators: Curators = {};
 // fetch history for updated_at, and to detect changes
 const allDataPaths: string[] = [];
 for (const folder of FOLDERS) {
-  if (!fse.existsSync(`./data/${folder}`)) continue;
+  if (!existsSync(`./data/${folder}`)) continue;
 
-  for (const item of fse.readdirSync(`./data/${folder}`)) {
+  for (const item of readdirSync(`./data/${folder}`)) {
     allDataPaths.push(`./data/${folder}/${item}`);
   }
 }
@@ -110,7 +112,7 @@ const collections = await processCollections(data, git, idRegistry);
 const idIndex: IdIndex = Object.fromEntries(idRegistry.hashes);
 
 // write outputs
-const packageJson = await fse.readJSON('./package.json');
+const packageJson = await readJSON<{ version: string }>('./package.json');
 const generatedAt = new Date().toISOString();
 const { version } = packageJson;
 
@@ -122,24 +124,21 @@ const allItems = [
 
 console.log('Writing outputs...');
 await Promise.all([
-  fse.writeJSON(
+  writeJSON(
     './dist/manifest.json',
     buildManifest(data, collections, curators, idIndex, version, generatedAt),
   ),
-  fse.writeJSON(
+  writeJSON(
     './dist/manifest-lite.json',
     buildManifestLite(allItems, collections, version, generatedAt),
   ),
-  fse.writeJSON('./dist/search-index.json', buildSearchIndex(allItems)),
-  fse.writeJSON(
-    './dist/stats.json',
-    buildStats(allItems, data, collections, curators, generatedAt),
-  ),
+  writeJSON('./dist/search-index.json', buildSearchIndex(allItems)),
+  writeJSON('./dist/stats.json', buildStats(allItems, data, collections, curators, generatedAt)),
 ]);
 console.log('Written manifest.json, manifest-lite.json, search-index.json, stats.json');
 
 // SET CACHE
-await fse.writeJSON(CACHE_FILE, cache, { spaces: 2 });
+await writeJSON(CACHE_FILE, cache, 2);
 console.log(
   `Saved cache: ${Object.keys(cache.gitHistory).length} git, ` +
     `${Object.keys(cache.colorCache).length} color entries`,

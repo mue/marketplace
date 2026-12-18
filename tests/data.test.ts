@@ -1,0 +1,115 @@
+import { describe, it, expect } from 'bun:test';
+
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { generateStableHash, validateItem, formatValidationError } from '@/utils.js';
+import type { CollectionFile, FolderType, ItemData } from '@/types.js';
+
+// checks the real marketplace content in data/, so a broken pack fails CI before it ships
+const DATA_DIR = path.join(import.meta.dir, '..', 'data');
+const FOLDERS: FolderType[] = ['preset_settings', 'photo_packs', 'quote_packs'];
+
+function readDir<T>(folder: string): Array<{ name: string; file: T }> {
+  return readdirSync(path.join(DATA_DIR, folder)).map((entry) => ({
+    name: entry.replace(/\.json$/, ''),
+    file: JSON.parse(readFileSync(path.join(DATA_DIR, folder, entry), 'utf8')) as T,
+  }));
+}
+
+const items = FOLDERS.flatMap((folder) =>
+  readDir<ItemData>(folder).map(({ name, file }) => ({ folder, name, file })),
+);
+const published = items.filter((i) => i.file.draft !== true);
+const collections = readDir<CollectionFile>('collections');
+
+describe('marketplace data', () => {
+  it('should only contain .json files', () => {
+    for (const folder of [...FOLDERS, 'collections']) {
+      for (const entry of readdirSync(path.join(DATA_DIR, folder))) {
+        expect(entry).toEndWith('.json');
+      }
+    }
+  });
+
+  it('should contain published items', () => {
+    expect(published.length).toBeGreaterThan(0);
+  });
+
+  describe.each(published.map((i) => [`${i.folder}/${i.name}`, i] as const))('%s', (path, item) => {
+    it('should pass validation', () => {
+      const result = validateItem(item.file, item.folder, path);
+      expect(result.success ? 'valid' : formatValidationError(result.error!)).toBe('valid');
+    });
+
+    it('should use valid http(s) URLs', () => {
+      const urls: string[] = [];
+      if (item.file.icon_url) urls.push(item.file.icon_url);
+      if (item.folder === 'photo_packs') {
+        for (const photo of (item.file as { photos: unknown[] }).photos) {
+          urls.push(
+            typeof photo === 'string' ? photo : (photo as { url: { default: string } }).url.default,
+          );
+        }
+      }
+
+      for (const url of urls) {
+        expect(url).toMatch(/^https?:\/\//);
+        expect(() => new URL(url)).not.toThrow();
+      }
+    });
+  });
+
+  it('should give every item and collection a unique id', () => {
+    const seen = new Map<string, string>();
+    const ids = [
+      ...published.map((i) => [`${i.folder}/${i.name}`, i.file.author] as const),
+      ...collections
+        .filter((c) => c.file.draft !== true)
+        .map((c) => [`collections/${c.name}`, 'marketplace'] as const),
+    ];
+
+    for (const [canonicalPath, author] of ids) {
+      const hash = generateStableHash(canonicalPath, author);
+      expect(seen.get(hash) ?? canonicalPath).toBe(canonicalPath);
+      seen.set(hash, canonicalPath);
+    }
+  });
+});
+
+describe('marketplace collections', () => {
+  const publishedPaths = new Set(published.map((i) => `${i.folder}/${i.name}`));
+
+  describe.each(
+    collections.filter((c) => c.file.draft !== true).map((c) => [c.name, c.file] as const),
+  )('%s', (_name, file) => {
+    it('should have a name, description and image', () => {
+      expect(file.name).toBeTruthy();
+      expect(file.description).toBeTruthy();
+      expect(file.img).toMatch(/^https?:\/\//);
+    });
+
+    it('should only list published items', () => {
+      for (const entry of file.items ?? []) {
+        expect(publishedPaths.has(entry) ? entry : `${entry} (missing or draft)`).toBe(entry);
+      }
+    });
+
+    it('should have a news link if it is a news collection', () => {
+      if (file.news) expect(file.news_link).toMatch(/^https?:\/\//);
+    });
+  });
+});
+
+describe('featured.json', () => {
+  it('should have the fields the extension shows', () => {
+    const featured = JSON.parse(readFileSync(path.join(DATA_DIR, 'featured.json'), 'utf8'));
+
+    for (const key of ['title', 'name', 'buttonText', 'buttonLink', 'colour']) {
+      expect(featured[key]).toBeString();
+    }
+
+    expect(featured.buttonLink).toMatch(/^https?:\/\//);
+    expect(featured.colour).toMatch(/^#[0-9a-f]{6}$/i);
+  });
+});

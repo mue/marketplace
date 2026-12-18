@@ -1,29 +1,22 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import fse from 'fs-extra';
+import { describe, it, expect, spyOn, beforeEach, afterEach, mock } from 'bun:test';
+import fs from 'node:fs/promises';
 
-import { BuildCache } from '../../scripts/cache.js';
-import { CACHE_CONFIG } from '../../scripts/config.js';
-
-vi.mock('fs-extra', () => ({
-  default: {
-    ensureDir: vi.fn().mockResolvedValue(undefined),
-    pathExists: vi.fn().mockResolvedValue(false),
-    readJSON: vi.fn(),
-    writeJSON: vi.fn().mockResolvedValue(undefined),
-  },
-}));
-
-const mockedFse = vi.mocked(fse);
+import { BuildCache } from '@/cache.js';
+import { CACHE_CONFIG } from '@/config.js';
 
 describe('BuildCache.save', () => {
   let cache: BuildCache;
 
   beforeEach(() => {
-    vi.resetAllMocks();
-    mockedFse.ensureDir = vi.fn().mockResolvedValue(undefined);
-    mockedFse.pathExists = vi.fn().mockResolvedValue(false);
-    mockedFse.writeJSON = vi.fn().mockResolvedValue(undefined);
+    spyOn(fs, 'mkdir').mockResolvedValue(undefined);
+    spyOn(fs, 'access').mockRejectedValue(new Error('ENOENT'));
+    spyOn(fs, 'readFile').mockResolvedValue('');
+    spyOn(fs, 'writeFile').mockResolvedValue(undefined);
     cache = new BuildCache('1.0.0');
+  });
+
+  afterEach(() => {
+    mock.restore();
   });
 
   it('should write the cache to disk', async () => {
@@ -36,13 +29,14 @@ describe('BuildCache.save', () => {
 
     await cache.save();
 
-    expect(mockedFse.writeJSON).toHaveBeenCalledOnce();
-    const [, written] = (mockedFse.writeJSON as ReturnType<typeof vi.fn>).mock.calls[0];
+    expect(fs.writeFile).toHaveBeenCalledTimes(1);
+    const [, json] = (fs.writeFile as unknown as ReturnType<typeof mock>).mock.calls[0];
+    const written = JSON.parse(json);
     expect(written.entries['photo_packs/nature']).toBeDefined();
   });
 
   it('should purge expired entries before writing', async () => {
-    const dateSpy = vi.spyOn(Date, 'now');
+    const dateSpy = spyOn(Date, 'now');
 
     dateSpy.mockReturnValue(0);
     cache.set('photo_packs/old', {
@@ -62,7 +56,8 @@ describe('BuildCache.save', () => {
 
     await cache.save();
 
-    const [, written] = (mockedFse.writeJSON as ReturnType<typeof vi.fn>).mock.calls[0];
+    const [, json] = (fs.writeFile as unknown as ReturnType<typeof mock>).mock.calls[0];
+    const written = JSON.parse(json);
     expect(written.entries['photo_packs/old']).toBeUndefined();
     expect(written.entries['photo_packs/new']).toBeDefined();
 
@@ -70,8 +65,8 @@ describe('BuildCache.save', () => {
   });
 
   it('should handle write failures gracefully', async () => {
-    mockedFse.writeJSON = vi.fn().mockRejectedValue(new Error('Disk full'));
+    spyOn(fs, 'writeFile').mockRejectedValue(new Error('Disk full'));
 
-    await expect(cache.save()).resolves.not.toThrow();
+    expect(await cache.save()).toBeUndefined();
   });
 });

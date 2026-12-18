@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 
-import { generateStableHash, generateSlug, generateSearchText } from '../scripts/utils.js';
-import type { PhotoPackItem, QuotePackItem } from '../scripts/types.js';
+import { generateStableHash, generateSlug, generateSearchText } from '@/utils.js';
+import type { PhotoPackItem, QuotePackItem } from '@/types.js';
 
 describe('Integration Tests', () => {
   describe('Full Photo Pack Processing', () => {

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 
 import {
   VALIDATION_CONFIG,
@@ -7,7 +7,7 @@ import {
   CACHE_CONFIG,
   OUTPUT_CONFIG,
   REPO_CONFIG,
-} from '../scripts/config.js';
+} from '@/config.js';
 
 describe('VALIDATION_CONFIG', () => {
   it('should have correct required fields for photo_packs', () => {

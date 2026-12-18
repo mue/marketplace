@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 
-import { validateItem } from '../../scripts/utils.js';
-import type { PhotoPackItem, QuotePackItem, PresetSettingsItem } from '../../scripts/types.js';
+import { validateItem } from '@/utils.js';
+import type { PhotoPackItem, QuotePackItem, PresetSettingsItem } from '@/types.js';
 
 // photo packs
 describe('validateItem: photo_packs', () => {
@@ -53,7 +53,9 @@ describe('validateItem: photo_packs', () => {
       icon_url: 'http://example.com/icon.png',
       photos: ['photo1.jpg'],
     } as PhotoPackItem;
+
     const result = validateItem(item, 'photo_packs', 'photo_packs/nature');
+
     expect(result.success).toBe(false);
     expect(result.error?.field).toBe('author');
   });
@@ -65,7 +67,9 @@ describe('validateItem: photo_packs', () => {
       author: 'john_doe',
       photos: ['photo1.jpg'],
     } as PhotoPackItem;
+
     const result = validateItem(item, 'photo_packs', 'photo_packs/nature');
+
     expect(result.success).toBe(false);
     expect(result.error?.field).toBe('icon_url');
   });
@@ -77,9 +81,27 @@ describe('validateItem: photo_packs', () => {
       author: 'john_doe',
       icon_url: 'http://example.com/icon.png',
     } as PhotoPackItem;
+
     const result = validateItem(item, 'photo_packs', 'photo_packs/nature');
+
     expect(result.success).toBe(false);
     expect(result.error?.field).toBe('photos');
+  });
+
+  it('should fail if photos is not an array', () => {
+    const item = {
+      name: 'Nature Photos',
+      description: 'Beautiful landscapes',
+      author: 'john_doe',
+      icon_url: 'http://example.com/icon.png',
+      photos: 'http://example.com/photo.png',
+    } as unknown as PhotoPackItem;
+
+    const result = validateItem(item, 'photo_packs', 'photo_packs/nature');
+
+    expect(result.success).toBe(false);
+    expect(result.error?.field).toBe('photos');
+    expect(result.error?.message).toBe('Missing required field "photos"');
   });
 
   it('should fail if photos array is empty (non-api pack)', () => {
@@ -90,7 +112,9 @@ describe('validateItem: photo_packs', () => {
       icon_url: 'http://example.com/icon.png',
       photos: [],
     };
+
     const result = validateItem(item, 'photo_packs', 'photo_packs/nature');
+
     expect(result.success).toBe(false);
     expect(result.error?.field).toBe('photos');
     expect(result.error?.message).toContain('at least one photo');

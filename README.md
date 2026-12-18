@@ -23,9 +23,16 @@ bun test
 # Run tests in watch mode
 bun run test:watch
 
-# Run tests with UI
-bun run test:ui
-
 # Run tests with coverage
 bun run test:coverage
+```
+
+### Linting and formatting
+
+```bash
+# Lint with oxlint
+bun run lint
+
+# Format with oxfmt
+bun run format
 ```

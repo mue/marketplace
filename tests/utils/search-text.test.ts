@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 
-import { generateSearchText } from '../../scripts/utils.js';
-import type { PhotoPackItem } from '../../scripts/types.js';
+import { generateSearchText } from '@/utils.js';
+import type { PhotoPackItem } from '@/types.js';
 
 const baseItem: PhotoPackItem = {
   name: 'Photos',

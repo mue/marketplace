@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 
-import { generateStableHash } from '../../scripts/utils.js';
-import { ID_CONFIG } from '../../scripts/config.js';
+import { generateStableHash } from '@/utils.js';
+import { ID_CONFIG } from '@/config.js';
 
 describe('generateStableHash', () => {
   it('should generate a hash of the configured length', () => {

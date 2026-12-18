@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'bun:test';
 
-import { generateSlug } from '../../scripts/utils.js';
+import { generateSlug } from '@/utils.js';
 
 describe('generateSlug', () => {
   it('should convert name to lowercase', () => {

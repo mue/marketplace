@@ -16,8 +16,11 @@
     "noFallthroughCasesInSwitch": true,
     "outDir": "./dist",
     "rootDir": ".",
-    "types": ["node"]
+    "types": ["bun"],
+    "paths": {
+      "@/*": ["./scripts/*"]
+    }
   },
-  "include": ["scripts/**/*"],
+  "include": ["scripts/**/*", "tests/**/*"],
   "exclude": ["node_modules", "dist"]
 }

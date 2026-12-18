@@ -1,31 +1,25 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import fse from 'fs-extra';
+import { describe, it, expect, spyOn, beforeEach, afterEach, mock } from 'bun:test';
+import fs from 'node:fs/promises';
 
-import { BuildCache } from '../../scripts/cache.js';
-
-vi.mock('fs-extra', () => ({
-  default: {
-    ensureDir: vi.fn().mockResolvedValue(undefined),
-    pathExists: vi.fn().mockResolvedValue(false),
-    readJSON: vi.fn(),
-    writeJSON: vi.fn().mockResolvedValue(undefined),
-  },
-}));
-
-const mockedFse = vi.mocked(fse);
+import { BuildCache } from '@/cache.js';
 
 describe('BuildCache.load', () => {
   let cache: BuildCache;
 
   beforeEach(() => {
-    vi.resetAllMocks();
-    mockedFse.ensureDir = vi.fn().mockResolvedValue(undefined);
-    mockedFse.writeJSON = vi.fn().mockResolvedValue(undefined);
+    spyOn(fs, 'mkdir').mockResolvedValue(undefined);
+    spyOn(fs, 'access').mockRejectedValue(new Error('ENOENT'));
+    spyOn(fs, 'readFile').mockResolvedValue('');
+    spyOn(fs, 'writeFile').mockResolvedValue(undefined);
     cache = new BuildCache('1.0.0');
   });
 
+  afterEach(() => {
+    mock.restore();
+  });
+
   it('should start with an empty cache when no file exists', async () => {
-    mockedFse.pathExists = vi.fn().mockResolvedValue(false);
+    spyOn(fs, 'access').mockRejectedValue(new Error('ENOENT'));
 
     await cache.load();
 
@@ -34,18 +28,20 @@ describe('BuildCache.load', () => {
 
   it('should load entries from an existing cache file', async () => {
     const now = Date.now();
-    mockedFse.pathExists = vi.fn().mockResolvedValue(true);
-    mockedFse.readJSON = vi.fn().mockResolvedValue({
-      version: '1.0.0',
-      entries: {
-        'photo_packs/nature': {
-          created_at: '2025-01-01T00:00:00Z',
-          updated_at: '2025-01-01T00:00:00Z',
-          contentHash: 'abc123',
-          cachedAt: now,
+    spyOn(fs, 'access').mockResolvedValue(undefined);
+    spyOn(fs, 'readFile').mockResolvedValue(
+      JSON.stringify({
+        version: '1.0.0',
+        entries: {
+          'photo_packs/nature': {
+            created_at: '2025-01-01T00:00:00Z',
+            updated_at: '2025-01-01T00:00:00Z',
+            contentHash: 'abc123',
+            cachedAt: now,
+          },
         },
-      },
-    });
+      }),
+    );
 
     await cache.load();
 
@@ -54,18 +50,20 @@ describe('BuildCache.load', () => {
   });
 
   it('should invalidate the cache when the version does not match', async () => {
-    mockedFse.pathExists = vi.fn().mockResolvedValue(true);
-    mockedFse.readJSON = vi.fn().mockResolvedValue({
-      version: '0.9.0',
-      entries: {
-        'photo_packs/nature': {
-          created_at: '2025-01-01T00:00:00Z',
-          updated_at: '2025-01-01T00:00:00Z',
-          contentHash: 'abc123',
-          cachedAt: Date.now(),
+    spyOn(fs, 'access').mockResolvedValue(undefined);
+    spyOn(fs, 'readFile').mockResolvedValue(
+      JSON.stringify({
+        version: '0.9.0',
+        entries: {
+          'photo_packs/nature': {
+            created_at: '2025-01-01T00:00:00Z',
+            updated_at: '2025-01-01T00:00:00Z',
+            contentHash: 'abc123',
+            cachedAt: Date.now(),
+          },
         },
-      },
-    });
+      }),
+    );
 
     await cache.load();
 
@@ -73,10 +71,10 @@ describe('BuildCache.load', () => {
   });
 
   it('should handle a corrupted cache file gracefully', async () => {
-    mockedFse.pathExists = vi.fn().mockResolvedValue(true);
-    mockedFse.readJSON = vi.fn().mockRejectedValue(new Error('JSON parse error'));
+    spyOn(fs, 'access').mockResolvedValue(undefined);
+    spyOn(fs, 'readFile').mockResolvedValue('{ not json');
 
-    await expect(cache.load()).resolves.not.toThrow();
+    expect(await cache.load()).toBeUndefined();
     expect(cache.getStats().totalEntries).toBe(0);
   });
 });

@@ -1,6 +1,13 @@
-import fse from 'fs-extra';
+import { existsSync, readdirSync } from 'node:fs';
 
-import { validateItem, generateStableHash, generateSlug, generateSearchText } from '../utils.js';
+import {
+  validateItem,
+  generateStableHash,
+  generateSlug,
+  generateSearchText,
+  readJSON,
+  writeJSON,
+} from '../utils.js';
 
 import { extractIconColour, attachPhotoBlurhashes } from './image-processing.js';
 import type {
@@ -38,7 +45,7 @@ export async function processItem(
   ctx: ItemProcessorContext,
 ): Promise<ProcessedItem | null> {
   const path = `./data/${folder}/${item}`;
-  const file = (await fse.readJSON(path)) as ItemData;
+  const file = await readJSON<ItemData>(path);
 
   if (file.draft === true) return null;
 
@@ -112,7 +119,7 @@ export async function processItem(
   file.id = stableHash;
   file.canonical_path = canonicalPath;
 
-  await fse.writeJSON(`./dist/${folder}/${item}`, file);
+  await writeJSON(`./dist/${folder}/${item}`, file);
 
   const summary: ExtendedItemSummary = {
     name,
@@ -156,11 +163,11 @@ export async function processFolder(
   limit: Limiter,
 ): Promise<Array<ProcessedItem | null>> {
   const categories = `./data/${folder}`;
-  if (!fse.existsSync(categories)) {
+  if (!existsSync(categories)) {
     return [];
   }
 
-  const items = fse.readdirSync(categories);
+  const items = readdirSync(categories);
   console.log(`Processing ${items.length} items in ${folder}...`);
 
   const results = await Promise.all(
