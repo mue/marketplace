@@ -5,7 +5,7 @@
   "screenshot_url": "https://i.imgur.com/ebIIsCg.jpeg",
   "type": "photos",
   "verified": false,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "eartharoid",
   "photos": [
     {
@@ -187,24 +187,21 @@
       "photographer": "Pierre Bamin (Unsplash)",
       "location": null,
       "url": {
-        "default": "https://images.unsplash.com/photo-1585778037214-17832ef06aff?fit=crop&w=1920",
-        "webp": "https://images.unsplash.com/photo-1585778037214-17832ef06aff?auto=format&fit=crop&w=1920"
+        "default": "https://images.unsplash.com/photo-1585778037214-17832ef06aff?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Jonatan Pie (Unsplash)",
       "location": "Iceland",
       "url": {
-        "default": "https://images.unsplash.com/photo-1484312152213-d713e8b7c053?fit=crop&w=1920",
-        "webp": "https://images.unsplash.com/photo-1484312152213-d713e8b7c053?auto=format&fit=crop&w=1920"
+        "default": "https://images.unsplash.com/photo-1484312152213-d713e8b7c053?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Jordan Irving (Unsplash)",
       "location": "Talisker, Skye, Scotland",
       "url": {
-        "default": "https://images.unsplash.com/photo-1578427832573-a23c33775859?fit=crop&w=1920",
-        "webp": "https://images.unsplash.com/photo-1578427832573-a23c33775859?auto=format&fit=crop&w=1920"
+        "default": "https://images.unsplash.com/photo-1578427832573-a23c33775859?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
@@ -225,16 +222,14 @@
       "photographer": "Simon Berger (Unsplash)",
       "location": null,
       "url": {
-        "default": "https://images.unsplash.com/photo-1516179993453-2fa0b77c8d69?fit=crop&w=1920",
-        "webp": "https://images.unsplash.com/photo-1516179993453-2fa0b77c8d69?auto=format&fit=crop&w=1920"
+        "default": "https://images.unsplash.com/photo-1516179993453-2fa0b77c8d69?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Sergey Pesterev (Unsplash)",
       "location": null,
       "url": {
-        "default": "https://images.unsplash.com/photo-1552575358-c91311522b16?fit=crop&w=1920",
-        "webp": "https://images.unsplash.com/photo-1552575358-c91311522b16?auto=format&fit=crop&w=1920"
+        "default": "https://images.unsplash.com/photo-1552575358-c91311522b16?auto=format&fit=crop&w=1920&q=80"
       }
     }
   ],
