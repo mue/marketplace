@@ -3,75 +3,76 @@
   "description": "A selection of photos of Los Angeles.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1560164208-18ca18e7637e?auto=format&fit=crop&w=1480&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["los angeles", "la", "california", "usa", "city", "hollywood"],
   "photos": [
     {
       "photographer": "Cedric Letsch",
-      "location": "Los Angeles",
+      "location": "Los Angeles, USA",
       "url": {
         "default": "https://images.unsplash.com/flagged/photo-1575555201693-7cd442b8023f?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Sterling Davis",
-      "location": "Lincoln Heights, Los Angeles",
+      "location": "Lincoln Heights, Los Angeles, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1515896769750-31548aa180ed?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Jake Blucker",
-      "location": "Hollywood, Los Angeles",
+      "location": "Hollywood, Los Angeles, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1580655653885-65763b2597d0?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Henning Witzel",
-      "location": "Griffith Observatory, Los Angeles",
+      "location": "Griffith Observatory, Los Angeles, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Olenka Kotyk",
-      "location": "Los Angeles",
+      "location": "Los Angeles, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1429554429301-1c7d5ae2d42e?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Venti Views",
-      "location": "Los Angeles",
+      "location": "Los Angeles, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1597982087634-9884f03198ce?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Izayah Ramos",
-      "location": "Hollywood Sign, Los Angeles",
+      "location": "Hollywood Sign, Los Angeles, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1534190760961-74e8c1c5c3da?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Roberto Nickson",
-      "location": "Manhattan Beach, Los Angeles",
+      "location": "Manhattan Beach, Los Angeles, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1563503136947-cc262fa1e423?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Dillon Shook",
-      "location": "Los Angeles, United States",
+      "location": "Los Angeles, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1518540329668-417feba873ef?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Gerson Repreza",
-      "location": "Santa Monica, Los Angeles",
+      "location": "Santa Monica, Los Angeles, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1523430410476-0185cb1f6ff9?auto=format&fit=crop&w=1920&q=80"
       }

@@ -2,8 +2,9 @@
   "name": "RooRay's Settings",
   "description": "A preset of settings that keeps a lot of good mue features while still being clean and uncluttered. Now updated for Mue 7.0!",
   "type": "settings",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "RooRay",
+  "keywords": ["preset", "settings", "clean", "minimal", "layout"],
   "icon_url": "https://i.imgur.com/pPGz0zv.png",
   "screenshot_url": "https://i.imgur.com/QEBwd8I.png",
   "settings": {

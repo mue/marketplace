@@ -2,8 +2,16 @@
   "name": "Boundary Mantras",
   "description": "A collection of mantras to help you set and maintain healthy boundaries in your relationships and daily life.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "David Ralph",
+  "keywords": [
+    "mantras",
+    "boundaries",
+    "relationships",
+    "self-care",
+    "mental health",
+    "affirmations"
+  ],
   "quotes": [
     {
       "quote": "I am worthy of self-care.",

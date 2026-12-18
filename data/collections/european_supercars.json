@@ -1,6 +1,6 @@
 {
   "name": "European Supercars",
-  "img": "https://www.motorsportjobs.com/sites/default/files/styles/company_profile_cover_crop/public/xx_mj_banner_s.jpg?itok=8sAJ6jMs",
+  "img": "https://images.unsplash.com/photo-1617814086906-d847a8bc6fca?auto=format&fit=crop&w=1200&q=80",
   "description": "A Collection of hand picked European supercar photos.",
   "items": ["photo_packs/lamborghini", "photo_packs/porsche", "photo_packs/ferrari"]
 }

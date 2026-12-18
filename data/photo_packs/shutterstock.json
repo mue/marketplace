@@ -3,10 +3,10 @@
   "display_name": "Shutterstock Photos",
   "type": "photos",
   "description": "Premium stock photos from Shutterstock. Requires a paid API key and subscription. Access to over 400 million high-quality images, vectors, and illustrations.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "The Mue Authors",
-  "icon_url": "https://cdn-icons-png.flaticon.com/512/174/174868.png",
-  "screenshot_url": "https://cdn-icons-png.flaticon.com/512/174/174868.png",
+  "icon_url": "https://cdn.muetab.com/misc/shutterstock.png",
+  "screenshot_url": "https://cdn.muetab.com/misc/shutterstock.png",
 
   "api_enabled": true,
   "api_provider": "shutterstock",

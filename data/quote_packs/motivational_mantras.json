@@ -2,8 +2,9 @@
   "name": "Motivational Mantras",
   "description": "A collection of short, powerful mantras to boost your motivation and focus. Perfect for a quick mental reset during the day.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "David Ralph",
+  "keywords": ["mantras", "motivation", "focus", "affirmations", "productivity", "positivity"],
   "quotes": [
     {
       "quote": "Mistakes are an opportunity to grow.",
@@ -18,7 +19,7 @@
       "author": ""
     },
     {
-      "quote": "If what I’m doing isn’t working, then what I’m doing has to change.",
+      "quote": "If what I'm doing isn't working, then what I'm doing has to change.",
       "author": ""
     },
     {
@@ -34,7 +35,7 @@
       "author": ""
     },
     {
-      "quote": "Whatever happens, I’ll handle it.",
+      "quote": "Whatever happens, I'll handle it.",
       "author": ""
     },
     {
@@ -46,7 +47,7 @@
       "author": ""
     },
     {
-      "quote": "Where there’s a will, there’s a way.",
+      "quote": "Where there's a will, there's a way.",
       "author": ""
     },
     {
@@ -62,11 +63,11 @@
       "author": ""
     },
     {
-      "quote": "Let’s make better mistakes tomorrow.",
+      "quote": "Let's make better mistakes tomorrow.",
       "author": ""
     },
     {
-      "quote": "Limits exist only in my mind",
+      "quote": "Limits exist only in my mind.",
       "author": ""
     },
     {
@@ -74,15 +75,15 @@
       "author": ""
     },
     {
-      "quote": "I will achieve great things through small steps",
+      "quote": "I will achieve great things through small steps.",
       "author": ""
     },
     {
-      "quote": "Every mistake is an opportunity for growth",
+      "quote": "Every mistake is an opportunity for growth.",
       "author": ""
     },
     {
-      "quote": "I’m willing to put in the work to make my dreams a reality",
+      "quote": "I'm willing to put in the work to make my dreams a reality.",
       "author": ""
     }
   ]

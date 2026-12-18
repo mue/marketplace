@@ -3,12 +3,13 @@
   "description": "A selection of photos of Paris.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1558260675-24a11c9cd919?auto=format&fit=crop&w=1160&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["paris", "france", "eiffel tower", "city", "travel", "europe"],
   "photos": [
     {
       "photographer": "Chris Karidis",
-      "location": "Eiffel Tower, Paris",
+      "location": "Eiffel Tower, Paris, France",
       "url": {
         "default": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1920&q=80"
       }
@@ -43,14 +44,14 @@
     },
     {
       "photographer": "Marloes Hilckmann",
-      "location": "Montmartre, Paris",
+      "location": "Montmartre, Paris, France",
       "url": {
         "default": "https://images.unsplash.com/photo-1585944285854-d06c019aaca3?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Joe deSousa",
-      "location": "Saint-Germain-l'Auxerrois, Paris, Île-de-France, France",
+      "location": "Saint-Germain-l'Auxerrois, Paris, France",
       "url": {
         "default": "https://images.unsplash.com/photo-1504896287989-ff1fbde00199?auto=format&fit=crop&w=1920&q=80"
       }

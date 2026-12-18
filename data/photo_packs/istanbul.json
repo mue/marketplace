@@ -3,75 +3,76 @@
   "description": "A selection of photos of Istanbul.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1612293509840-afb0f18d417b?auto=format&fit=crop&w=1100&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["istanbul", "turkey", "city", "travel", "architecture", "mosques"],
   "photos": [
     {
       "photographer": "Anna Berdnik",
-      "location": "Istanbul",
+      "location": "Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Osman Köycü",
-      "location": "15 Temmuz Şehitler Köprüsü, Istanbul",
+      "location": "15 Temmuz Şehitler Köprüsü, Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1518084823714-2f59a7315a39?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Engin Yapici",
-      "location": "Istanbul",
+      "location": "Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1589561454226-796a8aa89b05?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Adli Wahid",
-      "location": "The Blue Mosque, Istanbul",
+      "location": "The Blue Mosque, Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ibrahim Uzun",
-      "location": "Kız Kulesi, Salacak, Üsküdar/İstanbul, Türkiye",
+      "location": "Kız Kulesi, Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1636537511494-c3e558e0702b?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ibrahim Uzun",
-      "location": "İstanbul, Türkiye",
+      "location": "Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1623439844752-524658b16ce6?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Celal Erdogdu",
-      "location": "Yavuz Sultan Selim Bridge, Istanbul",
+      "location": "Yavuz Sultan Selim Bridge, Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1544804529-2909bc52578f?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Osman Köycü",
-      "location": "Bereketzade, Galata Kulesi, Beyoğlu/İstanbul",
+      "location": "Galata Kulesi, Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1582631608254-f75fdf938e19?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Lewis J Goetz",
-      "location": "Hagia Sophia, İstanbul,",
+      "location": "Hagia Sophia, Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1623621534850-d325a1980c7e?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Osman Köycü",
-      "location": "İstanbul",
+      "location": "Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1582631313764-62141d98b4bb?auto=format&fit=crop&w=1920&q=80"
       }

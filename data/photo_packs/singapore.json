@@ -3,8 +3,9 @@
   "description": "A selection of photos of Singapore.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1600468636011-c75ae69b7fcb?auto=format&fit=crop&w=762&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["singapore", "marina bay", "city", "skyline", "asia", "travel"],
   "photos": [
     {
       "photographer": "Mike Enerio",
@@ -64,7 +65,7 @@
     },
     {
       "photographer": "Jay Ang",
-      "location": "Singapore Iconic Merlion, Singapore",
+      "location": "Merlion, Singapore",
       "url": {
         "default": "https://images.unsplash.com/photo-1552790920-0ba96dc99d01?auto=format&fit=crop&w=1920&q=80"
       }

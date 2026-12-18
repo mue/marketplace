@@ -2,11 +2,12 @@
   "name": "Mustafa Kemal Atatürk Quotes",
   "description": "Inspiring and thought-provoking quotes from the founder of the Turkish Republic, Mustafa Kemal Atatürk.",
   "type": "quotes",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Kağan Can Şit",
-  "icon_url": "https://images.unsplash.com/photo-1633306652208-c6187b1c5201?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  "screenshot_url": "https://images.unsplash.com/photo-1633306652208-c6187b1c5201?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  "icon_url": "https://images.unsplash.com/photo-1633306652208-c6187b1c5201?auto=format&fit=crop&w=2080&q=80",
+  "screenshot_url": "https://images.unsplash.com/photo-1633306652208-c6187b1c5201?auto=format&fit=crop&w=2080&q=80",
   "language": "tr",
+  "keywords": ["atatürk", "ataturk", "turkey", "history", "leadership", "inspirational"],
   "quotes": [
     {
       "quote": "Yurtta sulh, cihanda sulh.",

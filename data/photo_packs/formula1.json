@@ -1,23 +1,24 @@
 {
   "name": "Formula 1",
   "description": "F1 photos.",
-  "icon_url": "https://i.imgur.com/gCMuzfv.png",
-  "screenshot_url": "https://i.imgur.com/1CU7X3Z.png",
+  "icon_url": "https://images.unsplash.com/photo-1780171218870-55320eb2eac0?auto=format&fit=crop&w=1200&q=80",
+  "screenshot_url": "https://images.unsplash.com/photo-1742744652734-d5ec6598b5da?auto=format&fit=crop&w=1200&q=80",
   "type": "photos",
   "verified": false,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Ünal",
+  "keywords": ["formula 1", "f1", "motorsport", "racing", "cars"],
   "photos": [
     {
       "photographer": "Unknown",
-      "location": "Silverstone,UK",
+      "location": "Silverstone, UK",
       "url": {
         "default": "https://i.imgur.com/eBYEaD8.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "Monza,Italy",
+      "location": "Monza, Italy",
       "url": {
         "default": "https://i.imgur.com/zgUJZbb.jpeg"
       }
@@ -45,14 +46,14 @@
     },
     {
       "photographer": "Unknown",
-      "location": "Bakü,Azerbaijan",
+      "location": "Baku, Azerbaijan",
       "url": {
         "default": "https://i.imgur.com/tN8EMFu.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "La Castellet,France",
+      "location": "Le Castellet, France",
       "url": {
         "default": "https://i.imgur.com/3KE6jp8.jpeg"
       }
@@ -66,21 +67,21 @@
     },
     {
       "photographer": "Unknown",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://i.imgur.com/oBgVTpM.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "Silverstone,UK",
+      "location": "Silverstone, UK",
       "url": {
         "default": "https://i.imgur.com/ghJeKCp.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "Suzuka,Japan",
+      "location": "Suzuka, Japan",
       "url": {
         "default": "https://i.imgur.com/Uv7Cio2.jpeg"
       }
@@ -101,7 +102,7 @@
     },
     {
       "photographer": "Unknown",
-      "location": "İstanbul,Turkey",
+      "location": "Istanbul, Turkey",
       "url": {
         "default": "https://i.imgur.com/rxUnnNo.jpeg"
       }
@@ -115,56 +116,56 @@
     },
     {
       "photographer": "Unknown",
-      "location": "Bakü,Azerbaijan",
+      "location": "Baku, Azerbaijan",
       "url": {
         "default": "https://i.imgur.com/KVmpNQG.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "La Castellet,France",
+      "location": "Le Castellet, France",
       "url": {
         "default": "https://i.imgur.com/p6ATcrM.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "Hungaroring,Hungary",
+      "location": "Hungaroring, Hungary",
       "url": {
         "default": "https://i.imgur.com/MSlijKB.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "Sochi,Russia",
+      "location": "Sochi, Russia",
       "url": {
         "default": "https://i.imgur.com/RwVY9x6.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "São Paulo,Brazil",
+      "location": "São Paulo, Brazil",
       "url": {
         "default": "https://i.imgur.com/DRY8Fil.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "Barcelona,Spain",
+      "location": "Barcelona, Spain",
       "url": {
         "default": "https://i.imgur.com/JbtK41X.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "Imola,Italy",
+      "location": "Imola, Italy",
       "url": {
         "default": "https://i.imgur.com/mAIboao.jpeg"
       }
     },
     {
       "photographer": "Unknown",
-      "location": "Bakü,Azerbaijan",
+      "location": "Baku, Azerbaijan",
       "url": {
         "default": "https://i.imgur.com/IeZmYKR.jpeg"
       }
@@ -185,7 +186,7 @@
     },
     {
       "photographer": "Unknown",
-      "location": "Monza,Italy",
+      "location": "Monza, Italy",
       "url": {
         "default": "https://i.imgur.com/NNmmyue.jpeg"
       }

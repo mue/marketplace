@@ -2,8 +2,9 @@
   "name": "Default Quotes",
   "description": "Motivational and inspirational quotes included in Mue.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "The Mue Authors",
+  "keywords": ["motivational", "inspirational", "default", "mue", "positivity"],
   "quotes": [
     {
       "quote": "If you look at what you have in life, you'll always have more.",
@@ -51,7 +52,7 @@
       "occupation": "American entrepreneur"
     },
     {
-      "quote": "Be kind whenever possible. It is always possible",
+      "quote": "Be kind whenever possible. It is always possible.",
       "author": "Dalai Lama",
       "occupation": null
     },
@@ -211,7 +212,7 @@
       "occupation": "American author"
     },
     {
-      "quote": "Everything you've ever wanted is on the other side of fear",
+      "quote": "Everything you've ever wanted is on the other side of fear.",
       "author": "George Addair",
       "occupation": "real-estate developer"
     },
@@ -291,7 +292,7 @@
       "occupation": "COO of Facebook"
     },
     {
-      "quote": "Believe in yourself, take on your challenges, dig deep within yourself to conquer fears. Never let anyone bring you down. You got to keep going",
+      "quote": "Believe in yourself, take on your challenges, dig deep within yourself to conquer fears. Never let anyone bring you down. You got to keep going.",
       "author": "Chantal Sutherland",
       "occupation": "Canadian Model"
     },
@@ -381,7 +382,7 @@
       "occupation": "Former President of South Africa"
     },
     {
-      "quote": "Make the most of yourself...for that is all there is of you",
+      "quote": "Make the most of yourself... for that is all there is of you.",
       "author": "Ralph Waldo Emerson",
       "occupation": "American essayist"
     },
@@ -526,7 +527,7 @@
       "occupation": "American basketball coach"
     },
     {
-      "quote": "You are the only one who can limit your greatness",
+      "quote": "You are the only one who can limit your greatness.",
       "author": null,
       "occupation": null
     },

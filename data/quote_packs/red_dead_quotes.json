@@ -2,14 +2,15 @@
   "name": "Red Dead Quotes",
   "description": "Quotes from the Red Dead video game franchise.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Alex Sparkes",
-  "icon_url": "https://styles.redditmedia.com/t5_2rn7o/styles/communityIcon_2083me9o3ia21.png",
+  "icon_url": "https://images.unsplash.com/photo-1622797377969-cff2753dd56f?auto=format&fit=crop&w=1200&q=80",
   "screenshot_url": "",
   "language": "en",
+  "keywords": ["red dead redemption", "rdr2", "video games", "gaming", "western", "arthur morgan"],
   "quotes": [
     {
-      "quote": "If we have to fight, we fight. If we have to run, We’ll run. If we must die, we’ll die. But...we’ll stay free.",
+      "quote": "If we have to fight, we fight. If we have to run, We'll run. If we must die, we'll die. But... we'll stay free.",
       "author": "Javier Escuella"
     },
     {
@@ -21,7 +22,7 @@
       "author": "Dutch Van Der Linde"
     },
     {
-      "quote": "We're thieves in a world that don't want us no more",
+      "quote": "We're thieves in a world that don't want us no more.",
       "author": "Arthur Morgan"
     },
     {
@@ -37,7 +38,7 @@
       "author": "Hosea"
     },
     {
-      "quote": "I guess...I'm afraid.",
+      "quote": "I guess... I'm afraid.",
       "author": "Arthur Morgan"
     },
     {

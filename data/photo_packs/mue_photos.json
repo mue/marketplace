@@ -3,18 +3,16 @@
   "display_name": "Mue API Photos",
   "type": "photos",
   "description": "Fresh, high-quality photos from the Mue API. Dynamically fetched photos with customizable quality and categories. Internet connection required, with offline caching support.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "The Mue Authors",
+  "keywords": ["mue", "photos", "api", "nature", "landscapes", "high quality"],
   "icon_url": "https://avatars.githubusercontent.com/u/58658585?s=200&v=4",
   "screenshot_url": "https://avatars.githubusercontent.com/u/58658585?s=200&v=4",
-
   "api_enabled": true,
   "api_provider": "mue",
   "api_endpoint": "https://api.muetab.com/v2/images/random",
   "requires_api_key": false,
-
   "photos": [],
-
   "settings_schema": [
     {
       "key": "quality",
@@ -23,9 +21,18 @@
       "default": "high",
       "required": true,
       "options": [
-        { "value": "datasaver", "label": "Data Saver (Faster)" },
-        { "value": "normal", "label": "Normal" },
-        { "value": "high", "label": "High (Best Quality)" }
+        {
+          "value": "datasaver",
+          "label": "Data Saver (Faster)"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "high",
+          "label": "High (Best Quality)"
+        }
       ]
     },
     {

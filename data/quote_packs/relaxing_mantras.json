@@ -2,8 +2,9 @@
   "name": "Relaxing Mantras",
   "description": "A collection of short, calming mantras to help you relax and find inner peace. Perfect for a quick mindfulness break during the day.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "David Ralph",
+  "keywords": ["mantras", "relaxation", "calm", "mindfulness", "meditation", "inner peace"],
   "quotes": [
     {
       "quote": "I am calm and centered.",

@@ -1,6 +1,6 @@
 {
   "name": "Cities of the world",
-  "img": "https://media.cntraveller.com/photos/615ee85b4c2ae7f03412f97e/16:9/w_2580,c_limit/Best%20Cities%20in%20the%20World%20-%20Grid.jpg",
+  "img": "https://images.unsplash.com/photo-1473116519190-356a1463fbcf?auto=format&fit=crop&w=1200&q=80",
   "description": "A collection of photo packs featuring cities across the world.",
   "items": [
     "photo_packs/london",

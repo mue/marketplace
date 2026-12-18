@@ -1,16 +1,17 @@
 {
   "name": "Porsche",
   "description": "A collection of the German high-performance sports car manufactor, Porsche.",
-  "icon_url": "https://cdn.iconscout.com/icon/free/png-256/porsche-5-202881.png",
+  "icon_url": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=80",
   "screenshot_url": "",
   "type": "photos",
   "verified": false,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["porsche", "cars", "sports cars", "911", "germany", "automotive"],
   "photos": [
     {
       "photographer": "Gabriel Gurrola",
-      "location": "Houston, Texas, USA",
+      "location": "Houston, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1471479917193-f00955256257?auto=format&fit=crop&w=1920&q=80"
       }
@@ -31,14 +32,14 @@
     },
     {
       "photographer": "Campbell",
-      "location": "Tulsa, United States",
+      "location": "Tulsa, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Laurent Perren",
-      "location": "Berninapass, Poschiavo, Schweiz",
+      "location": "Bernina Pass, Poschiavo, Switzerland",
       "url": {
         "default": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1920&q=80"
       }
@@ -94,7 +95,7 @@
     },
     {
       "photographer": "Igor Costa",
-      "location": "São Paulo, SP, Brasil",
+      "location": "São Paulo, Brazil",
       "url": {
         "default": "https://images.unsplash.com/photo-1613921568536-555645be4032?auto=format&fit=crop&w=1920&q=80"
       }
@@ -108,14 +109,14 @@
     },
     {
       "photographer": "Josh Rinard",
-      "location": "Saint Petersburg, United States",
+      "location": "Saint Petersburg, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1457332253637-21d324d25df9?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Yannis Zaugg",
-      "location": "Obergoms VS, Schweiz",
+      "location": "Obergoms, Switzerland",
       "url": {
         "default": "https://images.unsplash.com/photo-1596450886763-6f9b7f3cbd0a?auto=format&fit=crop&w=1920&q=80"
       }
@@ -136,7 +137,7 @@
     },
     {
       "photographer": "Damian Ochrymowicz",
-      "location": "Poznań, Polska",
+      "location": "Poznań, Poland",
       "url": {
         "default": "https://images.unsplash.com/photo-1610880615191-838ab9d45c95?auto=format&fit=crop&w=1920&q=80"
       }

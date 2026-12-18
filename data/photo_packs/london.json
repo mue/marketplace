@@ -3,75 +3,76 @@
   "description": "A selection of photos of London.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1527259047647-731b8be6fd42?auto=format&fit=crop&w=1160&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["london", "uk", "england", "city", "travel", "landmarks"],
   "photos": [
     {
       "photographer": "Benjamin Davies",
-      "location": "The Shard, London",
+      "location": "The Shard, London, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Charles Postiaux",
-      "location": "Tower Bridge, London",
+      "location": "Tower Bridge, London, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Marcin Nowak",
-      "location": "Big Ben, London",
+      "location": "Big Ben, London, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Giammarco",
-      "location": "The Shard, London",
+      "location": "The Shard, London, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1513026705753-bc3fffca8bf4?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Lucas Davies",
-      "location": "Central London",
+      "location": "London, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1520986606214-8b456906c813?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "João Barbosa",
-      "location": "London",
+      "location": "London, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1534374950034-3644ddb72710?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Jurica Koletić",
-      "location": "Big Ben, London",
+      "location": "Big Ben, London, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1500380804539-4e1e8c1e7118?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Aron Van de Pol",
-      "location": "London Bridge",
+      "location": "London Bridge, London, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1488747279002-c8523379faaa?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "alevision.co",
-      "location": "Heron Tower, London",
+      "location": "Heron Tower, London, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1549483249-f0b359d1e289?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Veliko Karachiviev",
-      "location": "Tower Bridge, London",
+      "location": "Tower Bridge, London, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1520967824495-b529aeba26df?auto=format&fit=crop&w=1920&q=80"
       }

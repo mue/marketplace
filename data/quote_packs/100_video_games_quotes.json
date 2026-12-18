@@ -3,11 +3,12 @@
   "description": "Inspired by Gamesradar's 100 quotes video game quotes.",
   "draft": true,
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Alex Sparkes",
   "icon_url": "",
   "screenshot_url": "",
   "language": "en",
+  "keywords": ["video games", "gaming", "games", "characters", "iconic"],
   "quotes": [
     {
       "quote": "Get over here!",
@@ -42,7 +43,7 @@
       "author": "Vortigaunt, Half-Life 2"
     },
     {
-      "quote": "The healthy human mind doesn't wake up in the morning thinking this is its last day on Earth. But I think that's a luxury, not a curse. To know you're close to the end is a kind of freedom. Good time to take...inventory.",
+      "quote": "The healthy human mind doesn't wake up in the morning thinking this is its last day on Earth. But I think that's a luxury, not a curse. To know you're close to the end is a kind of freedom. Good time to take... inventory.",
       "author": "Captain Price, Call of Duty: Modern Warfare 2"
     },
     {
@@ -62,7 +63,7 @@
       "author": "John Marston, Red Dead Redemption"
     },
     {
-      "quote": "You can’t break a man the way you break a dog, or a horse. The harder you beat a man, the taller he stands.",
+      "quote": "You can't break a man the way you break a dog, or a horse. The harder you beat a man, the taller he stands.",
       "author": "The Jackal, Far Cry 2"
     },
     {
@@ -75,7 +76,7 @@
     },
     {
       "quote": "...",
-      "author": " Link, The Legend of Zelda"
+      "author": "Link, The Legend of Zelda"
     },
     {
       "quote": "If our lives are already written, it would take a courageous man to change the script.",
@@ -88,14 +89,6 @@
     {
       "quote": "You know, being Caroline taught me a valuable lesson. I thought you were my greatest enemy, when all along you were my best friend. The surge of emotion that shot through me when I saved your life taught me an even more valuable lesson – where Caroline lives in my brain.",
       "author": "GLaDOS, Portal 2"
-    },
-    {
-      "quote": "",
-      "author": ""
-    },
-    {
-      "quote": "",
-      "author": ""
     },
     {
       "quote": "The courage to walk into the Darkness, but strength to return to the Light.",
@@ -115,7 +108,7 @@
     },
     {
       "quote": "Most test subjects do experience some cognitive deterioration after a few months in suspension. Now you've been under for... quite a lot longer, and it's not out of the question that you might have a very minor case of serious brain damage. But don't be alarmed, alright? Although, if you do feel alarm, try to hold onto that feeling because that is the proper reaction to being told you have brain damage.",
-      "author": "Wheatley, Portal 2."
+      "author": "Wheatley, Portal 2"
     },
     {
       "quote": "Trust me.",
@@ -131,7 +124,7 @@
     },
     {
       "quote": "Nothing is true, everything is permitted.",
-      "author": "Ezio Auditore, Assassin’s Creed 2"
+      "author": "Ezio Auditore, Assassin's Creed 2"
     },
     {
       "quote": "Nothing is more badass than treating a woman with respect!",
@@ -142,7 +135,7 @@
       "author": "Isaac Clarke, Dead Space 3"
     },
     {
-      "quote": "It’s dangerous to go alone, take this!",
+      "quote": "It's dangerous to go alone, take this!",
       "author": "Old Man, The Legend of Zelda"
     },
     {
@@ -186,15 +179,15 @@
       "author": "BT-7274, Titanfall 2"
     },
     {
-      "quote": "You are here, and it’s beautiful, and escaping isn’t always something bad.",
+      "quote": "You are here, and it's beautiful, and escaping isn't always something bad.",
       "author": "Delilah, Firewatch"
     },
     {
-      "quote": "You can’t undo what you’ve already done, but you can face up to it.",
+      "quote": "You can't undo what you've already done, but you can face up to it.",
       "author": "Frank Coleridge, Silent Hill: Downpour"
     },
     {
-      "quote": "I miss the internet",
+      "quote": "I miss the internet.",
       "author": "Graffiti, Left 4 Dead"
     },
     {
@@ -211,7 +204,7 @@
     },
     {
       "quote": "It's a-me, Mario!",
-      "author": "Mario Auditore, Assassin’s Creed 2"
+      "author": "Mario Auditore, Assassin's Creed 2"
     },
     {
       "quote": "CENSOR",
@@ -226,7 +219,7 @@
       "author": "Lord Saladin Forge, Destiny"
     },
     {
-      "quote": "…*cocks shotgun*",
+      "quote": "...*cocks shotgun*",
       "author": "Doomguy, DOOM"
     },
     {
@@ -255,7 +248,7 @@
     },
     {
       "quote": "Requiescat in pace.",
-      "author": "Ezio Auditore, Assassin’s Creed 2"
+      "author": "Ezio Auditore, Assassin's Creed 2"
     },
     {
       "quote": "Every puzzle has an answer.",
@@ -267,7 +260,7 @@
     },
     {
       "quote": "I used to be an adventurer like you, until I took an arrow to the knee.",
-      "author": "Town Guard, Elder Scrolls 5: Skyrim."
+      "author": "Town Guard, Elder Scrolls 5: Skyrim"
     },
     {
       "quote": "It's super effective!",
@@ -278,7 +271,7 @@
       "author": "Space Core, Portal 2"
     },
     {
-      "quote": "The ending isn’t any more important than any of the moments leading to it.",
+      "quote": "The ending isn't any more important than any of the moments leading to it.",
       "author": "Dr Rosalene, To The Moon"
     },
     {
@@ -310,7 +303,7 @@
       "author": "The narrator, Fallout: New Vegas"
     },
     {
-      "quote": "Science isn't about why! It’s about why not!",
+      "quote": "Science isn't about why! It's about why not!",
       "author": "Cave Johnson, Portal 2"
     },
     {
@@ -319,14 +312,14 @@
     },
     {
       "quote": "Open the pod bay doors, HAL.",
-      "author": "2001: A Space Odyssey\t"
+      "author": "2001: A Space Odyssey"
     },
     {
       "quote": "There was a HOLE here. It's gone now.",
       "author": "In-game text, Silent Hill 2"
     },
     {
-      "quote": "I don’t want to set the world on fire…",
+      "quote": "I don't want to set the world on fire...",
       "author": "Song, Fallout 3"
     },
     {
@@ -386,7 +379,7 @@
       "author": "Solaire of Astora, Dark Souls"
     },
     {
-      "quote": "Send me out...with a bang.",
+      "quote": "Send me out... with a bang.",
       "author": "Sgt. Avery Johnson, Halo 3"
     },
     {

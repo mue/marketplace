@@ -2,11 +2,12 @@
   "name": "Philosophy Quotes",
   "description": "A diverse compilation of profound quotes from various philosophers, spanning different eras and schools of thought.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Nikhil Kadam",
   "icon_url": "https://cdn.muetab.com/misc/phi.png",
   "screenshot_url": "",
   "language": "en",
+  "keywords": ["philosophy", "philosophers", "wisdom", "socrates", "nietzsche", "thinking"],
   "quotes": [
     {
       "quote": "The only true wisdom is in knowing you know nothing.",

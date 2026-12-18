@@ -1,6 +1,6 @@
 {
   "name": "Seven wonders of the world",
-  "img": "https://www.thetravelmagazine.net/wp-content/uploads/World-Wonders-Tour-Image.jpg",
+  "img": "https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=1200&q=80",
   "description": "A collection of facts and photos of the seven wonders of the world.",
   "items": ["photo_packs/taj_mahal"]
 }

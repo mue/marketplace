@@ -3,9 +3,10 @@
   "description": "Random facts about foxes, powered by Some Random API.",
   "draft": true,
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "David Ralph",
-  "icon_url": "https://img.pyrocdn.com/dbKUgahg.png",
+  "keywords": ["foxes", "animals", "wildlife", "facts", "trivia"],
+  "icon_url": "https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=1200&q=80",
   "screenshot_url": "",
   "quote_api": {
     "url": "https://some-random-api.com/facts/fox",

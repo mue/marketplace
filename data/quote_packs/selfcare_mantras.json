@@ -2,8 +2,9 @@
   "name": "Self-Care Mantras",
   "description": "A collection of mantras to help you prioritise your well-being and practice self-care.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "David Ralph",
+  "keywords": ["mantras", "self-care", "well-being", "mental health", "affirmations", "kindness"],
   "quotes": [
     {
       "quote": "I deserve love just as I am.",
@@ -22,7 +23,7 @@
       "author": ""
     },
     {
-      "quote": "Compassion guides my thoughts and actions",
+      "quote": "Compassion guides my thoughts and actions.",
       "author": ""
     },
     {
@@ -30,7 +31,7 @@
       "author": ""
     },
     {
-      "quote": "I treat myself with gentle understanding",
+      "quote": "I treat myself with gentle understanding.",
       "author": ""
     },
     {

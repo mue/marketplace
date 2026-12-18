@@ -2,10 +2,11 @@
   "name": "100 Movie Quotes",
   "description": "AFI's 100 Years... 100 Movie Quotes is a list of the top 100 quotations in American cinema.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Alex Sparkes",
-  "icon_url": "https://cdn.muetab.com/misc/Best-Action-Movies-of-All-Time-Featured--2951697025.webp",
+  "icon_url": "https://images.unsplash.com/photo-1485095329183-d0797cdc5676?auto=format&fit=crop&w=1200&q=80",
   "language": "en",
+  "keywords": ["movies", "films", "cinema", "afi", "classic", "hollywood"],
   "quotes": [
     {
       "quote": "Frankly, my dear, I don't give a damn.",
@@ -33,7 +34,7 @@
     },
     {
       "quote": "All right, Mr. DeMille, I'm ready for my close-up.",
-      "author": "Sunset Boulevard\t"
+      "author": "Sunset Boulevard"
     },
     {
       "quote": "May the Force be with you.",
@@ -52,7 +53,7 @@
       "author": "Cool Hand Luke"
     },
     {
-      "quote": "I love the smell of napalm in the morning.\t",
+      "quote": "I love the smell of napalm in the morning.",
       "author": "Apocalypse Now"
     },
     {
@@ -60,12 +61,12 @@
       "author": "Love Story"
     },
     {
-      "quote": "The stuff that dreams are made of.\t",
+      "quote": "The stuff that dreams are made of.",
       "author": "The Maltese Falcon"
     },
     {
       "quote": "E.T. phone home.",
-      "author": "E.T. the Extra-Terrestrial\t"
+      "author": "E.T. the Extra-Terrestrial"
     },
     {
       "quote": "They call me Mister Tibbs!",
@@ -80,7 +81,7 @@
       "author": "White Heat"
     },
     {
-      "quote": "I'm as mad as hell, and I'm not going to take this anymore!\t",
+      "quote": "I'm as mad as hell, and I'm not going to take this anymore!",
       "author": "Network"
     },
     {
@@ -88,7 +89,7 @@
       "author": "Casablanca"
     },
     {
-      "quote": "A census taker once tried to test me. I ate his liver with some fava beans and a nice Chianti.\t",
+      "quote": "A census taker once tried to test me. I ate his liver with some fava beans and a nice Chianti.",
       "author": "The Silence of the Lambs"
     },
     {
@@ -96,11 +97,11 @@
       "author": "Dr. No"
     },
     {
-      "quote": "There's no place like home.\t",
+      "quote": "There's no place like home.",
       "author": "The Wizard of Oz"
     },
     {
-      "quote": "I am big! It's the pictures that got small.\t",
+      "quote": "I am big! It's the pictures that got small.",
       "author": "Sunset Boulevard"
     },
     {
@@ -116,19 +117,19 @@
       "author": "Midnight Cowboy"
     },
     {
-      "quote": "Play it, Sam. Play 'As Time Goes By.\t",
+      "quote": "Play it, Sam. Play 'As Time Goes By.'",
       "author": "Casablanca"
     },
     {
-      "quote": "You can't handle the truth!\t",
+      "quote": "You can't handle the truth!",
       "author": "A Few Good Men"
     },
     {
-      "quote": "I want to be alone.\t",
+      "quote": "I want to be alone.",
       "author": "Grand Hotel"
     },
     {
-      "quote": "After all, tomorrow is another day!\t",
+      "quote": "After all, tomorrow is another day!",
       "author": "Gone with the Wind"
     },
     {
@@ -140,47 +141,47 @@
       "author": "When Harry Met Sally..."
     },
     {
-      "quote": "You know how to whistle, don't you, Steve? You just put your lips together and blow.\t",
+      "quote": "You know how to whistle, don't you, Steve? You just put your lips together and blow.",
       "author": "To Have and Have Not"
     },
     {
-      "quote": "You're gonna need a bigger boat.\t",
+      "quote": "You're gonna need a bigger boat.",
       "author": "Jaws"
     },
     {
-      "quote": "Badges? We ain't got no badges! We don't need no badges! I don't have to show you any stinking badges!\t",
+      "quote": "Badges? We ain't got no badges! We don't need no badges! I don't have to show you any stinking badges!",
       "author": "The Treasure of the Sierra Madre"
     },
     {
-      "quote": "I'll be back",
+      "quote": "I'll be back.",
       "author": "The Terminator"
     },
     {
-      "quote": "Today, I consider myself the luckiest man on the face of the Earth.\t",
+      "quote": "Today, I consider myself the luckiest man on the face of the Earth.",
       "author": "The Pride of the Yankees"
     },
     {
-      "quote": "If you build it, he will come.\t",
+      "quote": "If you build it, he will come.",
       "author": "Field of Dreams"
     },
     {
-      "quote": "Mama always said life was like a box of chocolates. You never know what you're gonna get.\t",
+      "quote": "Mama always said life was like a box of chocolates. You never know what you're gonna get.",
       "author": "Forrest Gump"
     },
     {
-      "quote": "We rob banks.\t",
+      "quote": "We rob banks.",
       "author": "Bonnie and Clyde"
     },
     {
-      "quote": "Plastics.\t",
+      "quote": "Plastics.",
       "author": "The Graduate"
     },
     {
-      "quote": "We'll always have Paris.\t",
+      "quote": "We'll always have Paris.",
       "author": "Casablanca"
     },
     {
-      "quote": "I see dead people.\t",
+      "quote": "I see dead people.",
       "author": "The Sixth Sense"
     },
     {
@@ -188,11 +189,11 @@
       "author": "A Streetcar Named Desire"
     },
     {
-      "quote": "Oh, Jerry, don't let's ask for the moon. We have the stars.\t",
+      "quote": "Oh, Jerry, don't let's ask for the moon. We have the stars.",
       "author": "Now, Voyager"
     },
     {
-      "quote": "Shane. Shane. Come back!\t",
+      "quote": "Shane. Shane. Come back!",
       "author": "Shane"
     },
     {
@@ -216,7 +217,7 @@
       "author": "Jerry Maguire"
     },
     {
-      "quote": "One morning I shot an elephant in my pajamas. How he got in my pajamas, I don't know.\t",
+      "quote": "One morning I shot an elephant in my pajamas. How he got in my pajamas, I don't know.",
       "author": "Animal Crackers"
     },
     {
@@ -224,7 +225,7 @@
       "author": "A League of Their Own"
     },
     {
-      "quote": "La-dee-da, la-dee-da.\t",
+      "quote": "La-dee-da, la-dee-da.",
       "author": "Annie Hall"
     },
     {
@@ -232,7 +233,7 @@
       "author": "Psycho"
     },
     {
-      "quote": "Greed, for lack of a better word, is good.\t",
+      "quote": "Greed, for lack of a better word, is good.",
       "author": "Wall Street"
     },
     {
@@ -248,15 +249,15 @@
       "author": "Sons of the Desert"
     },
     {
-      "quote": "Say 'hello' to my little friend!\t",
+      "quote": "Say 'hello' to my little friend!",
       "author": "Scarface"
     },
     {
-      "quote": "What a dump.\t",
+      "quote": "What a dump.",
       "author": "Beyond the Forest"
     },
     {
-      "quote": "Mrs. Robinson, you're trying to seduce me. Aren't you?\t",
+      "quote": "Mrs. Robinson, you're trying to seduce me. Aren't you?",
       "author": "The Graduate"
     },
     {
@@ -272,7 +273,7 @@
       "author": "Planet of the Apes"
     },
     {
-      "quote": "\"Of all the gin joints in all the towns in all the world, she walks into mine.\t",
+      "quote": "Of all the gin joints in all the towns in all the world, she walks into mine.",
       "author": "Casablanca"
     },
     {
@@ -296,72 +297,72 @@
       "author": "Mommie Dearest"
     },
     {
-      "quote": "Mother of mercy, is this the end of Rico?\t",
-      "author": "Little Caesar\t"
+      "quote": "Mother of mercy, is this the end of Rico?",
+      "author": "Little Caesar"
     },
     {
-      "quote": "Forget it, Jake, it's Chinatown.\t",
-      "author": "Chinatown\t"
+      "quote": "Forget it, Jake, it's Chinatown.",
+      "author": "Chinatown"
     },
     {
       "quote": "I have always depended on the kindness of strangers.",
-      "author": "A Streetcar Named Desire\t"
+      "author": "A Streetcar Named Desire"
     },
     {
       "quote": "Hasta la vista, baby.",
-      "author": "Terminator 2: Judgment Day\t"
+      "author": "Terminator 2: Judgment Day"
     },
     {
       "quote": "Soylent Green is people!",
-      "author": "Soylent Green\t"
+      "author": "Soylent Green"
     },
     {
       "quote": "Open the pod bay doors, HAL.",
-      "author": "2001: A Space Odyssey\t"
+      "author": "2001: A Space Odyssey"
     },
     {
-      "quote": "Striker: Surely you can't be serious.\nRumack: I am serious … and don't call me Shirley.",
-      "author": "Airplane!\t"
+      "quote": "Striker: Surely you can't be serious. Rumack: I am serious... and don't call me Shirley.",
+      "author": "Airplane!"
     },
     {
       "quote": "Yo, Adrian!",
-      "author": "Rocky\t"
+      "author": "Rocky"
     },
     {
       "quote": "Hello, gorgeous.",
-      "author": "Funny Girl\t"
+      "author": "Funny Girl"
     },
     {
       "quote": "Toga! Toga!",
-      "author": "National Lampoon's Animal House\t"
+      "author": "National Lampoon's Animal House"
     },
     {
       "quote": "Listen to them. Children of the night. What music they make.",
-      "author": "Dracula\t"
+      "author": "Dracula"
     },
     {
       "quote": "Oh, no, it wasn't the airplanes. It was Beauty killed the Beast.",
-      "author": "King Kong\t"
+      "author": "King Kong"
     },
     {
       "quote": "My precious.",
-      "author": "The Lord of the Rings: The Two Towers\t"
+      "author": "The Lord of the Rings: The Two Towers"
     },
     {
       "quote": "Attica! Attica!",
-      "author": "Dog Day Afternoon\t"
+      "author": "Dog Day Afternoon"
     },
     {
-      "quote": "Sawyer, you're going out a youngster, but you've got to come back a star!\t",
-      "author": "42nd Street\t"
+      "quote": "Sawyer, you're going out a youngster, but you've got to come back a star!",
+      "author": "42nd Street"
     },
     {
       "quote": "Listen to me, mister. You're my knight in shining armor. Don't you forget it. You're going to get back on that horse, and I'm going to be right behind you, holding on tight, and away we're gonna go, go, go!",
-      "author": "On Golden Pond\t"
+      "author": "On Golden Pond"
     },
     {
       "quote": "Tell 'em to go out there with all they got and win just one for the Gipper.",
-      "author": "Knute Rockne, All American\t"
+      "author": "Knute Rockne, All American"
     },
     {
       "quote": "A martini. Shaken, not stirred.",
@@ -369,43 +370,43 @@
     },
     {
       "quote": "Who's on first.",
-      "author": "The Naughty Nineties\t"
+      "author": "The Naughty Nineties"
     },
     {
-      "quote": "Cinderella story. Outta nowhere. A former greenskeeper, now, about to become the Masters champion. It looks like a mirac...It's in the hole! It's in the hole! It's in the hole!",
-      "author": "Caddyshack\t"
+      "quote": "Cinderella story. Outta nowhere. A former greenskeeper, now, about to become the Masters champion. It looks like a mirac... It's in the hole! It's in the hole! It's in the hole!",
+      "author": "Caddyshack"
     },
     {
       "quote": "Life is a banquet, and most poor suckers are starving to death!",
-      "author": "Auntie Mame\t"
+      "author": "Auntie Mame"
     },
     {
       "quote": "I feel the need—the need for speed!",
-      "author": "Top Gun\t"
+      "author": "Top Gun"
     },
     {
       "quote": "Carpe diem. Seize the day, boys. Make your lives extraordinary.",
-      "author": "Dead Poets Society\t"
+      "author": "Dead Poets Society"
     },
     {
       "quote": "Snap out of it!",
-      "author": "Moonstruck\t"
+      "author": "Moonstruck"
     },
     {
-      "quote": "My mother thanks you. My father thanks you. My sister thanks you. And I thank you.\t",
-      "author": "Yankee Doodle Dandy\t"
+      "quote": "My mother thanks you. My father thanks you. My sister thanks you. And I thank you.",
+      "author": "Yankee Doodle Dandy"
     },
     {
       "quote": "Nobody puts Baby in a corner.",
-      "author": "Dirty Dancing\t"
+      "author": "Dirty Dancing"
     },
     {
-      "quote": "I'll get you, my pretty, and your little dog too!\t",
-      "author": "The Wizard of Oz\t"
+      "quote": "I'll get you, my pretty, and your little dog too!",
+      "author": "The Wizard of Oz"
     },
     {
       "quote": "I'm the king of the world!",
-      "author": "Titanic\t"
+      "author": "Titanic"
     }
   ]
 }

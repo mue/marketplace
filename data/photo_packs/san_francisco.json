@@ -3,75 +3,76 @@
   "description": "A selection of photos of San Francisco.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1506145953600-ed38ef5a186d?auto=format&fit=crop&w=1480&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["san francisco", "california", "golden gate bridge", "usa", "city"],
   "photos": [
     {
       "photographer": "Maarten van den Heuvel",
-      "location": "Golden Gate Bridge, San Francisco, United States",
+      "location": "Golden Gate Bridge, San Francisco, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Jared Erondu",
-      "location": "San Francisco, United States",
+      "location": "San Francisco, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1423347673683-ccdb7f6a948f?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Natalie Chaney",
-      "location": "Marshall's Beach, San Francisco",
+      "location": "Marshall's Beach, San Francisco, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1541464522988-31b420f688b9?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Aaron Kato",
-      "location": "San Francisco, United States",
+      "location": "San Francisco, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1522735555435-a8fe18da2089?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Braden Collum",
-      "location": "Lombard Street, San Francisco",
+      "location": "Lombard Street, San Francisco, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1547190994-0dfe4ab1bdae?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Varun Yadav",
-      "location": "Golden Gate Bridge, San Francisco",
+      "location": "Golden Gate Bridge, San Francisco, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1610312278520-bcc893a3ff1d?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Joshua Sortino",
-      "location": "Painted Ladies, San Francisco",
+      "location": "Painted Ladies, San Francisco, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1554107136-57b138ea99df?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Romain Briaux",
-      "location": "San Francisco",
+      "location": "San Francisco, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1475947175089-3a98ee67944b?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Jesse Collins",
-      "location": "San Francisco",
+      "location": "San Francisco, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1531187986792-24e33d699c08?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Kellen Riggin",
-      "location": "San Francisco",
+      "location": "San Francisco, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1625508200971-f63b282addb8?auto=format&fit=crop&w=1920&q=80"
       }

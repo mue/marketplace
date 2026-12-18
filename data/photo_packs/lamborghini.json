@@ -1,12 +1,13 @@
 {
   "name": "Lamborghini",
   "description": "A collection of the Italian supercar giant, Lamborghini.",
-  "icon_url": "https://cdn.iconscout.com/icon/free/png-256/lamborghini-282390.png",
+  "icon_url": "https://images.unsplash.com/photo-1571607388263-1044f9ea01dd?auto=format&fit=crop&w=1200&q=80",
   "screenshot_url": "",
   "type": "photos",
   "verified": false,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["lamborghini", "cars", "supercars", "sports cars", "italy", "automotive"],
   "photos": [
     {
       "photographer": "Felipe Simo",
@@ -17,21 +18,21 @@
     },
     {
       "photographer": "Thomas Haas",
-      "location": "Hoover Dam, Nevada, United States",
+      "location": "Hoover Dam, Nevada, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1543854589-fdd815f176e0?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Kevin Fitzgerald",
-      "location": "Sun Valley, Idaho, USA",
+      "location": "Sun Valley, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1600712244180-7ef5e5c82cb5?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Damian Ochrymowicz",
-      "location": "Poznań, Polska",
+      "location": "Poznań, Poland",
       "url": {
         "default": "https://images.unsplash.com/photo-1610880709844-b97111a986f7?auto=format&fit=crop&w=1920&q=80"
       }
@@ -52,14 +53,14 @@
     },
     {
       "photographer": "Shubham Sharan",
-      "location": "Toronto, ON, Canada",
+      "location": "Toronto, Canada",
       "url": {
         "default": "https://images.unsplash.com/photo-1635831954505-496056c4787f?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Toni Zaat",
-      "location": "Lamborghini Museum, Bologna, Italië",
+      "location": "Lamborghini Museum, Bologna, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1570829174962-38c53efc5e5a?auto=format&fit=crop&w=1920&q=80"
       }
@@ -73,14 +74,14 @@
     },
     {
       "photographer": "Wes Tindel",
-      "location": "Austin, TX, USA",
+      "location": "Austin, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1621687260322-14c785a4e9a0?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Wes Tindel",
-      "location": "Austin, TX, USA",
+      "location": "Austin, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1621688061039-e7f8a7c57f10?auto=format&fit=crop&w=1920&q=80"
       }
@@ -94,14 +95,14 @@
     },
     {
       "photographer": "David von Diemar",
-      "location": "IAA Frankfurt, Germany",
+      "location": "IAA, Frankfurt, Germany",
       "url": {
         "default": "https://images.unsplash.com/photo-1570294645676-04daf630cfdf?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Wes Tindel",
-      "location": "Austin, TX, USA",
+      "location": "Austin, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1621687825627-ba3d8011906c?auto=format&fit=crop&w=1920&q=80"
       }
@@ -115,14 +116,14 @@
     },
     {
       "photographer": "Matt Antonioli",
-      "location": "Chicago, United States",
+      "location": "Chicago, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1522037576655-7a93ce0f4d10?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Felix Fuchs",
-      "location": "MOTORWORLD, Cologne, Germany",
+      "location": "Motorworld, Cologne, Germany",
       "url": {
         "default": "https://images.unsplash.com/photo-1561240776-d9c35e3f7202?auto=format&fit=crop&w=1920&q=80"
       }

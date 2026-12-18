@@ -3,33 +3,34 @@
   "description": "A selection of photos of Tokyo.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1549875202-96b286d65ae5?auto=format&fit=crop&w=1142&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["tokyo", "japan", "city", "neon", "skyline", "asia"],
   "photos": [
     {
       "photographer": "Jezael Melgoza",
-      "location": "Tokyo",
+      "location": "Tokyo, Japan",
       "url": {
         "default": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ryo Yoshitake",
-      "location": "Tokyo",
+      "location": "Tokyo, Japan",
       "url": {
         "default": "https://images.unsplash.com/photo-1531219572328-a0171b4448a3?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Louie Martinez",
-      "location": "4 Chome-2-8 Shibakōen, Minato-ku, Japan",
+      "location": "Shibakōen, Tokyo, Japan",
       "url": {
         "default": "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Alex Knight",
-      "location": "Sangenjaya, Setagaya, Japan",
+      "location": "Sangenjaya, Tokyo, Japan",
       "url": {
         "default": "https://images.unsplash.com/photo-1533050487297-09b450131914?auto=format&fit=crop&w=1920&q=80"
       }
@@ -57,14 +58,14 @@
     },
     {
       "photographer": "Takashi Miyazaki",
-      "location": "Roppongi, Minato City, Tokyo, Japan",
+      "location": "Roppongi, Tokyo, Japan",
       "url": {
         "default": "https://images.unsplash.com/photo-1604928141064-207cea6f571f?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Su San Lee",
-      "location": "Kiyozumi Dera, Kyoto, Japan",
+      "location": "Kiyomizu-dera, Kyoto, Japan",
       "url": {
         "default": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1920&q=80"
       }

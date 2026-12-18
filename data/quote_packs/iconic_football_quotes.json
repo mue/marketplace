@@ -2,11 +2,12 @@
   "name": "Iconic Football Quotes",
   "description": "Football quotes which are iconic, which hopefully, brighten your day!",
   "type": "quotes",
-  "version": "1.0",
+  "version": "1.0.1",
   "author": "Apollo-Brownlee",
-  "icon_url": "https://i2-prod.chroniclelive.co.uk/incoming/article23444504.ece/ALTERNATES/s1200c/0_chriskJPG.jpg",
-  "screenshot_url": "https://i2-prod.chroniclelive.co.uk/incoming/article23444504.ece/ALTERNATES/s1200c/0_chriskJPG.jpg",
+  "icon_url": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80",
+  "screenshot_url": "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80",
   "language": "en",
+  "keywords": ["football", "soccer", "sport", "managers", "players", "iconic"],
   "quotes": [
     {
       "quote": "When people succeed, it is because of hard work.",

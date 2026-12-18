@@ -3,16 +3,15 @@
   "display_name": "Unsplash Photos",
   "type": "photos",
   "description": "Beautiful photos from Unsplash collections. Dynamically fetched photos with optional custom collections. Internet connection required, with offline caching support.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "The Mue Authors",
+  "keywords": ["unsplash", "photos", "api", "collections", "free photos"],
   "icon_url": "https://avatars.githubusercontent.com/u/9951955?s=200&v=4",
   "screenshot_url": "https://avatars.githubusercontent.com/u/9951955?s=200&v=4",
-
   "api_enabled": true,
   "api_provider": "unsplash",
   "api_endpoint": "https://api.muetab.com/v2/images/unsplash",
   "requires_api_key": false,
-
   "attribution": {
     "enabled": true,
     "photographer_link": true,
@@ -24,9 +23,7 @@
     "utm_medium": "referral",
     "photo_page_link": true
   },
-
   "photos": [],
-
   "settings_schema": [
     {
       "key": "collections",

@@ -2,11 +2,12 @@
   "name": "Captain Holt Quotes",
   "description": "A collection of Captain Holt's best quotes from Brooklyn Nine Nine, in memory of Andre Braugher 1962-2023.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Alex Sparkes",
-  "icon_url": "https://pbs.twimg.com/profile_images/1056752759402307584/vFjSXrWY_400x400.jpg",
-  "screenshot_url": "https://pbs.twimg.com/profile_images/1056752759402307584/vFjSXrWY_400x400.jpg",
+  "icon_url": "https://images.unsplash.com/photo-1460551204960-763bc82b7d8f?auto=format&fit=crop&w=1200&q=80",
+  "screenshot_url": "https://images.unsplash.com/photo-1460551204960-763bc82b7d8f?auto=format&fit=crop&w=1200&q=80",
   "language": "en",
+  "keywords": ["captain holt", "brooklyn nine-nine", "b99", "tv shows", "comedy", "andre braugher"],
   "quotes": [
     {
       "quote": "Every time someone steps up and says who they truly are. The world becomes a better, more interesting place.",

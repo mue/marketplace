@@ -3,8 +3,9 @@
   "description": "A selection of photos of Sydney.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1560748952-1d2d768c2337?auto=format&fit=crop&w=1160&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["sydney", "australia", "opera house", "harbour", "city", "travel"],
   "photos": [
     {
       "photographer": "Dan Freeman",
@@ -22,7 +23,7 @@
     },
     {
       "photographer": "April Pethybridge",
-      "location": "Mrs Macquarie's Chair, Sydney",
+      "location": "Mrs Macquarie's Chair, Sydney, Australia",
       "url": {
         "default": "https://images.unsplash.com/photo-1523428096881-5bd79d043006?auto=format&fit=crop&w=1920&q=80"
       }
@@ -43,7 +44,7 @@
     },
     {
       "photographer": "Tyler Duston",
-      "location": "Sydney Opera House, Sydne",
+      "location": "Sydney Opera House, Sydney, Australia",
       "url": {
         "default": "https://images.unsplash.com/photo-1528072164453-f4e8ef0d475a?auto=format&fit=crop&w=1920&q=80"
       }
@@ -57,7 +58,7 @@
     },
     {
       "photographer": "Eggzy Pallet",
-      "location": "CBD, Sydney",
+      "location": "Sydney, Australia",
       "url": {
         "default": "https://images.unsplash.com/photo-1551783841-0271a5f7c868?auto=format&fit=crop&w=1920&q=80"
       }

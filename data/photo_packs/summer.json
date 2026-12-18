@@ -1,12 +1,13 @@
 {
   "name": "Summer",
   "description": "A selection of summer photos!\n Source: https://www.unsplash.com",
-  "icon_url": "https://i.imgur.com/8UMh1Wc.png",
-  "screenshot_url": "https://i.imgur.com/4kYfGvI.png",
+  "icon_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+  "screenshot_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
   "type": "photos",
   "verified": false,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "David Ralph",
+  "keywords": ["summer", "beach", "sun", "ocean", "holiday", "tropical"],
   "photos": [
     {
       "photographer": "Raphaël Biscaldi",
@@ -17,7 +18,7 @@
     },
     {
       "photographer": "Nattu Adnan",
-      "location": "Saafu Point Rd, Fuvahmulah, Maldives",
+      "location": "Fuvahmulah, Maldives",
       "url": {
         "default": "https://images.unsplash.com/photo-1541417904950-b855846fe074?auto=format&fit=crop&w=1920&q=80"
       }
@@ -52,14 +53,14 @@
     },
     {
       "photographer": "Content Pixie",
-      "location": "Uluwatu, Bali",
+      "location": "Uluwatu, Bali, Indonesia",
       "url": {
         "default": "https://images.unsplash.com/photo-1559294170-f7e6a2f1f0fd?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Harry Cunningham",
-      "location": "Fremantle WA, Australia",
+      "location": "Fremantle, Australia",
       "url": {
         "default": "https://images.unsplash.com/photo-1576070175736-d1c6f0acd3a6?auto=format&fit=crop&w=1920&q=80"
       }

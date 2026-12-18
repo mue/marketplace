@@ -3,75 +3,76 @@
   "description": "A selection of photos of New York City.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1457885208630-7f09c8b8ba2b?auto=format&fit=crop&w=1042&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["new york", "nyc", "manhattan", "usa", "city", "skyline"],
   "photos": [
     {
       "photographer": "Emiliano Bar",
-      "location": "Empire State, New York City, USA",
+      "location": "Empire State Building, New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1546436836-07a91091f160?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Florian Wehde",
-      "location": "Downtown, Manhattan, New York City",
+      "location": "Manhattan, New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1587162146766-e06b1189b907?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Nik Shuliahin",
-      "location": "New York",
+      "location": "New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1511745235279-2f7276d5ba65?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Colton Duke",
-      "location": "Brooklyn Bridge, New York",
+      "location": "Brooklyn Bridge, New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1522083165195-3424ed129620?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Patrick Tomasso",
-      "location": "Manhattan Bridge, New York",
+      "location": "Manhattan Bridge, New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1499092346589-b9b6be3e94b2?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Jermaine Ee",
-      "location": "Manhattan, New York, NY, USA",
+      "location": "Manhattan, New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1568515387631-8b650bbcdb90?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Dennis Maliepaard",
-      "location": "Statue of Liberty, New York",
+      "location": "Statue of Liberty, New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1547452912-6972ef22a5ac?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Tom Ritson",
-      "location": "New York City",
+      "location": "New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1506111583091-becfd4bfa05d?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Gautam Krishnan",
-      "location": "Statue of Liberty, New York",
+      "location": "Statue of Liberty, New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1553008016-d3323ad1628b?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Meriç Dağlı",
-      "location": "Grand Central Terminal, New York",
+      "location": "Grand Central Terminal, New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1518103541215-8773868102f1?auto=format&fit=crop&w=1920&q=80"
       }

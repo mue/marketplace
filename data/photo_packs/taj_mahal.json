@@ -3,8 +3,9 @@
   "description": "A selection of photos of the Taj Mahal.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1544183667-998ca20dd24a?auto=format&fit=crop&w=1112&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["taj mahal", "agra", "india", "architecture", "landmarks", "travel"],
   "photos": [
     {
       "photographer": "Jovyn Chamb",

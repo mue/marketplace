@@ -2,8 +2,9 @@
   "name": "BasicVanilla",
   "description": "A basic configuration for your new tab.",
   "type": "settings",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Princess Mortix",
+  "keywords": ["preset", "settings", "basic", "simple", "default", "minimal"],
   "icon_url": "https://cdn.muetab.com/misc/BasicVanilla.png",
   "screenshot_url": "https://i.imgur.com/JmltDY8.png",
   "settings": {

@@ -5,19 +5,20 @@
   "screenshot_url": "https://images.unsplash.com/photo-1512386923336-1440f4afe1d9?auto=format&fit=crop&w=1920&q=80",
   "type": "photos",
   "verified": false,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": "aardaakpinar",
+  "keywords": ["dark", "dark mode", "night", "moody", "black", "minimal"],
   "photos": [
     {
       "photographer": "Andre Benz",
-      "location": "New York",
+      "location": "New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1494587351196-bbf5f29cff42?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Brennan Burling",
-      "location": "Oregon, United States",
+      "location": "Oregon, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1502239608882-93b729c6af43?auto=format&fit=crop&w=1920&q=80"
       }
@@ -31,14 +32,14 @@
     },
     {
       "photographer": "Breno Machado",
-      "location": "",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1431440869543-efaf3388c585?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Andre Benz",
-      "location": "New York, NY, United States",
+      "location": "New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1544411047-c491e34a24e0?auto=format&fit=crop&w=1920&q=80"
       }
@@ -52,7 +53,7 @@
     },
     {
       "photographer": "JOHN TOWNER",
-      "location": "Ancient Bristlecone Pine Forest, United States",
+      "location": "Ancient Bristlecone Pine Forest, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1477346611705-65d1883cee1e?auto=format&fit=crop&w=1920&q=80"
       }
@@ -73,7 +74,7 @@
     },
     {
       "photographer": "Jr Korpa",
-      "location": "",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1534577403868-27b805ca4b9c?auto=format&fit=crop&w=1920&q=80"
       }
@@ -94,28 +95,28 @@
     },
     {
       "photographer": "Luca Severin",
-      "location": "Potsdamer Platz, Berlin, Deutschland",
+      "location": "Potsdamer Platz, Berlin, Germany",
       "url": {
         "default": "https://images.unsplash.com/photo-1543071671-d678538d6618?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Alessio Soggetti",
-      "location": "",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1551309292-e185c0b6e22a?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Marc-Olivier Jodoin",
-      "location": "Parc de Dieppe (renamed recently), Montréal, Canada",
+      "location": "Parc de Dieppe, Montréal, Canada",
       "url": {
         "default": "https://images.unsplash.com/photo-1507752533523-5186b0bc4c43?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ruhan Shete",
-      "location": "Manali, Himachal Pradesh, India",
+      "location": "Manali, India",
       "url": {
         "default": "https://images.unsplash.com/photo-1713981272299-355d7038d708?auto=format&fit=crop&w=1920&q=80"
       }
@@ -136,14 +137,14 @@
     },
     {
       "photographer": "Tolga Ahmetler",
-      "location": "Eminönü, Rüstem Paşa, Fatih/İstanbul, Turkey",
+      "location": "Eminönü, Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1613923146682-365db3ee9f68?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Tolga Ahmetler",
-      "location": "İstanbul, Türkiye",
+      "location": "Istanbul, Turkey",
       "url": {
         "default": "https://images.unsplash.com/photo-1741166721330-5ef8372a64c5?auto=format&fit=crop&w=1920&q=80"
       }

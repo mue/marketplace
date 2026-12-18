@@ -2,9 +2,10 @@
   "name": "Digital Stoicism",
   "description": "Short, powerful wisdom from Stoic philosophers like Marcus Aurelius, Seneca, and Epictetus. Perfect for promoting focus, resilience, and a calm start to any task.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Alex Sparkes",
-  "icon_url": "https://i.guim.co.uk/img/media/c5a3cb22f4ae7b4a4c7462ef4d2d0c71cacb3c65/0_232_2789_1673/master/2789.jpg?width=1300&dpr=2&s=none&crop=none",
+  "keywords": ["stoicism", "philosophy", "marcus aurelius", "seneca", "epictetus", "wisdom"],
+  "icon_url": "https://images.unsplash.com/photo-1572780639748-7a06927ef6df?auto=format&fit=crop&w=1200&q=80",
   "screenshot_url": "",
   "quotes": [
     {
@@ -16,7 +17,7 @@
       "author": "Marcus Aurelius"
     },
     {
-      "quote": "It's not what happens to you, but how you react to it that matters",
+      "quote": "It's not what happens to you, but how you react to it that matters.",
       "author": "Epictetus"
     },
     {
@@ -24,7 +25,7 @@
       "author": "Epictetus"
     },
     {
-      "quote": "We suffer more often in imagination than in reality. ",
+      "quote": "We suffer more often in imagination than in reality.",
       "author": "Seneca"
     },
     {

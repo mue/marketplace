@@ -3,54 +3,55 @@
   "description": "A selection of photos of Rome.\n Source: https://www.unsplash.com",
   "icon_url": "https://images.unsplash.com/photo-1583422095309-55daabc9cc78?auto=format&fit=crop&w=1160&q=80",
   "type": "photos",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Alex Sparkes",
+  "keywords": ["rome", "italy", "colosseum", "city", "travel", "history"],
   "photos": [
     {
       "photographer": "David Köhler",
-      "location": "Rome",
+      "location": "Rome, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Christopher Czermak",
-      "location": "Vatican City, Rome",
+      "location": "Vatican City",
       "url": {
         "default": "https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Cristina Gottardi",
-      "location": "Trevi Fountain, Roma",
+      "location": "Trevi Fountain, Rome, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1525874684015-58379d421a52?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Mathew Schwartz",
-      "location": "Colosseum, Roma, Italy",
+      "location": "Colosseum, Rome, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Raymond Octavian",
-      "location": "Rome",
+      "location": "Rome, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1590057713285-81265fcb3388?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Massimo Virgilio",
-      "location": "Fori Imperiali, Roma",
+      "location": "Fori Imperiali, Rome, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1612021148925-466704654aeb?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Mauricio Artieda",
-      "location": "Castel Sant'Angelo, Roma, Italy",
+      "location": "Castel Sant'Angelo, Rome, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1512064444180-54b51a475aa7?auto=format&fit=crop&w=1920&q=80"
       }
@@ -64,14 +65,14 @@
     },
     {
       "photographer": "Michele Bitetto",
-      "location": "Altare della Patria, Piazza Venezia, Roma",
+      "location": "Altare della Patria, Rome, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1596627116762-bb01a46c233b?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Gabriella Clare Marino",
-      "location": "Piazza della Rotonda, Rome",
+      "location": "Piazza della Rotonda, Rome, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1614354987493-a010f414d0d1?auto=format&fit=crop&w=1920&q=80"
       }

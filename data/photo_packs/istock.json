@@ -3,10 +3,10 @@
   "display_name": "iStock Photos",
   "type": "photos",
   "description": "Premium photos from iStock by Getty Images. Requires a paid API key and subscription. Access millions of exclusive, high-quality images from professional photographers.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "The Mue Authors",
-  "icon_url": "https://d1yjjnpx0p53s8.cloudfront.net/styles/logo-thumbnail/s3/122015/istock-logo-2015.png?itok=DYMuMQTo",
-  "screenshot_url": "https://d1yjjnpx0p53s8.cloudfront.net/styles/logo-thumbnail/s3/122015/istock-logo-2015.png?itok=DYMuMQTo",
+  "icon_url": "https://cdn.muetab.com/misc/istock.png",
+  "screenshot_url": "https://cdn.muetab.com/misc/istock.png",
 
   "api_enabled": true,
   "api_provider": "istock",

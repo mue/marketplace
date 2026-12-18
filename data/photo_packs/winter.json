@@ -1,12 +1,13 @@
 {
   "name": "Winter",
   "description": "A beautiful collection of over 30 background photos and videos to enjoy during winter.",
-  "icon_url": "https://i.imgur.com/wDMOsaP.png",
-  "screenshot_url": "https://i.imgur.com/ebIIsCg.jpeg",
+  "icon_url": "https://images.unsplash.com/photo-1453306458620-5bbef13a5bca?auto=format&fit=crop&w=1200&q=80",
+  "screenshot_url": "https://images.unsplash.com/photo-1453306458620-5bbef13a5bca?auto=format&fit=crop&w=1200&q=80",
   "type": "photos",
   "verified": false,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "eartharoid",
+  "keywords": ["winter", "snow", "christmas", "cold", "mountains", "seasonal"],
   "photos": [
     {
       "photographer": "eartharoid",
@@ -19,168 +20,168 @@
       "photographer": "Public Domain Pictures (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/87769/animal-brown-cold-creature-87769.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/87769/animal-brown-cold-creature-87769.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Man Dy (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/1082179/pexels-photo-1082179.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/1082179/pexels-photo-1082179.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Pixabay (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/258112/pexels-photo-258112.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/258112/pexels-photo-258112.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Pixabay (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/221415/pexels-photo-221415.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/221415/pexels-photo-221415.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Pixabay (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/86405/penguin-funny-blue-water-86405.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/86405/penguin-funny-blue-water-86405.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Pixabay (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/41004/alaska-wilderness-sky-aurora-borealis-41004.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/41004/alaska-wilderness-sky-aurora-borealis-41004.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Pixabay (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/302743/pexels-photo-302743.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/302743/pexels-photo-302743.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Pixabay (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/434090/pexels-photo-434090.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/434090/pexels-photo-434090.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Pixabay (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/45212/jay-bird-konar-winter-45212.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/45212/jay-bird-konar-winter-45212.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Katie Salerno (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/33273/pexels-photo.jpg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/33273/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Anthony (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/139639/pexels-photo-139639.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/139639/pexels-photo-139639.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Annika Thierfeld (Pexels)",
       "location": "Bonn, Germany",
       "url": {
-        "default": "https://images.pexels.com/photos/735987/pexels-photo-735987.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/735987/pexels-photo-735987.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Ruvim Miksanskiy (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/1438761/pexels-photo-1438761.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/1438761/pexels-photo-1438761.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Jayden Burdick (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/3397935/pexels-photo-3397935.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/3397935/pexels-photo-3397935.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Dave Haas (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/953626/pexels-photo-953626.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/953626/pexels-photo-953626.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Krivec Ales (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/552791/pexels-photo-552791.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/552791/pexels-photo-552791.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Tomáš Malík (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/3509968/pexels-photo-3509968.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/3509968/pexels-photo-3509968.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Dan Hamill (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/436792/pexels-photo-436792.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/436792/pexels-photo-436792.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Arvind shakya (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/668282/pexels-photo-668282.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/668282/pexels-photo-668282.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Aleksandr Slobodianyk (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/989946/pexels-photo-989946.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/989946/pexels-photo-989946.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "ilaria88 (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/122588/pexels-photo-122588.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/122588/pexels-photo-122588.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Mareefe (Pexels)",
       "location": null,
       "url": {
-        "default": "https://images.pexels.com/photos/753728/pexels-photo-753728.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/753728/pexels-photo-753728.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Martin Mariani (Pexels)",
       "location": "Viuz-la-Chiésaz, France",
       "url": {
-        "default": "https://images.pexels.com/photos/3801516/pexels-photo-3801516.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/3801516/pexels-photo-3801516.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
       "photographer": "Riccardo Bresciani (Pexels)",
       "location": "Sachseln, Switzerland",
       "url": {
-        "default": "https://images.pexels.com/photos/300857/pexels-photo-300857.jpeg?auto=compress&fit=crop&fm=jpg&h=1280&w=1920"
+        "default": "https://images.pexels.com/photos/300857/pexels-photo-300857.jpeg?auto=compress&cs=tinysrgb&w=1920"
       }
     },
     {
@@ -199,14 +200,14 @@
     },
     {
       "photographer": "Jordan Irving (Unsplash)",
-      "location": "Talisker, Skye, Scotland",
+      "location": "Talisker, Isle of Skye, UK",
       "url": {
         "default": "https://images.unsplash.com/photo-1578427832573-a23c33775859?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Valentin B. Kremer (Unsplash)",
-      "location": "Sankt Moritz, Switzerland",
+      "location": "St. Moritz, Switzerland",
       "url": {
         "default": "https://i.imgur.com/CivG5rl.jpg"
       }

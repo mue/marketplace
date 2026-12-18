@@ -2,17 +2,18 @@
   "name": "Star Wars Quotes",
   "description": "Famous Star Wars Quotes from the films and TV Shows\n Please note that the author and Mue are not affiliated with Star Wars.",
   "type": "quotes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Alex Sparkes",
-  "icon_url": "https://d1yjjnpx0p53s8.cloudfront.net/styles/logo-thumbnail/s3/0011/3731/brand.gif?itok=nKgvNWOo",
+  "icon_url": "https://images.unsplash.com/photo-1547700055-b61cacebece9?auto=format&fit=crop&w=1200&q=80",
   "language": "en",
+  "keywords": ["star wars", "movies", "sci-fi", "jedi", "the force", "yoda"],
   "quotes": [
     {
       "quote": "Try not. Do or do not. There is no try.",
       "author": "Yoda"
     },
     {
-      "quote": "Your eyes can deceive you; don’t trust them.",
+      "quote": "Your eyes can deceive you; don't trust them.",
       "author": "Obi-Wan Kenobi"
     },
     {
@@ -24,23 +25,23 @@
       "author": "Yoda"
     },
     {
-      "quote": "Great, kid, don’t get cocky",
+      "quote": "Great, kid, don't get cocky.",
       "author": "Han Solo"
     },
     {
-      "quote": "Once you start down the dark path, forever will it dominate your destiny",
+      "quote": "Once you start down the dark path, forever will it dominate your destiny.",
       "author": "Yoda"
     },
     {
-      "quote": "Don’t call me a mindless philosopher, you overweight glob of grease.",
+      "quote": "Don't call me a mindless philosopher, you overweight glob of grease.",
       "author": "C-3PO"
     },
     {
-      "quote": "I find your lack of faith disturbing",
+      "quote": "I find your lack of faith disturbing.",
       "author": "Darth Vader"
     },
     {
-      "quote": "You really have it bad for the Falcon, don’t you?",
+      "quote": "You really have it bad for the Falcon, don't you?",
       "author": "Lando Calrissian"
     },
     {
@@ -48,7 +49,7 @@
       "author": "Admiral Ackbar"
     },
     {
-      "quote": "May the force be with you, always",
+      "quote": "May the force be with you, always.",
       "author": "Obi-Wan Kenobi"
     },
     {

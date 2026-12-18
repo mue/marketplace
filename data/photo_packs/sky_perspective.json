@@ -4,26 +4,27 @@
   "icon_url": "https://images.unsplash.com/photo-1578589318433-39b5de440c3f?auto=format&fit=crop&w=2080&q=80",
   "type": "photos",
   "verified": false,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Kağan Can Şit",
+  "keywords": ["aerial", "drone", "birds eye view", "landscapes", "from above", "satellite"],
   "photos": [
     {
       "photographer": "Joshua Rawson-Harris",
-      "location": "Sydney",
+      "location": "Sydney, Australia",
       "url": {
         "default": "https://images.unsplash.com/photo-1688984279976-f175fc1ceff3?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Yente Van Eynde",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1600614282844-a885427b0c15?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Melina Kiefer",
-      "location": "Camargue, Frankreich",
+      "location": "Camargue, France",
       "url": {
         "default": "https://images.unsplash.com/photo-1624973192810-e110ad924ea8?auto=format&fit=crop&w=1920&q=80"
       }
@@ -37,7 +38,7 @@
     },
     {
       "photographer": "Samuel Scrimshaw",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1506252374453-ef5237291d83?auto=format&fit=crop&w=1920&q=80"
       }
@@ -51,35 +52,35 @@
     },
     {
       "photographer": "Alexis Antoine",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1554904780-9ac4bdfa6a69?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Pawel Czerwinski",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1549834185-bd9f078a5dfe?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Bence Boros",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1540104751685-761c740a2208?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Mathias Bach Laursen",
-      "location": "Viborgvej 470, 9681 Ranum, Denmark, Ranum",
+      "location": "Ranum, Denmark",
       "url": {
         "default": "https://images.unsplash.com/photo-1544729812-46958d74295c?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ruvim Miksanskiy",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1538018816788-be9cddb0ba93?auto=format&fit=crop&w=1920&q=80"
       }
@@ -100,21 +101,21 @@
     },
     {
       "photographer": "Oleksii S",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1602357280104-742c517a1d82?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Vander Films",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1651020696866-3b95ec4d8e80?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Bogdan Dada",
-      "location": "Metropolitan City of Bologna, Italy",
+      "location": "Bologna, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1477915737647-b5246ee6de6f?auto=format&fit=crop&w=1920&q=80"
       }
@@ -149,14 +150,14 @@
     },
     {
       "photographer": "Emilio Garcia",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1628438273189-42ccd12dd16b?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Jason Schuller",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1494344670326-077cb5f4d3e5?auto=format&fit=crop&w=1920&q=80"
       }
@@ -177,21 +178,21 @@
     },
     {
       "photographer": "Chuttersnap",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1525270087162-4ec81a020e55?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Bence Balla-Schottner",
-      "location": "Unnamed Road, 33020 Amaro UD, Italy, Amaro",
+      "location": "Amaro, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1557167240-44fb20870f7f?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Michele Feola",
-      "location": "Caserta, Campania, Italia",
+      "location": "Caserta, Italy",
       "url": {
         "default": "https://images.unsplash.com/photo-1479859546309-cd77fa21c8f6?auto=format&fit=crop&w=1920&q=80"
       }
@@ -205,98 +206,98 @@
     },
     {
       "photographer": "Jaanus Jagomägi",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1532608159195-6d28b5be267b?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Derek Liang",
-      "location": "Corona Del Mar, Newport Beach, United States",
+      "location": "Corona Del Mar, Newport Beach, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1499750264616-eca69646ae17?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Michael Olsen",
-      "location": "Kalama Beach Park, Kailua, United States",
+      "location": "Kalama Beach Park, Kailua, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1515060939377-d73d9c162a66?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ivan Bandura",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1560198927-b31ef30c5867?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ivan Bandura",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1551829776-6541309ede80?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Jean Wimmerlin",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1516730134043-2b0d068f7728?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ivan Bandura",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1531351891675-6ebeb6da0bd5?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ivan Bandura",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1651936013098-8fc676fd84d1?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ivan Bandura",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1531351848405-f427f63946c2?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ivan Bandura",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1669039643095-3f3de0351155?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Linc Yin",
-      "location": "Mangya, Haixi Mongol and Tibetan Autonomous Prefecture, Qinghai, China",
+      "location": "Mangya, China",
       "url": {
         "default": "https://images.unsplash.com/photo-1669623313981-6af02eedb15c?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Aerial Nomad",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1511802269876-bf873cc7b2c5?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Peter Orsel",
-      "location": "Dubai - United Arab Emirates",
+      "location": "Dubai, United Arab Emirates",
       "url": {
         "default": "https://images.unsplash.com/photo-1675165309041-1df4acd09e09?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Zhou Xian",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1677309017319-8e4aa666f6f1?auto=format&fit=crop&w=1920&q=80"
       }
@@ -310,14 +311,14 @@
     },
     {
       "photographer": "Zhou Xian",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1677910101896-b643d9c32031?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "City of Gold Coast",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1686007579079-550a74a0decb?auto=format&fit=crop&w=1920&q=80"
       }
@@ -331,70 +332,70 @@
     },
     {
       "photographer": "Zetong Lin",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1662700283619-c3432cb703c2?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Zetong Lin",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1681886916229-d364e539fbf1?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Zac Porter",
-      "location": "Thorpdale VIC, Australia",
+      "location": "Thorpdale, Australia",
       "url": {
         "default": "https://images.unsplash.com/photo-1601544472178-12defb8bd5e6?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Hakan Yalcin",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1524553496250-1a722745ae00?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Johannes Mändle",
-      "location": "Bali",
+      "location": "Bali, Indonesia",
       "url": {
         "default": "https://images.unsplash.com/photo-1687292478056-80a089e0b8b6?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Florian Schmid",
-      "location": "Barcelona, Provinz Barcelona, Spanien",
+      "location": "Barcelona, Spain",
       "url": {
         "default": "https://images.unsplash.com/photo-1688199412484-2ad159985916?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Dan Meyers",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1688680457716-833675d7a433?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Dan Meyers",
-      "location": "Central Oregon",
+      "location": "Central Oregon, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1685681564926-41c950d7434a?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Dan Meyers",
-      "location": "Painted Cove Trail, Mitchell, OR 97750, USA, United States",
+      "location": "Painted Cove Trail, Mitchell, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1564907587809-3e1969b66ad3?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Dan Meyers",
-      "location": "Painted Cove Trail, Mitchell, OR 97750, USA, United States",
+      "location": "Painted Cove Trail, Mitchell, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1565070004911-7f7a27656cc3?auto=format&fit=crop&w=1920&q=80"
       }
@@ -408,21 +409,21 @@
     },
     {
       "photographer": "Kyle Cottrell",
-      "location": "San Luis Obispo, CA, USA",
+      "location": "San Luis Obispo, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1701906268031-d7f65ea8e8df?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Alexander Psiuk",
-      "location": "Lanzarote, Spanien",
+      "location": "Lanzarote, Spain",
       "url": {
         "default": "https://images.unsplash.com/photo-1707008987652-44d6e8bc7020?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Victor Rosario",
-      "location": "Arroyo Salado (D. M.)., 33000, Dominican Republic",
+      "location": "Arroyo Salado, Dominican Republic",
       "url": {
         "default": "https://images.unsplash.com/photo-1707926015479-cc723418afc6?auto=format&fit=crop&w=1920&q=80"
       }
@@ -436,77 +437,77 @@
     },
     {
       "photographer": "Ben den Engelsen",
-      "location": "Unnamed Road, Cline River, AB T0M, Canada",
+      "location": "Cline River, Canada",
       "url": {
         "default": "https://images.unsplash.com/photo-1556064964-cded6dcb7ca7?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Nicolas I.",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1547619292-240402b5ae5d?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Armin Djuhic",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1547141646-9b35c56e093e?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Keisuke Higashio",
-      "location": "Tokyo",
+      "location": "Tokyo, Japan",
       "url": {
         "default": "https://images.unsplash.com/photo-1543390323-a44e8cea8354?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Ivan Bandura",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1516577442575-699f7cde3310?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Paul Hanaoka",
-      "location": "South Redondo, Redondo Beach, California, United States",
+      "location": "Redondo Beach, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1499310392581-322cec0355a6?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Andre Benz",
-      "location": "Times Square, New York, United States",
+      "location": "Times Square, New York, USA",
       "url": {
         "default": "https://images.unsplash.com/photo-1539035104074-dee66086b5e3?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Hamza ERBAY",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1578544546698-1b77ac9ec1c0?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Josh Sorenson",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1524107881021-3c21e6c75f4c?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Kent Tupas",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1548574194-6414df57d0af?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "David Kovalenko",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1508138221679-760a23a2285b?auto=format&fit=crop&w=1920&q=80"
       }
@@ -527,21 +528,21 @@
     },
     {
       "photographer": "André Roma",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1548162132-e5c70b95fd1d?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Maxime Lebrun",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1555526647-94b8ec455f22?auto=format&fit=crop&w=1920&q=80"
       }
     },
     {
       "photographer": "Rolf Hecken",
-      "location": "Unknown",
+      "location": null,
       "url": {
         "default": "https://images.unsplash.com/photo-1574086119208-78a237b6b6e9?auto=format&fit=crop&w=1920&q=80"
       }
