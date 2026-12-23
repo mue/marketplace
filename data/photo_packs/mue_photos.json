@@ -1,6 +1,6 @@
 {
-  "name": "Mue API Photos",
-  "display_name": "Mue API Photos",
+  "name": "Mue Photos",
+  "display_name": "Mue Photos",
   "type": "photos",
   "description": "Fresh, high-quality photos from the Mue API. Dynamically fetched photos with customizable quality and categories. Internet connection required, with offline caching support.",
   "version": "1.0.1",
