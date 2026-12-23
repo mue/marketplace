@@ -1,0 +1,1282 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Mue marketplace widget",
+  "type": "object",
+  "required": ["name", "description", "type", "author"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "description": "What the widget is called.",
+      "type": "string",
+      "maxLength": 60
+    },
+    "description": {
+      "description": "One or two sentences about what it shows.",
+      "type": "string",
+      "maxLength": 300
+    },
+    "type": {
+      "description": "Always widget.",
+      "enum": ["widget"]
+    },
+    "author": {
+      "description": "Who made it.",
+      "type": "string",
+      "maxLength": 60
+    },
+    "version": {
+      "description": "The version, such as 1.0.0.",
+      "type": "string",
+      "maxLength": 20
+    },
+    "icon": {
+      "description": "The icon shown in lists.",
+      "enum": [
+        "activity",
+        "alarm-clock",
+        "arrow-down",
+        "arrow-right",
+        "arrow-up",
+        "baby",
+        "banknote",
+        "bell",
+        "bike",
+        "bird",
+        "book-open",
+        "bus",
+        "cake",
+        "calendar",
+        "camera",
+        "car",
+        "cat",
+        "check",
+        "chef-hat",
+        "circle",
+        "circle-dot",
+        "clock",
+        "cloud",
+        "cloud-rain",
+        "cloud-snow",
+        "cloud-sun",
+        "coffee",
+        "coins",
+        "compass",
+        "croissant",
+        "dog",
+        "download",
+        "droplets",
+        "dumbbell",
+        "eye",
+        "film",
+        "fish",
+        "flag",
+        "flame",
+        "gamepad-2",
+        "gift",
+        "git-fork",
+        "git-pull-request",
+        "globe",
+        "graduation-cap",
+        "hash",
+        "heart",
+        "house",
+        "info",
+        "landmark",
+        "leaf",
+        "lightbulb",
+        "map-pin",
+        "medal",
+        "message-circle",
+        "moon",
+        "mountain",
+        "music",
+        "newspaper",
+        "package",
+        "palette",
+        "party-popper",
+        "paw-print",
+        "pizza",
+        "plane",
+        "rabbit",
+        "rocket",
+        "satellite",
+        "ship",
+        "shopping-cart",
+        "smile",
+        "snowflake",
+        "sparkles",
+        "star",
+        "sun",
+        "sunrise",
+        "sunset",
+        "tag",
+        "telescope",
+        "thermometer",
+        "ticket",
+        "timer",
+        "train-front",
+        "trees",
+        "trending-down",
+        "trending-up",
+        "triangle-alert",
+        "trophy",
+        "tv",
+        "umbrella",
+        "users",
+        "utensils",
+        "waves",
+        "wifi",
+        "wind",
+        "wrench",
+        "x",
+        "zap"
+      ]
+    },
+    "keywords": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "maxLength": 40
+      }
+    },
+    "category_tags": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "maxLength": 40
+      }
+    },
+    "icon_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "screenshot_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "recipe": {
+      "type": "object",
+      "required": ["v", "view"],
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "const": 1,
+          "description": "The version of the format."
+        },
+        "options": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "description": "What people can change."
+        },
+        "data": {
+          "type": "object",
+          "maxProperties": 4,
+          "propertyNames": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,29}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+              "url": {
+                "description": "The address that gives the data.",
+                "type": "string",
+                "maxLength": 500
+              },
+              "every": {
+                "description": "How many minutes to keep the data before asking again.",
+                "default": 60,
+                "type": "number",
+                "minimum": 5,
+                "maximum": 10080
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "The addresses the widget reads, each with a name."
+        },
+        "images": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          },
+          "description": "The sites pictures come from when their address is in the data."
+        },
+        "view": {
+          "$ref": "#/$defs/view",
+          "description": "What the widget shows."
+        },
+        "card": {
+          "enum": ["glass", "plain"],
+          "default": "glass",
+          "description": "Glass, or plain words on the photo."
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+        "$ref": "#/$defs/widget"
+      },
+      "description": "Built-in widgets that are already set up."
+    },
+    "colour": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "The colour behind the icon, such as #3f8f6b."
+    },
+    "language": {
+      "type": "string",
+      "description": "The language of the words, such as en."
+    },
+    "draft": {
+      "type": "boolean",
+      "description": "Keeps the widget out of the marketplace."
+    },
+    "sample": {
+      "type": "object",
+      "required": ["now", "data"],
+      "additionalProperties": false,
+      "description": "Saved answers, so the marketplace can show the widget without asking anyone.",
+      "properties": {
+        "now": {
+          "type": "string",
+          "description": "When they were saved: 2027-01-31T12:00:00Z."
+        },
+        "data": {
+          "type": "object",
+          "description": "The answer from each address in the recipe."
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": ["recipe"]
+    },
+    {
+      "required": ["items"]
+    }
+  ],
+  "$defs": {
+    "view": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/block"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/view"
+          }
+        }
+      ]
+    },
+    "block": {
+      "anyOf": [
+        {
+          "title": "text",
+          "description": "A line or a paragraph of words. For example: { \"text\": \"Hello, {options.name}\", \"size\": \"large\" }",
+          "type": "object",
+          "required": ["text"],
+          "properties": {
+            "text": {
+              "description": "The words to show.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "size": {
+              "description": "How big the words are.",
+              "default": "normal",
+              "enum": ["small", "normal", "large"]
+            },
+            "tone": {
+              "description": "The colour of the words.",
+              "default": "normal",
+              "anyOf": [
+                {
+                  "enum": ["normal", "muted", "good", "warning", "bad"]
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "bold": {
+              "description": "Makes the words heavier.",
+              "type": "boolean"
+            },
+            "lines": {
+              "description": "The most lines to show before cutting off.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "value",
+          "description": "The main number or word of the widget, shown big. For example: { \"value\": \"{data.price.gbp | currency:GBP}\" }",
+          "type": "object",
+          "required": ["value"],
+          "properties": {
+            "value": {
+              "description": "What to show.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "size": {
+              "description": "How big it is.",
+              "default": "normal",
+              "enum": ["normal", "large"]
+            },
+            "tone": {
+              "description": "The colour of the words.",
+              "default": "normal",
+              "anyOf": [
+                {
+                  "enum": ["normal", "muted", "good", "warning", "bad"]
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "label",
+          "description": "A small, quiet title for what is next to it. For example: { \"label\": \"Sunrise\" }",
+          "type": "object",
+          "required": ["label"],
+          "properties": {
+            "label": {
+              "description": "The words to show.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "badge",
+          "description": "A word or two in a small rounded shape, for a state such as Open. For example: { \"badge\": \"Good service\", \"tone\": \"good\" }",
+          "type": "object",
+          "required": ["badge"],
+          "properties": {
+            "badge": {
+              "description": "The words to show.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "tone": {
+              "description": "The colour of the words.",
+              "default": "normal",
+              "anyOf": [
+                {
+                  "enum": ["normal", "muted", "good", "warning", "bad"]
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "icon",
+          "description": "A small drawing from a fixed list. It is only decoration, so say the same thing in words. For example: { \"icon\": \"sunrise\" }",
+          "type": "object",
+          "required": ["icon"],
+          "properties": {
+            "icon": {
+              "description": "The name of the icon.",
+              "anyOf": [
+                {
+                  "enum": [
+                    "activity",
+                    "alarm-clock",
+                    "arrow-down",
+                    "arrow-right",
+                    "arrow-up",
+                    "baby",
+                    "banknote",
+                    "bell",
+                    "bike",
+                    "bird",
+                    "book-open",
+                    "bus",
+                    "cake",
+                    "calendar",
+                    "camera",
+                    "car",
+                    "cat",
+                    "check",
+                    "chef-hat",
+                    "circle",
+                    "circle-dot",
+                    "clock",
+                    "cloud",
+                    "cloud-rain",
+                    "cloud-snow",
+                    "cloud-sun",
+                    "coffee",
+                    "coins",
+                    "compass",
+                    "croissant",
+                    "dog",
+                    "download",
+                    "droplets",
+                    "dumbbell",
+                    "eye",
+                    "film",
+                    "fish",
+                    "flag",
+                    "flame",
+                    "gamepad-2",
+                    "gift",
+                    "git-fork",
+                    "git-pull-request",
+                    "globe",
+                    "graduation-cap",
+                    "hash",
+                    "heart",
+                    "house",
+                    "info",
+                    "landmark",
+                    "leaf",
+                    "lightbulb",
+                    "map-pin",
+                    "medal",
+                    "message-circle",
+                    "moon",
+                    "mountain",
+                    "music",
+                    "newspaper",
+                    "package",
+                    "palette",
+                    "party-popper",
+                    "paw-print",
+                    "pizza",
+                    "plane",
+                    "rabbit",
+                    "rocket",
+                    "satellite",
+                    "ship",
+                    "shopping-cart",
+                    "smile",
+                    "snowflake",
+                    "sparkles",
+                    "star",
+                    "sun",
+                    "sunrise",
+                    "sunset",
+                    "tag",
+                    "telescope",
+                    "thermometer",
+                    "ticket",
+                    "timer",
+                    "train-front",
+                    "trees",
+                    "trending-down",
+                    "trending-up",
+                    "triangle-alert",
+                    "trophy",
+                    "tv",
+                    "umbrella",
+                    "users",
+                    "utensils",
+                    "waves",
+                    "wifi",
+                    "wind",
+                    "wrench",
+                    "x",
+                    "zap"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "size": {
+              "description": "How big it is.",
+              "default": "normal",
+              "enum": ["small", "normal", "large"]
+            },
+            "tone": {
+              "description": "The colour of the words.",
+              "default": "normal",
+              "anyOf": [
+                {
+                  "enum": ["normal", "muted", "good", "warning", "bad"]
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "image",
+          "description": "A picture from the internet. Its site must be in the images list. For example: { \"image\": \"{data.dog.message}\", \"alt\": \"A dog\" }",
+          "type": "object",
+          "required": ["image", "alt"],
+          "properties": {
+            "image": {
+              "description": "The address of the picture. It must start with https.",
+              "type": "string",
+              "maxLength": 500,
+              "pattern": "^(https://|\\{)"
+            },
+            "alt": {
+              "description": "What is in the picture, for people who can’t see it.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "size": {
+              "description": "Large fills the width of the widget.",
+              "default": "large",
+              "enum": ["small", "medium", "large"]
+            },
+            "shape": {
+              "description": "The shape of its corners.",
+              "default": "rounded",
+              "enum": ["rounded", "round"]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "link",
+          "description": "Words that open a page. For example: { \"link\": \"https://www.coingecko.com\", \"text\": \"Powered by CoinGecko\" }",
+          "type": "object",
+          "required": ["link", "text"],
+          "properties": {
+            "link": {
+              "description": "The address to open. It must start with https.",
+              "type": "string",
+              "maxLength": 500,
+              "pattern": "^(https://|\\{)"
+            },
+            "text": {
+              "description": "The words to show.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "size": {
+              "description": "Use small to say where the data comes from.",
+              "default": "normal",
+              "enum": ["small", "normal"]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "progress",
+          "description": "A bar that fills up. It takes a number from 0 to 100. For example: { \"progress\": \"{now | through:year}\", \"label\": \"How much of the year has gone\" }",
+          "type": "object",
+          "required": ["progress", "label"],
+          "properties": {
+            "progress": {
+              "description": "How full it is, from 0 to 100.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "label": {
+              "description": "What the bar shows, for people who can’t see it.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "tone": {
+              "description": "The colour of the words.",
+              "default": "normal",
+              "anyOf": [
+                {
+                  "enum": ["normal", "muted", "good", "warning", "bad"]
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "spark",
+          "description": "A small line chart. It takes a list of numbers. For example: { \"spark\": \"{data.week.days | pick:visits}\", \"label\": \"Visits this week\" }",
+          "type": "object",
+          "required": ["spark", "label"],
+          "properties": {
+            "spark": {
+              "description": "The list of numbers.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "label": {
+              "description": "What the chart shows, for people who can’t see it.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "tone": {
+              "description": "The colour of the words.",
+              "default": "normal",
+              "anyOf": [
+                {
+                  "enum": ["normal", "muted", "good", "warning", "bad"]
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "divider",
+          "description": "A thin line between two parts. For example: { \"divider\": true }",
+          "type": "object",
+          "required": ["divider"],
+          "properties": {
+            "divider": {
+              "description": "Always true.",
+              "type": "boolean"
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "stack",
+          "description": "Puts blocks under each other. A plain list of blocks does the same. For example: { \"stack\": [{ \"label\": \"Now\" }, { \"value\": \"12:00\" }], \"gap\": \"small\" }",
+          "type": "object",
+          "required": ["stack"],
+          "properties": {
+            "stack": {
+              "description": "The blocks, from top to bottom.",
+              "$ref": "#/$defs/view"
+            },
+            "gap": {
+              "description": "The space between the blocks.",
+              "default": "normal",
+              "enum": ["none", "small", "normal", "large"]
+            },
+            "align": {
+              "description": "Which side the blocks line up on.",
+              "default": "start",
+              "enum": ["start", "center", "end"]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "row",
+          "description": "Puts blocks side by side. For example: { \"row\": [{ \"text\": \"Sunset\" }, { \"text\": \"15:54\" }], \"align\": \"spread\" }",
+          "type": "object",
+          "required": ["row"],
+          "properties": {
+            "row": {
+              "description": "The blocks, from left to right.",
+              "$ref": "#/$defs/view"
+            },
+            "gap": {
+              "description": "The space between the blocks.",
+              "default": "normal",
+              "enum": ["none", "small", "normal", "large"]
+            },
+            "align": {
+              "description": "Spread pushes the first and last block to the edges.",
+              "default": "start",
+              "enum": ["start", "center", "end", "spread"]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "grid",
+          "description": "Puts blocks in columns of the same width. For example: { \"grid\": [{ \"text\": \"One\" }, { \"text\": \"Two\" }], \"columns\": 2 }",
+          "type": "object",
+          "required": ["grid"],
+          "properties": {
+            "grid": {
+              "description": "The blocks. They fill each row in turn.",
+              "$ref": "#/$defs/view"
+            },
+            "columns": {
+              "description": "How many columns.",
+              "default": 2,
+              "type": "number",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "gap": {
+              "description": "The space between the blocks.",
+              "default": "normal",
+              "enum": ["none", "small", "normal", "large"]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "list",
+          "description": "Repeats a block for each thing in a list. Inside it, item is the current thing. For example: { \"list\": { \"text\": \"{item.name}\" }, \"each\": \"{data.lines}\", \"max\": 5 }",
+          "type": "object",
+          "required": ["list", "each"],
+          "properties": {
+            "list": {
+              "description": "The block to repeat.",
+              "$ref": "#/$defs/view"
+            },
+            "each": {
+              "description": "The list to go through.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "max": {
+              "description": "The most things to show.",
+              "default": 10,
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 50
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "empty": {
+              "description": "What to say when the list is empty.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "gap": {
+              "description": "The space between the blocks.",
+              "default": "normal",
+              "enum": ["none", "small", "normal", "large"]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "option": {
+      "anyOf": [
+        {
+          "title": "text",
+          "description": "A box to type in.",
+          "type": "object",
+          "required": ["key", "type", "label"],
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,29}$",
+              "description": "The name you use in {options.name}."
+            },
+            "type": {
+              "const": "text"
+            },
+            "label": {
+              "description": "What people see next to it.",
+              "type": "string",
+              "maxLength": 60
+            },
+            "hint": {
+              "description": "A sentence that explains it.",
+              "type": "string",
+              "maxLength": 200
+            },
+            "default": {
+              "description": "What it starts with.",
+              "type": "string",
+              "maxLength": 100
+            },
+            "placeholder": {
+              "description": "Faint words shown while it is empty.",
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "number",
+          "description": "A number. You can set the smallest and largest.",
+          "type": "object",
+          "required": ["key", "type", "label"],
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,29}$",
+              "description": "The name you use in {options.name}."
+            },
+            "type": {
+              "const": "number"
+            },
+            "label": {
+              "description": "What people see next to it.",
+              "type": "string",
+              "maxLength": 60
+            },
+            "hint": {
+              "description": "A sentence that explains it.",
+              "type": "string",
+              "maxLength": 200
+            },
+            "default": {
+              "description": "What it starts with.",
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "min": {
+              "description": "The smallest number.",
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "max": {
+              "description": "The largest number.",
+              "type": "number",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "choice",
+          "description": "One thing from a list. Without a default, the first one is used.",
+          "type": "object",
+          "required": ["key", "type", "label", "choices"],
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,29}$",
+              "description": "The name you use in {options.name}."
+            },
+            "type": {
+              "const": "choice"
+            },
+            "label": {
+              "description": "What people see next to it.",
+              "type": "string",
+              "maxLength": 60
+            },
+            "hint": {
+              "description": "A sentence that explains it.",
+              "type": "string",
+              "maxLength": 200
+            },
+            "choices": {
+              "description": "The list. Each is a word, or a value with a label people see.",
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 50,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "required": ["value", "label"],
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "default": {
+              "description": "The value picked at first.",
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "switch",
+          "description": "On or off.",
+          "type": "object",
+          "required": ["key", "type", "label"],
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,29}$",
+              "description": "The name you use in {options.name}."
+            },
+            "type": {
+              "const": "switch"
+            },
+            "label": {
+              "description": "What people see next to it.",
+              "type": "string",
+              "maxLength": 60
+            },
+            "hint": {
+              "description": "A sentence that explains it.",
+              "type": "string",
+              "maxLength": 200
+            },
+            "default": {
+              "description": "Whether it starts on.",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "date",
+          "description": "A day, written as year, month, day.",
+          "type": "object",
+          "required": ["key", "type", "label"],
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,29}$",
+              "description": "The name you use in {options.name}."
+            },
+            "type": {
+              "const": "date"
+            },
+            "label": {
+              "description": "What people see next to it.",
+              "type": "string",
+              "maxLength": 60
+            },
+            "hint": {
+              "description": "A sentence that explains it.",
+              "type": "string",
+              "maxLength": 200
+            },
+            "default": {
+              "description": "The day it starts with.",
+              "type": "string",
+              "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "place",
+          "description": "A town or city people search for. Use .name, .lat and .lon. It is rounded to about a kilometre and never shared.",
+          "type": "object",
+          "required": ["key", "type", "label"],
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,29}$",
+              "description": "The name you use in {options.name}."
+            },
+            "type": {
+              "const": "place"
+            },
+            "label": {
+              "description": "What people see next to it.",
+              "type": "string",
+              "maxLength": 60
+            },
+            "hint": {
+              "description": "A sentence that explains it.",
+              "type": "string",
+              "maxLength": 200
+            },
+            "default": {
+              "description": "The place it starts with.",
+              "type": ["object", "null"],
+              "required": ["name", "lat", "lon"],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "lat": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lon": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "place": {
+      "description": "A column, or a corner or edge with the distance from it.",
+      "anyOf": [
+        {
+          "enum": ["left", "center", "right"]
+        },
+        {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": [
+            {
+              "enum": [
+                "top-left",
+                "top",
+                "top-right",
+                "left",
+                "center",
+                "right",
+                "bottom-left",
+                "bottom",
+                "bottom-right"
+              ]
+            },
+            {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            {
+              "type": "number",
+              "minimum": -10000,
+              "maximum": 10000
+            }
+          ]
+        }
+      ]
+    },
+    "member": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,39}$",
+          "not": {
+            "const": "group"
+          }
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 4000
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 4000
+        },
+        "settings": {
+          "type": "object"
+        }
+      }
+    },
+    "widget": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,39}$"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 4000
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 4000
+        },
+        "settings": {
+          "type": "object"
+        },
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/member"
+          }
+        }
+      }
+    }
+  }
+}

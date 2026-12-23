@@ -68,7 +68,7 @@ beforeEach(() => {
   rmSync(path.join(tmp.dir, 'data'), { recursive: true, force: true });
   rmSync(path.join(tmp.dir, 'dist'), { recursive: true, force: true });
 
-  for (const folder of ['photo_packs', 'quote_packs', 'preset_settings']) {
+  for (const folder of ['photo_packs', 'quote_packs', 'preset_settings', 'widgets']) {
     mkdirSync(`data/${folder}`, { recursive: true });
     mkdirSync(`dist/${folder}`, { recursive: true });
   }
@@ -204,12 +204,49 @@ describe('processItem', () => {
       name: 'Preset',
       description: 'd',
       author: 'Alice',
-      settings: { a: 1 },
+      setup: { v: 1, look: { theme: 'dark' } },
     });
 
     const result = await processItem('preset_settings', 'preset.json', ctx());
 
     expect(result!.summary.item_count).toBe(0);
+    expect(readDist('preset_settings', 'preset').settings).toMatchObject({ theme: 'dark' });
+  });
+
+  it('should draw the icon of a widget and publish its sample on its own', async () => {
+    writeItem('widgets', 'fact', {
+      $schema: '../../schema/widget.json',
+      name: 'Fact',
+      description: 'A fact.',
+      type: 'widget',
+      author: 'Alice',
+      icon: 'cat',
+      colour: '#223355',
+      recipe: {
+        v: 1,
+        data: { cat: { url: 'https://catfact.ninja/fact' } },
+        view: { text: '{data.cat.fact}' },
+      },
+      sample: { now: '2026-12-23T12:00:00Z', data: { cat: { fact: 'Cats sleep.' } } },
+    });
+
+    const result = await processItem('widgets', 'fact.json', ctx());
+    const written = readDist('widgets', 'fact');
+
+    expect(result!.summary).toMatchObject({
+      type: 'widgets',
+      kind: 'custom',
+      icon: 'cat',
+      colour: '#223355',
+      item_count: 1,
+      isDark: true,
+    });
+    expect(written.icon_url).toMatch(/\/widget_icons\/fact\.png\?v=[0-9a-f]{8}$/);
+    expect(written).not.toHaveProperty('sample');
+    expect(written).not.toHaveProperty('$schema');
+    expect(readFileSync('dist/widget_icons/fact.png').subarray(1, 4).toString()).toBe('PNG');
+    expect(readFileSync('dist/widget_samples/fact.json', 'utf8')).toContain('Cats sleep.');
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it('should exit when an item fails validation', async () => {
@@ -219,7 +256,9 @@ describe('processItem', () => {
     expect(await rejectionOf(processItem('quote_packs', 'bad.json', ctx()))).toBe(
       'process.exit(1)',
     );
-    expect(console.error).toHaveBeenCalledWith('Quote pack must contain at least one quote');
+    expect(console.error).toHaveBeenCalledWith(
+      'VALIDATION ERROR [quote_packs/bad]: Quote pack must contain at least one quote (field: quotes)',
+    );
   });
 
   it('should exit on a duplicate path', async () => {

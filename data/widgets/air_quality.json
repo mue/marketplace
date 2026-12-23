@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Air quality and UV",
+  "description": "How clean the air is and how strong the sun is where you are.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "wind",
+  "colour": "#4fa3a5",
+  "keywords": ["weather", "health", "uv"],
+  "category_tags": ["nature"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "place",
+        "type": "place",
+        "label": "Place",
+        "default": {
+          "name": "London",
+          "lat": 51.51,
+          "lon": -0.13
+        }
+      }
+    ],
+    "data": {
+      "air": {
+        "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude={options.place.lat}&longitude={options.place.lon}&current=european_aqi,uv_index&timezone=auto",
+        "every": 60
+      }
+    },
+    "view": [
+      {
+        "label": "{options.place.name}"
+      },
+      {
+        "grid": [
+          {
+            "stack": [
+              {
+                "label": "Air quality"
+              },
+              {
+                "value": "{data.air.current.european_aqi | round}"
+              },
+              {
+                "badge": "{data.air.current.european_aqi | steps:Good:20:Fair:40:Moderate:60:Poor:80:Very poor:100:Extremely poor}",
+                "tone": "{data.air.current.european_aqi | steps:good:40:warning:80:bad}"
+              }
+            ],
+            "gap": "small"
+          },
+          {
+            "stack": [
+              {
+                "label": "UV"
+              },
+              {
+                "value": "{data.air.current.uv_index | round}"
+              },
+              {
+                "badge": "{data.air.current.uv_index | round | steps:Low:3:Moderate:6:High:8:Very high:11:Extreme}",
+                "tone": "{data.air.current.uv_index | round | steps:good:3:warning:8:bad}"
+              }
+            ],
+            "gap": "small"
+          }
+        ],
+        "columns": 2
+      },
+      {
+        "link": "https://open-meteo.com/",
+        "text": "Data from Open-Meteo",
+        "size": "small"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "air": {
+        "timezone": "Europe/London",
+        "current": {
+          "time": "2026-12-23T21:00",
+          "interval": 3600,
+          "european_aqi": 35,
+          "uv_index": 0.0,
+          "pm2_5": 7.8
+        }
+      }
+    }
+  }
+}

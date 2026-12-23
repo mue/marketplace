@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/widget.json",
+  "name": "Example custom widget",
+  "description": "A new fact about cats every hour.",
+  "type": "widget",
+  "author": "Mue",
+  "version": "1.0.0",
+  "icon": "cat",
+  "colour": "#d17f9b",
+  "keywords": ["example", "cat"],
+  "category_tags": ["animals"],
+  "recipe": {
+    "v": 1,
+    "data": {
+      "cat": {
+        "url": "https://catfact.ninja/fact",
+        "every": 60
+      }
+    },
+    "view": [
+      {
+        "label": "Cat fact"
+      },
+      {
+        "text": "{data.cat.fact}"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T12:00:00Z",
+    "data": {
+      "cat": {
+        "fact": "Cats sleep for most of the day.",
+        "length": 31
+      }
+    }
+  }
+}

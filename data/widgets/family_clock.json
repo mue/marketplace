@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Family clock",
+  "description": "The time where the people you love are. Change the names and cities to your own.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "users",
+  "colour": "#4d8bb8",
+  "keywords": ["clock", "family", "world clock"],
+  "category_tags": ["productivity"],
+  "items": [
+    {
+      "type": "time",
+      "place": ["left", 24, 0],
+      "settings": {
+        "type": "world",
+        "name": "Family",
+        "cities": [
+          {
+            "id": "home",
+            "zone": "Europe/London",
+            "name": "Home"
+          },
+          {
+            "id": "sister",
+            "zone": "Australia/Sydney",
+            "name": "Sister"
+          },
+          {
+            "id": "grandparents",
+            "zone": "America/Toronto",
+            "name": "Grandparents"
+          }
+        ]
+      }
+    }
+  ]
+}

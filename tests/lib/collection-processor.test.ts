@@ -30,6 +30,7 @@ function makeData(): DataStructure {
     preset_settings: {},
     photo_packs: { pics: summary() },
     quote_packs: { wise: summary() },
+    widgets: {},
   } as DataStructure;
 }
 

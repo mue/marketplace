@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/widget.json",
+  "name": "Example ready-made widget",
+  "description": "The time in two cities.",
+  "type": "widget",
+  "author": "Mue",
+  "version": "1.0.0",
+  "icon": "globe",
+  "colour": "#4d8bb8",
+  "keywords": ["example", "clock"],
+  "category_tags": ["travel"],
+  "items": [
+    {
+      "type": "time",
+      "place": ["left", 24, 0],
+      "settings": {
+        "type": "world",
+        "cities": [
+          {
+            "id": "london",
+            "zone": "Europe/London",
+            "name": ""
+          },
+          {
+            "id": "tokyo",
+            "zone": "Asia/Tokyo",
+            "name": ""
+          }
+        ]
+      }
+    }
+  ]
+}

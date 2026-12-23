@@ -43,7 +43,16 @@ function createFixture(): string {
     name: 'Preset',
     description: 'A preset',
     author: 'Alice',
-    settings: { theme: 'dark' },
+    setup: { v: 1, look: { theme: 'dark' } },
+  });
+
+  write(dir, 'data/widgets/clock.json', {
+    name: 'Clock',
+    description: 'Two clocks',
+    type: 'widget',
+    author: 'Carol',
+    icon: 'clock',
+    items: [{ type: 'time' }, { type: 'group', items: [{ type: 'time' }, { type: 'date' }] }],
   });
 
   write(dir, 'data/photo_packs/pics.json', {
@@ -159,6 +168,7 @@ describe('bundle', () => {
     expect(manifest.curators).toEqual({
       Alice: ['preset_settings/preset', 'photo_packs/pics'],
       Bob: ['photo_packs/api', 'quote_packs/wise'],
+      Carol: ['widgets/clock'],
     });
 
     expect(Object.keys(manifest.collections)).toEqual(['mix']);
@@ -167,7 +177,7 @@ describe('bundle', () => {
     expect(manifest.quote_packs.wise.in_collections).toEqual(['mix']);
     expect(manifest.quote_packs.wise.created_at).toBe('2025-01-02T03:04:05.000Z');
     expect(manifest.photo_packs.pics.colour).toMatch(/^#[0-9a-f]{6}$/);
-    expect(Object.keys(manifest._id_index)).toHaveLength(5);
+    expect(Object.keys(manifest._id_index)).toHaveLength(6);
 
     const pics = readOut(fixture, 'dist/photo_packs/pics.json');
     expect(pics.id).toBe(manifest.photo_packs.pics.id);
@@ -178,23 +188,25 @@ describe('bundle', () => {
     expect(readOut(fixture, 'dist/featured.json')).toEqual({ title: 'T' });
 
     const lite = readOut(fixture, 'dist/manifest-lite.json');
-    expect(lite.items).toHaveLength(4);
+    expect(lite.items).toHaveLength(5);
     expect(lite.collections.map((c: { name: string }) => c.name)).toEqual(['mix']);
 
     const search = readOut(fixture, 'dist/search-index.json');
     expect(search.items).toHaveLength(4);
-    expect(Object.keys(search.authors).sort()).toEqual(['Alice', 'Bob']);
+    expect(search.widgets).toHaveLength(1);
+    expect(Object.keys(search.authors).sort()).toEqual(['Alice', 'Bob', 'Carol']);
+    expect(manifest.widgets.clock).toMatchObject({ kind: 'ready', item_count: 3 });
 
     const stats = readOut(fixture, 'dist/stats.json');
     expect(stats).toMatchObject({
-      total_items: 4,
-      items_by_category: { preset_settings: 1, photo_packs: 2, quote_packs: 1 },
+      total_items: 5,
+      items_by_category: { preset_settings: 1, photo_packs: 2, quote_packs: 1, widgets: 1 },
       total_collections: 1,
-      total_curators: 2,
+      total_curators: 3,
     });
 
     const cache = readOut(fixture, '.build-cache/build-cache.json');
-    expect(Object.keys(cache.gitHistory)).toHaveLength(5);
+    expect(Object.keys(cache.gitHistory)).toHaveLength(6);
     expect(Object.keys(cache.colorCache)).toHaveLength(1);
     expect(Object.keys(cache.photoBlurhashCache)).toHaveLength(2);
   });
@@ -204,7 +216,7 @@ describe('bundle', () => {
 
     expect(exitCode).toBe(0);
     expect(output).toContain('Full rebuild requested, skipping cache');
-    expect(output).toContain('Items:       4');
+    expect(output).toContain('Items:       5');
   }, 30_000);
 
   it('should start fresh when the cache file is corrupt', async () => {

@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Latest earthquakes",
+  "description": "The newest earthquakes around the world, with their size.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "activity",
+  "colour": "#a8623f",
+  "keywords": ["earthquakes", "science", "world"],
+  "category_tags": ["nature", "facts"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "size",
+        "type": "choice",
+        "label": "Smallest size",
+        "choices": [
+          {
+            "value": "2.5",
+            "label": "2.5, about 40 a day"
+          },
+          {
+            "value": "4.5",
+            "label": "4.5, about 10 a day"
+          }
+        ],
+        "default": "4.5"
+      }
+    ],
+    "data": {
+      "quakes": {
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/{options.size}_day.geojson",
+        "every": 15
+      }
+    },
+    "view": [
+      {
+        "label": "Latest earthquakes"
+      },
+      {
+        "list": {
+          "row": [
+            {
+              "badge": "{item.properties.mag | number:1}",
+              "tone": "{item.properties.mag | steps:normal:5:warning:6.5:bad}"
+            },
+            {
+              "stack": [
+                {
+                  "link": "{item.properties.url}",
+                  "text": "{item.properties.place}"
+                },
+                {
+                  "text": "{item.properties.time | relative}",
+                  "size": "small",
+                  "tone": "muted"
+                }
+              ],
+              "gap": "none"
+            }
+          ]
+        },
+        "each": "{data.quakes.features}",
+        "max": 4,
+        "empty": "None in the last day.",
+        "when": "{data.quakes}"
+      },
+      {
+        "link": "https://earthquake.usgs.gov",
+        "text": "Data from the US Geological Survey",
+        "size": "small"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "quakes": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "mag": 4.5,
+              "place": "96 km S of Adak, Alaska",
+              "time": 1798059509083,
+              "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjdtlb"
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "mag": 5.1,
+              "place": "124 km S of Kokopo, Papua New Guinea",
+              "time": 1798056735246,
+              "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u85u"
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "mag": 5.3,
+              "place": "South Sandwich Islands region",
+              "time": 1798042915041,
+              "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u83r"
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "mag": 4.9,
+              "place": "71 km SSE of Copiapó, Chile",
+              "time": 1798041424809,
+              "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u83i"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

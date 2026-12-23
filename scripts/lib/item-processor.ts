@@ -7,16 +7,21 @@ import {
   generateSearchText,
   readJSON,
   writeJSON,
+  formatValidationError,
 } from '../utils.js';
 
 import { extractIconColour, attachPhotoBlurhashes } from './image-processing.js';
+import { settingsForMue7 } from './setups.js';
+import { countWidgets, isDarkColour, writeWidgetExtras } from './widgets.js';
 import type {
   FolderType,
   ItemData,
   IdRegistry,
   ExtendedItemSummary,
   PhotoPackItem,
+  PresetSettingsItem,
   QuotePackItem,
+  WidgetItem,
   BuildCacheData,
 } from '../types.js';
 
@@ -45,7 +50,7 @@ export async function processItem(
   ctx: ItemProcessorContext,
 ): Promise<ProcessedItem | null> {
   const path = `./data/${folder}/${item}`;
-  const file = await readJSON<ItemData>(path);
+  let file = await readJSON<ItemData>(path);
 
   if (file.draft === true) return null;
 
@@ -54,7 +59,7 @@ export async function processItem(
 
   const validation = validateItem(file, folder, canonicalPath);
   if (!validation.success) {
-    console.error(validation.error?.message ?? 'Validation failed');
+    console.error(formatValidationError(validation.error!));
     process.exit(1);
   }
 
@@ -77,6 +82,15 @@ export async function processItem(
   ctx.idRegistry.paths.add(canonicalPath);
   ctx.idRegistry.hashes.set(stableHash, canonicalPath);
 
+  if (folder === 'widgets') {
+    file = await writeWidgetExtras(name, file as WidgetItem);
+  }
+
+  if (folder === 'preset_settings') {
+    const preset = file as PresetSettingsItem;
+    preset.settings ??= settingsForMue7(preset.setup);
+  }
+
   const timestamps = ctx.gitHistoryMap.get(path);
   const now = new Date().toISOString();
   file.created_at = timestamps?.created_at ?? now;
@@ -84,7 +98,10 @@ export async function processItem(
 
   let isDark = false;
   let isLight = false;
-  if (file.icon_url) {
+  if (folder === 'widgets' && file.colour) {
+    isDark = isDarkColour(file.colour);
+    isLight = !isDark;
+  } else if (file.icon_url) {
     const colour = await extractIconColour(file.icon_url, ctx.cache);
 
     if (colour) {
@@ -136,13 +153,19 @@ export async function processItem(
     canonical_path: canonicalPath,
     type: folder,
     item_count:
-      (file as PhotoPackItem).photos?.length ?? (file as QuotePackItem).quotes?.length ?? 0,
+      folder === 'widgets'
+        ? countWidgets(file as WidgetItem)
+        : ((file as PhotoPackItem).photos?.length ?? (file as QuotePackItem).quotes?.length ?? 0),
     created_at: file.created_at!,
     updated_at: file.updated_at!,
     search_text: generateSearchText(file, canonicalPath, file.author),
     slug: generateSlug(file.name),
     isDark,
     isLight,
+    ...(folder === 'widgets' && {
+      kind: (file as WidgetItem).recipe ? ('custom' as const) : ('ready' as const),
+      icon: (file as WidgetItem).icon,
+    }),
     ...(folder === 'photo_packs' && {
       api_enabled: (file as PhotoPackItem).api_enabled,
       api_provider: (file as PhotoPackItem).api_provider,

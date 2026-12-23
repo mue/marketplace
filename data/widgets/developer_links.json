@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Developer links",
+  "description": "The sites developers open every day, ready to press.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "wrench",
+  "colour": "#46566b",
+  "keywords": ["developer", "links", "code"],
+  "category_tags": ["professional", "productivity"],
+  "items": [
+    {
+      "type": "quicklinks",
+      "place": "center",
+      "settings": {
+        "links": [
+          {
+            "name": "GitHub",
+            "url": "https://github.com"
+          },
+          {
+            "name": "MDN",
+            "url": "https://developer.mozilla.org"
+          },
+          {
+            "name": "Stack Overflow",
+            "url": "https://stackoverflow.com"
+          },
+          {
+            "name": "npm",
+            "url": "https://www.npmjs.com"
+          },
+          {
+            "name": "Can I use",
+            "url": "https://caniuse.com"
+          }
+        ]
+      }
+    }
+  ]
+}

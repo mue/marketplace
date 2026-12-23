@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Cat fact",
+  "description": "A new fact about cats every hour.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "cat",
+  "colour": "#d17f9b",
+  "keywords": ["cat", "facts", "fun"],
+  "category_tags": ["animals", "facts"],
+  "recipe": {
+    "v": 1,
+    "data": {
+      "cat": {
+        "url": "https://catfact.ninja/fact?max_length=200",
+        "every": 60
+      }
+    },
+    "view": [
+      {
+        "label": "Cat fact"
+      },
+      {
+        "text": "{data.cat.fact}"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "cat": {
+        "fact": "The first cartoon cat was Felix the Cat in 1919. In 1940, Tom and Jerry starred in the first theatrical cartoon “Puss Gets the Boot.” In 1981 Andrew Lloyd Weber created the musical Cats, based on T.S. Eliot’s Old Possum’s Book of Practical Cats.",
+        "length": 245
+      }
+    }
+  }
+}

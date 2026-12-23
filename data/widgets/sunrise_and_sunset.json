@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Sunrise and sunset",
+  "description": "When the sun comes up and goes down where you are.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "sunrise",
+  "colour": "#e98a4b",
+  "keywords": ["sun", "weather", "daylight"],
+  "category_tags": ["nature"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "place",
+        "type": "place",
+        "label": "Place",
+        "default": {
+          "name": "London",
+          "lat": 51.51,
+          "lon": -0.13
+        }
+      }
+    ],
+    "data": {
+      "sun": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude={options.place.lat}&longitude={options.place.lon}&daily=sunrise,sunset,daylight_duration&timezone=auto&timeformat=unixtime&forecast_days=1",
+        "every": 180
+      }
+    },
+    "view": [
+      {
+        "label": "{options.place.name}"
+      },
+      {
+        "grid": [
+          {
+            "row": [
+              {
+                "icon": "sunrise"
+              },
+              {
+                "stack": [
+                  {
+                    "label": "Sunrise"
+                  },
+                  {
+                    "value": "{data.sun.daily.sunrise.0 | time:data.sun.timezone}"
+                  }
+                ],
+                "gap": "none"
+              }
+            ]
+          },
+          {
+            "row": [
+              {
+                "icon": "sunset"
+              },
+              {
+                "stack": [
+                  {
+                    "label": "Sunset"
+                  },
+                  {
+                    "value": "{data.sun.daily.sunset.0 | time:data.sun.timezone}"
+                  }
+                ],
+                "gap": "none"
+              }
+            ]
+          }
+        ],
+        "columns": 2
+      },
+      {
+        "text": "{data.sun.daily.daylight_duration.0 | divide:3600 | number:1} hours of daylight",
+        "size": "small",
+        "tone": "muted",
+        "when": "{data.sun.daily.daylight_duration.0}"
+      },
+      {
+        "link": "https://open-meteo.com/",
+        "text": "Data from Open-Meteo",
+        "size": "small"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "sun": {
+        "timezone": "Europe/London",
+        "daily": {
+          "time": [1797984000],
+          "sunrise": [1798013077],
+          "sunset": [1798041281],
+          "daylight_duration": [28194.14]
+        }
+      }
+    }
+  }
+}

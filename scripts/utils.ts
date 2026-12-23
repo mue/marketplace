@@ -1,7 +1,16 @@
 import crypto from 'crypto';
 import fs from 'node:fs/promises';
 
-import type { ItemData, FolderType, PhotoPackItem, QuotePackItem } from './types.js';
+import { checkSetup } from './lib/setups.js';
+import { checkWidget, describeProblems } from './lib/widgets.js';
+import type {
+  ItemData,
+  FolderType,
+  PhotoPackItem,
+  PresetSettingsItem,
+  QuotePackItem,
+  WidgetItem,
+} from './types.js';
 import { ID_CONFIG, VALIDATION_CONFIG } from './config.js';
 
 export async function readJSON<T = unknown>(path: string): Promise<T> {
@@ -152,6 +161,36 @@ export function validateItem(
         error: {
           field: 'quotes',
           message: 'Quote pack must contain at least one quote',
+          canonicalPath,
+        },
+      };
+    }
+  }
+
+  if (folder === 'preset_settings') {
+    const { setup, settings } = file as PresetSettingsItem;
+    const problems = checkSetup(setup, settings);
+
+    if (problems.length) {
+      return {
+        success: false,
+        error: {
+          field: 'setup',
+          message: `This setup needs a few changes:${describeProblems(problems)}`,
+          canonicalPath,
+        },
+      };
+    }
+  }
+
+  if (folder === 'widgets') {
+    const problems = checkWidget(file as WidgetItem);
+
+    if (problems.length) {
+      return {
+        success: false,
+        error: {
+          message: `This widget needs a few changes:${describeProblems(problems)}`,
           canonicalPath,
         },
       };

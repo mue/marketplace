@@ -4,11 +4,13 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { generateStableHash, validateItem, formatValidationError } from '@/utils.js';
-import type { CollectionFile, FolderType, ItemData } from '@/types.js';
+import { FOLDERS } from '@/config.js';
+import { settingsForMue7 } from '@/lib/setups.js';
+import { buildWidgetSchema } from '@/schema.js';
+import type { CollectionFile, ItemData, PresetSettingsItem } from '@/types.js';
 
 // checks the real marketplace content in data/, so a broken pack fails CI before it ships
 const DATA_DIR = path.join(import.meta.dir, '..', 'data');
-const FOLDERS: FolderType[] = ['preset_settings', 'photo_packs', 'quote_packs'];
 
 function readDir<T>(folder: string): Array<{ name: string; file: T }> {
   return readdirSync(path.join(DATA_DIR, folder)).map((entry) => ({
@@ -74,6 +76,51 @@ describe('marketplace data', () => {
       expect(seen.get(hash) ?? canonicalPath).toBe(canonicalPath);
       seen.set(hash, canonicalPath);
     }
+  });
+});
+
+describe('setups', () => {
+  const setups = published.filter((i) => i.folder === 'preset_settings');
+  const packIds = new Set(
+    published.map((i) => generateStableHash(`${i.folder}/${i.name}`, i.file.author)),
+  );
+
+  it.each(setups.map((i) => [i.name, i.file as PresetSettingsItem] as const))(
+    '%s looks the same in Mue 7 and 8',
+    (_name, { setup, settings }) => {
+      const { order, ...expected } = settingsForMue7(setup);
+
+      expect(settings).toMatchObject(expected);
+      expect(order).toBeString();
+      expect((setup.packs ?? []).filter((id) => !packIds.has(id))).toEqual([]);
+    },
+  );
+});
+
+describe('schema/widget.json', () => {
+  it('should be up to date. Run bun run schema if not', () => {
+    const saved = JSON.parse(readFileSync(path.join(DATA_DIR, '../schema/widget.json'), 'utf8'));
+    expect(saved).toEqual(JSON.parse(JSON.stringify(buildWidgetSchema())));
+  });
+});
+
+describe('examples', () => {
+  const examples: Array<[string, (typeof FOLDERS)[number]]> = [
+    ['photo_pack', 'photo_packs'],
+    ['api_photo_pack', 'photo_packs'],
+    ['quote_pack', 'quote_packs'],
+    ['setup', 'preset_settings'],
+    ['custom_widget', 'widgets'],
+    ['ready_made_widget', 'widgets'],
+  ];
+
+  it.each(examples)('%s should be a valid item', (name, folder) => {
+    const file = JSON.parse(
+      readFileSync(path.join(DATA_DIR, `../examples/${name}.json`), 'utf8'),
+    ) as ItemData;
+    const result = validateItem(file, folder, `examples/${name}`);
+
+    expect(result.success ? 'valid' : formatValidationError(result.error!)).toBe('valid');
   });
 });
 

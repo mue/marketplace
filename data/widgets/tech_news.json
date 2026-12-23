@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Tech news",
+  "description": "The newest stories from The Verge, Ars Technica and Hacker News.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "newspaper",
+  "colour": "#6a5acd",
+  "keywords": ["news", "technology", "headlines"],
+  "category_tags": ["productivity"],
+  "items": [
+    {
+      "type": "news",
+      "place": ["right", 24, 0],
+      "width": 360,
+      "settings": {
+        "name": "Tech news",
+        "feeds": [
+          {
+            "url": "https://www.theverge.com/rss/index.xml",
+            "title": "The Verge"
+          },
+          {
+            "url": "https://feeds.arstechnica.com/arstechnica/index",
+            "title": "Ars Technica"
+          },
+          {
+            "url": "https://hnrss.org/frontpage",
+            "title": "Hacker News"
+          }
+        ],
+        "count": 6
+      }
+    }
+  ]
+}

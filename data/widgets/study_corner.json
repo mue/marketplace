@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Study corner",
+  "description": "A countdown to your exams, a todo list and notes, together in one group.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "graduation-cap",
+  "colour": "#5f8a4c",
+  "keywords": ["study", "school", "exams"],
+  "category_tags": ["productivity"],
+  "items": [
+    {
+      "type": "group",
+      "place": ["right", 24, 0],
+      "settings": {
+        "description": "Study"
+      },
+      "items": [
+        {
+          "type": "countdown",
+          "settings": {
+            "name": "Exams",
+            "date": "2027-05-10"
+          }
+        },
+        {
+          "type": "todo",
+          "width": 320
+        },
+        {
+          "type": "notes",
+          "width": 320
+        }
+      ]
+    }
+  ]
+}

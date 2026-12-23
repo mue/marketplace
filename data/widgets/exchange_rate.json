@@ -1,0 +1,175 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Exchange rate",
+  "description": "What an amount of money is worth in another currency.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "banknote",
+  "colour": "#3f8f6b",
+  "keywords": ["money", "currency", "travel"],
+  "category_tags": ["productivity", "travel"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "Amount",
+        "default": 1,
+        "min": 0
+      },
+      {
+        "key": "from",
+        "type": "choice",
+        "label": "From",
+        "choices": [
+          {
+            "value": "GBP",
+            "label": "Pound"
+          },
+          {
+            "value": "USD",
+            "label": "US dollar"
+          },
+          {
+            "value": "EUR",
+            "label": "Euro"
+          },
+          {
+            "value": "AUD",
+            "label": "Australian dollar"
+          },
+          {
+            "value": "CAD",
+            "label": "Canadian dollar"
+          },
+          {
+            "value": "CHF",
+            "label": "Swiss franc"
+          },
+          {
+            "value": "INR",
+            "label": "Indian rupee"
+          },
+          {
+            "value": "JPY",
+            "label": "Japanese yen"
+          }
+        ]
+      },
+      {
+        "key": "to",
+        "type": "choice",
+        "label": "To",
+        "choices": [
+          {
+            "value": "GBP",
+            "label": "Pound"
+          },
+          {
+            "value": "USD",
+            "label": "US dollar"
+          },
+          {
+            "value": "EUR",
+            "label": "Euro"
+          },
+          {
+            "value": "AUD",
+            "label": "Australian dollar"
+          },
+          {
+            "value": "CAD",
+            "label": "Canadian dollar"
+          },
+          {
+            "value": "CHF",
+            "label": "Swiss franc"
+          },
+          {
+            "value": "INR",
+            "label": "Indian rupee"
+          },
+          {
+            "value": "JPY",
+            "label": "Japanese yen"
+          }
+        ],
+        "default": "EUR"
+      }
+    ],
+    "data": {
+      "rates": {
+        "url": "https://api.frankfurter.dev/v2/rates?base={options.from}&quotes={options.to}&from={now | shift:-30 | part:date}",
+        "every": 360
+      }
+    },
+    "view": [
+      {
+        "label": "{options.amount | currency:options.from}"
+      },
+      {
+        "value": "{data.rates | last | get:rate | times:options.amount | currency:options.to}"
+      },
+      {
+        "spark": "{data.rates | pick:rate}",
+        "label": "{options.from} to {options.to} over the last 30 days"
+      },
+      {
+        "text": "1 {options.from} = {data.rates | last | get:rate} {options.to}",
+        "size": "small",
+        "tone": "muted",
+        "when": "{data.rates | last | get:rate}"
+      },
+      {
+        "link": "https://frankfurter.dev",
+        "text": "Rates from Frankfurter",
+        "size": "small"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "rates": [
+        {
+          "date": "2026-12-18",
+          "base": "GBP",
+          "quote": "EUR",
+          "rate": 1.1949
+        },
+        {
+          "date": "2026-12-19",
+          "base": "GBP",
+          "quote": "EUR",
+          "rate": 1.195
+        },
+        {
+          "date": "2026-12-20",
+          "base": "GBP",
+          "quote": "EUR",
+          "rate": 1.1952
+        },
+        {
+          "date": "2026-12-21",
+          "base": "GBP",
+          "quote": "EUR",
+          "rate": 1.1949
+        },
+        {
+          "date": "2026-12-22",
+          "base": "GBP",
+          "quote": "EUR",
+          "rate": 1.1954
+        },
+        {
+          "date": "2026-12-23",
+          "base": "GBP",
+          "quote": "EUR",
+          "rate": 1.1954
+        }
+      ]
+    }
+  }
+}

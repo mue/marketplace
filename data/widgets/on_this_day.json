@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "On this day",
+  "description": "Things that happened on today’s date in the past.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "landmark",
+  "colour": "#8a6a4f",
+  "keywords": ["history", "facts", "wikipedia"],
+  "category_tags": ["facts", "wisdom"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "How many",
+        "default": 2,
+        "min": 1,
+        "max": 5
+      }
+    ],
+    "data": {
+      "day": {
+        "url": "https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/{now | part:month}/{now | part:day}",
+        "every": 720
+      }
+    },
+    "view": [
+      {
+        "label": "On {now | date:day}"
+      },
+      {
+        "list": {
+          "stack": [
+            {
+              "link": "{item.pages.0.content_urls.desktop.page}",
+              "text": "{item.year}"
+            },
+            {
+              "text": "{item.text}",
+              "lines": 4
+            }
+          ],
+          "gap": "none"
+        },
+        "each": "{data.day.selected}",
+        "max": "{options.amount}"
+      },
+      {
+        "link": "https://en.wikipedia.org/wiki/Wikipedia:On_this_day/Today",
+        "text": "From Wikipedia, CC BY-SA",
+        "size": "small"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "day": {
+        "selected": [
+          {
+            "text": "The Guinean military engineered a coup d'état, announcing that it planned to rule the country for two years prior to a new presidential election.",
+            "year": 2008,
+            "pages": [
+              {
+                "title": "Republic_of_Guinea_Armed_Forces",
+                "content_urls": {
+                  "desktop": {
+                    "page": "https://en.wikipedia.org/wiki/Republic_of_Guinea_Armed_Forces"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "text": "The Pioneer Helmet, one of only six Anglo-Saxon helmets to be discovered, was first placed on public display.",
+            "year": 1997,
+            "pages": [
+              {
+                "title": "Pioneer_Helmet",
+                "content_urls": {
+                  "desktop": {
+                    "page": "https://en.wikipedia.org/wiki/Pioneer_Helmet"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "text": "About 88 percent of eligible voters in Slovenia voted to secede from the Socialist Federal Republic of Yugoslavia.",
+            "year": 1990,
+            "pages": [
+              {
+                "title": "1990_Slovenian_independence_referendum",
+                "content_urls": {
+                  "desktop": {
+                    "page": "https://en.wikipedia.org/wiki/1990_Slovenian_independence_referendum"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "text": "An engine fire caused Aeroflot Flight 3519 to crash shortly after takeoff from Krasnoyarsk, USSR, killing all but one of the 111 people on board.",
+            "year": 1984,
+            "pages": [
+              {
+                "title": "Aeroflot_Flight_3519",
+                "content_urls": {
+                  "desktop": {
+                    "page": "https://en.wikipedia.org/wiki/Aeroflot_Flight_3519"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

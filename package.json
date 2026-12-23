@@ -13,6 +13,7 @@
   "scripts": {
     "build": "bun scripts/bundle.ts",
     "build:full": "bun scripts/bundle.ts --full",
+    "schema": "bun scripts/schema.ts && oxfmt schema",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
@@ -22,8 +23,10 @@
     "test:coverage": "bun test --coverage"
   },
   "dependencies": {
+    "@mue/widget-kit": "github:mue/widget-kit#v0.3.0",
     "blurhash": "^2.0.5",
     "fast-average-color-node": "^3.2.0",
+    "lucide-static": "^1.96.0",
     "p-limit": "^7.3.0",
     "sharp": "^0.34.5",
     "simple-git": "^3.36.0"

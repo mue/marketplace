@@ -30,10 +30,48 @@ export const OUTPUT_CONFIG = {
   SCHEMA_VERSION: '3.0',
 } as const;
 
+export const FOLDERS = ['preset_settings', 'photo_packs', 'quote_packs', 'widgets'] as const;
+
+export const WIDGET_CONFIG = {
+  ICON_URL: 'https://marketplace-data.muetab.com/widget_icons',
+  COLOUR: '#46566b',
+  SAMPLE_MAX_LENGTH: 20_000,
+  TYPES: [
+    'search',
+    'greeting',
+    'time',
+    'date',
+    'quicklinks',
+    'quote',
+    'message',
+    'weather',
+    'notes',
+    'todo',
+    'countdown',
+    'news',
+    'embed',
+    'group',
+    'custom',
+    'refresh',
+    'maximise',
+    'settingsButton',
+  ],
+  PERSONAL: {
+    greeting: ['name', 'birthday', 'customEvents'],
+    time: ['timezone'],
+    notes: ['text'],
+    todo: ['items'],
+    weather: ['location'],
+    quicklinks: ['bookmarkSync'],
+    embed: ['refusedUrl'],
+  } as Record<string, string[]>,
+} as const;
+
 export const VALIDATION_CONFIG = {
   REQUIRED_FIELDS: {
     photo_packs: ['name', 'description', 'author', 'icon_url', 'photos'],
     quote_packs: ['name', 'description', 'author', 'quotes'],
-    preset_settings: ['name', 'description', 'author', 'settings'],
+    preset_settings: ['name', 'description', 'author', 'setup'],
+    widgets: ['name', 'description', 'author'],
   },
 } as const;

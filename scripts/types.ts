@@ -1,4 +1,7 @@
-export type FolderType = 'photo_packs' | 'quote_packs' | 'preset_settings';
+import type { Recipe } from '@mue/widget-kit/recipe';
+import type { Setup, SetupWidget } from '@mue/widget-kit/setup';
+
+export type FolderType = 'photo_packs' | 'quote_packs' | 'preset_settings' | 'widgets';
 
 export type CategoryTag =
   // General themes
@@ -122,7 +125,8 @@ export interface PresetSettingsItem {
   name: string;
   description: string;
   author: string;
-  settings: Record<string, unknown>;
+  setup: Setup;
+  settings?: Record<string, unknown>; // What Mue 7 reads. Made from the setup when left out
   language?: string;
   keywords?: string[]; // Manual curated keywords for better discovery
   category_tags?: CategoryTag[]; // Predefined category tags
@@ -136,7 +140,36 @@ export interface PresetSettingsItem {
   updated_at?: string;
 }
 
-export type ItemData = PhotoPackItem | QuotePackItem | PresetSettingsItem;
+export interface WidgetSample {
+  now: string;
+  data: Record<string, unknown>;
+}
+
+export interface WidgetItem {
+  $schema?: string;
+  name: string;
+  description: string;
+  type: 'widget';
+  author: string;
+  version?: string;
+  icon?: string;
+  recipe?: Recipe; // A custom widget
+  items?: SetupWidget[]; // Built-in widgets that are already set up
+  sample?: WidgetSample; // Saved answers for the preview, published on their own
+  language?: string;
+  keywords?: string[];
+  category_tags?: CategoryTag[];
+  draft?: boolean;
+  icon_url?: string;
+  colour?: string;
+  blurhash?: string;
+  id?: string;
+  canonical_path?: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export type ItemData = PhotoPackItem | QuotePackItem | PresetSettingsItem | WidgetItem;
 
 export interface CollectionFile {
   name: string;
@@ -191,6 +224,7 @@ export interface DataStructure {
   preset_settings: Record<string, ItemSummary>;
   photo_packs: Record<string, ItemSummary>;
   quote_packs: Record<string, ItemSummary>;
+  widgets: Record<string, ItemSummary>;
 }
 
 export interface Curators {
@@ -214,6 +248,7 @@ export interface ManifestOutput {
   preset_settings: Record<string, ItemSummary>;
   photo_packs: Record<string, ItemSummary>;
   quote_packs: Record<string, ItemSummary>;
+  widgets: Record<string, ItemSummary>;
   _id_index: IdIndex;
 }
 
@@ -237,19 +272,24 @@ export interface ExtendedItemSummary extends ItemSummary {
   cache_refresh_interval?: number;
   requires_api_key?: boolean;
   settings_schema?: PhotoPackItem['settings_schema'];
+  kind?: 'custom' | 'ready'; // Widgets only
+  icon?: string;
+}
+
+export interface SearchIndexItem {
+  id: string;
+  canonical_path: string;
+  type: FolderType;
+  search_text: string;
+  display_name: string;
+  author: string;
+  keywords?: string[];
+  category_tags?: CategoryTag[];
 }
 
 export interface SearchIndex {
-  items: Array<{
-    id: string;
-    canonical_path: string;
-    type: FolderType;
-    search_text: string;
-    display_name: string;
-    author: string;
-    keywords?: string[];
-    category_tags?: CategoryTag[];
-  }>;
+  items: SearchIndexItem[];
+  widgets: SearchIndexItem[]; // On their own, because Mue 7 can't install them
   authors: Record<string, string[]>; // author -> item IDs
   keywords: Record<string, string[]>; // keyword -> item IDs
   category_tags: Record<CategoryTag, string[]>; // category_tag -> item IDs
@@ -261,6 +301,7 @@ export interface StatsOutput {
   total_collections: number;
   total_curators: number;
   recent_items: ExtendedItemSummary[];
+  recent_widgets: ExtendedItemSummary[]; // On their own, because Mue 7 can't install them
   generated_at: string;
 }
 

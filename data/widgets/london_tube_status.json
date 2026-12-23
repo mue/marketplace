@@ -1,0 +1,173 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "London tube status",
+  "description": "Which tube lines are running well and which have delays.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "train-front",
+  "colour": "#2c4fa3",
+  "keywords": ["london", "tube", "travel"],
+  "category_tags": ["travel", "urban"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "all",
+        "type": "switch",
+        "label": "Show lines without problems",
+        "default": true
+      }
+    ],
+    "data": {
+      "lines": {
+        "url": "https://api.tfl.gov.uk/Line/Mode/tube/Status",
+        "every": 5
+      }
+    },
+    "view": [
+      {
+        "list": {
+          "row": [
+            {
+              "text": "{item.name}"
+            },
+            {
+              "badge": "{item.lineStatuses.0.statusSeverityDescription}",
+              "tone": "{item.lineStatuses.0.statusSeverity | steps:bad:7:warning:10:good:11:muted}"
+            }
+          ],
+          "align": "spread",
+          "when": "{item.lineStatuses.0.statusSeverity | is:10:18 | if:options.all:true}"
+        },
+        "each": "{data.lines}",
+        "max": 15,
+        "gap": "small",
+        "empty": "Good service on every line.",
+        "when": "{data.lines}"
+      },
+      {
+        "link": "https://tfl.gov.uk/tube-dlr-overground/status/",
+        "text": "Powered by TfL Open Data",
+        "size": "small"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "lines": [
+        {
+          "id": "bakerloo",
+          "name": "Bakerloo",
+          "lineStatuses": [
+            {
+              "statusSeverity": 10,
+              "statusSeverityDescription": "Good Service"
+            }
+          ]
+        },
+        {
+          "id": "central",
+          "name": "Central",
+          "lineStatuses": [
+            {
+              "statusSeverity": 9,
+              "statusSeverityDescription": "Minor Delays"
+            }
+          ]
+        },
+        {
+          "id": "circle",
+          "name": "Circle",
+          "lineStatuses": [
+            {
+              "statusSeverity": 10,
+              "statusSeverityDescription": "Good Service"
+            }
+          ]
+        },
+        {
+          "id": "district",
+          "name": "District",
+          "lineStatuses": [
+            {
+              "statusSeverity": 10,
+              "statusSeverityDescription": "Good Service"
+            }
+          ]
+        },
+        {
+          "id": "hammersmith-city",
+          "name": "Hammersmith & City",
+          "lineStatuses": [
+            {
+              "statusSeverity": 10,
+              "statusSeverityDescription": "Good Service"
+            }
+          ]
+        },
+        {
+          "id": "jubilee",
+          "name": "Jubilee",
+          "lineStatuses": [
+            {
+              "statusSeverity": 10,
+              "statusSeverityDescription": "Good Service"
+            }
+          ]
+        },
+        {
+          "id": "metropolitan",
+          "name": "Metropolitan",
+          "lineStatuses": [
+            {
+              "statusSeverity": 9,
+              "statusSeverityDescription": "Minor Delays"
+            }
+          ]
+        },
+        {
+          "id": "northern",
+          "name": "Northern",
+          "lineStatuses": [
+            {
+              "statusSeverity": 10,
+              "statusSeverityDescription": "Good Service"
+            }
+          ]
+        },
+        {
+          "id": "piccadilly",
+          "name": "Piccadilly",
+          "lineStatuses": [
+            {
+              "statusSeverity": 10,
+              "statusSeverityDescription": "Good Service"
+            }
+          ]
+        },
+        {
+          "id": "victoria",
+          "name": "Victoria",
+          "lineStatuses": [
+            {
+              "statusSeverity": 10,
+              "statusSeverityDescription": "Good Service"
+            }
+          ]
+        },
+        {
+          "id": "waterloo-city",
+          "name": "Waterloo & City",
+          "lineStatuses": [
+            {
+              "statusSeverity": 10,
+              "statusSeverityDescription": "Good Service"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

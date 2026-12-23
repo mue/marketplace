@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Dog photo",
+  "description": "A different dog every hour.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "dog",
+  "colour": "#c49a6c",
+  "keywords": ["dog", "photo", "fun"],
+  "category_tags": ["animals"],
+  "recipe": {
+    "v": 1,
+    "data": {
+      "dog": {
+        "url": "https://dog.ceo/api/breeds/image/random",
+        "every": 60
+      }
+    },
+    "images": ["images.dog.ceo"],
+    "view": [
+      {
+        "image": "{data.dog.message}",
+        "alt": "A dog"
+      },
+      {
+        "link": "https://dog.ceo/dog-api/",
+        "text": "From Dog CEO",
+        "size": "small"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "dog": {
+        "message": "https://images.dog.ceo/breeds/collie-border/n02106166_3882.jpg",
+        "status": "success"
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@ import type {
   ManifestOutput,
   ManifestLite,
   SearchIndex,
+  SearchIndexItem,
   StatsOutput,
   ExtendedItemSummary,
   CategoryTag,
@@ -60,7 +61,21 @@ export function buildManifestLite(
   };
 }
 
+const searchable = (item: ExtendedItemSummary): SearchIndexItem => ({
+  id: item.id,
+  canonical_path: item.canonical_path,
+  type: item.type,
+  search_text: item.search_text,
+  display_name: item.display_name,
+  author: item.author,
+  keywords: item.keywords,
+  category_tags: item.category_tags,
+});
+
 export function buildSearchIndex(allItems: ExtendedItemSummary[]): SearchIndex {
+  const packs = allItems.filter((item) => item.type !== 'widgets');
+  const widgets = allItems.filter((item) => item.type === 'widgets');
+
   const authorsMap: Record<string, string[]> = {};
   const keywordsMap: Record<string, string[]> = {};
   const categoryTagsMap: Record<string, string[]> = {};
@@ -78,16 +93,8 @@ export function buildSearchIndex(allItems: ExtendedItemSummary[]): SearchIndex {
   }
 
   return {
-    items: allItems.map((item) => ({
-      id: item.id,
-      canonical_path: item.canonical_path,
-      type: item.type,
-      search_text: item.search_text,
-      display_name: item.display_name,
-      author: item.author,
-      keywords: item.keywords,
-      category_tags: item.category_tags,
-    })),
+    items: packs.map(searchable),
+    widgets: widgets.map(searchable),
     authors: authorsMap,
     keywords: keywordsMap,
     category_tags: categoryTagsMap as Record<CategoryTag, string[]>,
@@ -101,6 +108,9 @@ export function buildStats(
   curators: Curators,
   generatedAt: string,
 ): StatsOutput {
+  const newest = (wanted: (item: ExtendedItemSummary) => boolean) =>
+    sortedItems.filter(wanted).slice(0, OUTPUT_CONFIG.RECENT_ITEMS_COUNT);
+
   const sortedItems = [...allItems].sort(
     (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
   );
@@ -111,10 +121,12 @@ export function buildStats(
       preset_settings: Object.keys(data.preset_settings).length,
       photo_packs: Object.keys(data.photo_packs).length,
       quote_packs: Object.keys(data.quote_packs).length,
+      widgets: Object.keys(data.widgets).length,
     },
     total_collections: Object.keys(collections).length,
     total_curators: Object.keys(curators).length,
-    recent_items: sortedItems.slice(0, OUTPUT_CONFIG.RECENT_ITEMS_COUNT),
+    recent_items: newest((item) => item.type !== 'widgets'),
+    recent_widgets: newest((item) => item.type === 'widgets'),
     generated_at: generatedAt,
   };
 }

@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Next F1 race",
+  "description": "Where and when the next Formula 1 race is, with the ones after it.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "flag",
+  "colour": "#d8352a",
+  "keywords": ["formula 1", "f1", "sport"],
+  "category_tags": ["sports", "vehicles"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "more",
+        "type": "switch",
+        "label": "Show the races after it",
+        "default": true
+      }
+    ],
+    "data": {
+      "season": {
+        "url": "https://api.jolpi.ca/ergast/f1/current/races/",
+        "every": 720
+      }
+    },
+    "view": [
+      {
+        "label": "Next race"
+      },
+      {
+        "list": [
+          {
+            "text": "{item.raceName}",
+            "size": "large",
+            "bold": true
+          },
+          {
+            "text": "{item.Circuit.circuitName}, {item.Circuit.Location.country}",
+            "size": "small",
+            "tone": "muted"
+          },
+          {
+            "text": "{item.date | at:item.time | date:full}, {item.date | at:item.time | time}"
+          },
+          {
+            "badge": "{item.date | at:item.time | countdown}",
+            "tone": "good"
+          }
+        ],
+        "each": "{data.season.MRData.RaceTable.Races | upcoming:date}",
+        "max": 1,
+        "empty": "No more races this season."
+      },
+      {
+        "list": {
+          "row": [
+            {
+              "text": "{item.raceName}",
+              "size": "small"
+            },
+            {
+              "text": "{item.date | date:day}",
+              "size": "small",
+              "tone": "muted"
+            }
+          ],
+          "align": "spread"
+        },
+        "each": "{data.season.MRData.RaceTable.Races | upcoming:date | skip:1}",
+        "max": 3,
+        "gap": "small",
+        "when": "{options.more}"
+      },
+      {
+        "link": "https://github.com/jolpica/jolpica-f1",
+        "text": "Data from Jolpica F1",
+        "size": "small"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-04-28T12:00:00Z",
+    "data": {
+      "season": {
+        "MRData": {
+          "RaceTable": {
+            "season": "2026",
+            "Races": [
+              {
+                "season": "2026",
+                "round": "3",
+                "raceName": "Japanese Grand Prix",
+                "date": "2026-03-29",
+                "time": "05:00:00Z",
+                "Circuit": {
+                  "circuitName": "Suzuka Circuit",
+                  "Location": {
+                    "locality": "Suzuka",
+                    "country": "Japan"
+                  }
+                }
+              },
+              {
+                "season": "2026",
+                "round": "4",
+                "raceName": "Miami Grand Prix",
+                "date": "2026-05-03",
+                "time": "20:00:00Z",
+                "Circuit": {
+                  "circuitName": "Miami International Autodrome",
+                  "Location": {
+                    "locality": "Miami",
+                    "country": "USA"
+                  }
+                }
+              },
+              {
+                "season": "2026",
+                "round": "5",
+                "raceName": "Canadian Grand Prix",
+                "date": "2026-05-24",
+                "time": "20:00:00Z",
+                "Circuit": {
+                  "circuitName": "Circuit Gilles Villeneuve",
+                  "Location": {
+                    "locality": "Montreal",
+                    "country": "Canada"
+                  }
+                }
+              },
+              {
+                "season": "2026",
+                "round": "6",
+                "raceName": "Monaco Grand Prix",
+                "date": "2026-06-07",
+                "time": "13:00:00Z",
+                "Circuit": {
+                  "circuitName": "Circuit de Monaco",
+                  "Location": {
+                    "locality": "Monte Carlo",
+                    "country": "Monaco"
+                  }
+                }
+              },
+              {
+                "season": "2026",
+                "round": "7",
+                "raceName": "Barcelona Grand Prix",
+                "date": "2026-06-14",
+                "time": "13:00:00Z",
+                "Circuit": {
+                  "circuitName": "Circuit de Barcelona-Catalunya",
+                  "Location": {
+                    "locality": "Barcelona",
+                    "country": "Spain"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

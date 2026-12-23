@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Crypto price",
+  "description": "The price of a coin, how it changed today and a chart of the week.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "coins",
+  "colour": "#f0a43a",
+  "keywords": ["crypto", "bitcoin", "price"],
+  "category_tags": ["productivity", "facts"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "coin",
+        "type": "choice",
+        "label": "Coin",
+        "choices": [
+          {
+            "value": "bitcoin",
+            "label": "Bitcoin"
+          },
+          {
+            "value": "ethereum",
+            "label": "Ethereum"
+          },
+          {
+            "value": "solana",
+            "label": "Solana"
+          },
+          {
+            "value": "ripple",
+            "label": "XRP"
+          },
+          {
+            "value": "cardano",
+            "label": "Cardano"
+          },
+          {
+            "value": "dogecoin",
+            "label": "Dogecoin"
+          },
+          {
+            "value": "litecoin",
+            "label": "Litecoin"
+          },
+          {
+            "value": "polkadot",
+            "label": "Polkadot"
+          }
+        ]
+      },
+      {
+        "key": "currency",
+        "type": "choice",
+        "label": "Currency",
+        "choices": [
+          {
+            "value": "GBP",
+            "label": "Pound"
+          },
+          {
+            "value": "USD",
+            "label": "US dollar"
+          },
+          {
+            "value": "EUR",
+            "label": "Euro"
+          },
+          {
+            "value": "AUD",
+            "label": "Australian dollar"
+          },
+          {
+            "value": "CAD",
+            "label": "Canadian dollar"
+          },
+          {
+            "value": "CHF",
+            "label": "Swiss franc"
+          },
+          {
+            "value": "INR",
+            "label": "Indian rupee"
+          },
+          {
+            "value": "JPY",
+            "label": "Japanese yen"
+          }
+        ]
+      },
+      {
+        "key": "chart",
+        "type": "switch",
+        "label": "Show the chart",
+        "default": true
+      }
+    ],
+    "data": {
+      "coin": {
+        "url": "https://api.coingecko.com/api/v3/coins/markets?ids={options.coin}&vs_currency={options.currency | lower}&sparkline=true",
+        "every": 15
+      }
+    },
+    "view": [
+      {
+        "label": "{data.coin.0.name}"
+      },
+      {
+        "row": [
+          {
+            "value": "{data.coin.0.current_price | currency:options.currency}"
+          },
+          {
+            "badge": "{data.coin.0.price_change_percentage_24h | percent:1:sign}",
+            "tone": "{data.coin.0.price_change_percentage_24h | below:0 | if:bad:good}"
+          }
+        ],
+        "align": "spread"
+      },
+      {
+        "spark": "{data.coin.0.sparkline_in_7d.price}",
+        "label": "Price over the last week",
+        "when": "{options.chart}"
+      },
+      {
+        "link": "https://www.coingecko.com/en/coins/{options.coin}",
+        "text": "Powered by CoinGecko",
+        "size": "small"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "coin": [
+        {
+          "id": "bitcoin",
+          "name": "Bitcoin",
+          "current_price": 36756,
+          "price_change_percentage_24h": -1.45151,
+          "sparkline_in_7d": {
+            "price": [43786.14, 46067.94, 45616.12, 46956.06, 46580.37, 44670.51, 46948.69]
+          }
+        }
+      ]
+    }
+  }
+}

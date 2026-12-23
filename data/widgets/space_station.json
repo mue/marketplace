@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Space station position",
+  "description": "Where the International Space Station is right now.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "satellite",
+  "colour": "#27355e",
+  "keywords": ["space", "iss", "science"],
+  "category_tags": ["space", "facts"],
+  "recipe": {
+    "v": 1,
+    "data": {
+      "station": {
+        "url": "https://api.wheretheiss.at/v1/satellites/25544",
+        "every": 5
+      }
+    },
+    "view": [
+      {
+        "label": "International Space Station"
+      },
+      {
+        "grid": [
+          {
+            "stack": [
+              {
+                "label": "Latitude"
+              },
+              {
+                "text": "{data.station.latitude | number:1}°"
+              }
+            ],
+            "gap": "none"
+          },
+          {
+            "stack": [
+              {
+                "label": "Longitude"
+              },
+              {
+                "text": "{data.station.longitude | number:1}°"
+              }
+            ],
+            "gap": "none"
+          },
+          {
+            "stack": [
+              {
+                "label": "Height"
+              },
+              {
+                "text": "{data.station.altitude | number:0} km"
+              }
+            ],
+            "gap": "none"
+          },
+          {
+            "stack": [
+              {
+                "label": "Speed"
+              },
+              {
+                "text": "{data.station.velocity | number:0} km/h"
+              }
+            ],
+            "gap": "none"
+          }
+        ],
+        "columns": 2,
+        "when": "{data.station}"
+      },
+      {
+        "text": "At {data.station.timestamp | time}, in {data.station.visibility | is:daylight | if:sunlight:darkness}",
+        "size": "small",
+        "tone": "muted",
+        "when": "{data.station}"
+      },
+      {
+        "link": "https://www.openstreetmap.org/?mlat={data.station.latitude}&mlon={data.station.longitude}&zoom=3",
+        "text": "See it on a map"
+      },
+      {
+        "link": "https://wheretheiss.at",
+        "text": "Data from Where the ISS at?",
+        "size": "small"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "station": {
+        "name": "iss",
+        "id": 25544,
+        "latitude": 41.497115612932,
+        "longitude": 66.038774882915,
+        "altitude": 421.60095065477,
+        "velocity": 27587.093156135,
+        "visibility": "eclipsed",
+        "footprint": 4515.599427089,
+        "timestamp": 1798062415,
+        "daynum": 2461398.407581,
+        "solar_lat": -23.421583677667,
+        "solar_lon": 213.08339474947,
+        "units": "kilometers"
+      }
+    }
+  }
+}

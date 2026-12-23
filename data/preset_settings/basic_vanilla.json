@@ -2,85 +2,106 @@
   "name": "BasicVanilla",
   "description": "A basic configuration for your new tab.",
   "type": "settings",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "author": "Princess Mortix",
   "keywords": ["preset", "settings", "basic", "simple", "default", "minimal"],
   "icon_url": "https://cdn.muetab.com/misc/BasicVanilla.png",
   "screenshot_url": "https://i.imgur.com/JmltDY8.png",
+  "setup": {
+    "v": 1,
+    "look": {
+      "theme": "dark",
+      "widgetFont": {
+        "family": "Quicksand"
+      },
+      "background": {
+        "blur": 5
+      }
+    },
+    "widgets": [
+      {
+        "type": "search",
+        "place": ["top-left", 16, 16]
+      },
+      {
+        "type": "greeting",
+        "place": "center"
+      },
+      {
+        "type": "time",
+        "place": "center",
+        "settings": {
+          "zoom": 95,
+          "format": "twelvehour",
+          "seconds": true
+        }
+      },
+      {
+        "type": "quote",
+        "place": "center",
+        "settings": {
+          "zoom": 80,
+          "authorLink": false
+        }
+      },
+      {
+        "type": "date",
+        "place": "center"
+      },
+      {
+        "type": "weather",
+        "place": ["bottom-right", 16, 16]
+      },
+      {
+        "type": "maximise",
+        "place": ["top-right", 118, 16]
+      },
+      {
+        "type": "refresh",
+        "place": ["top-right", 67, 16]
+      },
+      {
+        "type": "settingsButton",
+        "place": ["top-right", 16, 16]
+      }
+    ]
+  },
   "settings": {
-    "searchBar": "true",
-    "photoInformation": "true",
-    "toastDisplayTime": "2500",
-    "copyButton": "false",
-    "offlineMode": "false",
-    "hourHand": "true",
-    "refresh": "true",
-    "greeting": "true",
     "theme": "dark",
-    "backgroundVideoLoop": "true",
-    "fontweight": "400",
-    "customBackground": "",
-    "fontstyle": "normal",
-    "datezero": "true",
-    "windDirection": "false",
-    "fontGoogle": "true",
-    "weatherEnabled": "true",
-    "brightness": "90",
-    "ddgProxy": "true",
-    "tabName": "New Tab",
-    "favouriteQuoteEnabled": "false",
-    "apiQuality": "high",
-    "backgroundFilterAmount": "0",
-    "authorLink": "false",
-    "greetingName": "",
-    "events": "true",
-    "backgroundFilter": "grayscale",
-    "favouriteEnabled": "true",
-    "customBackgroundColour": "{\"angle\":\"180\",\"gradient\":[{\"colour\":\"#ffb032\",\"stop\":0}],\"type\":\"linear\"}",
-    "humidity": "false",
-    "weatherdescription": "true",
-    "shortFormat": "dots",
-    "quoteType": "api",
-    "seconds": "true",
-    "backgroundType": "api",
-    "backgroundAPI": "mue",
-    "time": "true",
-    "cloudiness": "true",
-    "zoomClock": "95",
-    "zero": "true",
-    "birthdayenabled": "true",
-    "currentBackground": "{\"url\":\"https://res.cloudinary.com/mue/image/upload/photos/old/72e6d5f17b3981fc.jpg\",\"type\":\"api\",\"currentAPI\":\"mue\",\"photoInfo\":{\"hidden\":false,\"credit\":\"Alex Sparkes\",\"location\":\"Cardiff\",\"camera\":null,\"url\":\"https://res.cloudinary.com/mue/image/upload/photos/old/72e6d5f17b3981fc.jpg\"}}",
     "font": "Quicksand",
-    "backgroundVideoMute": "true",
+    "fontGoogle": "true",
+    "fontweight": "400",
+    "fontstyle": "normal",
     "background": "true",
-    "autocomplete": "true",
-    "dateFormat": "DMY",
-    "timeType": "digital",
-    "minuteHand": "true",
-    "date": "true",
-    "maxtemp": "false",
-    "tempformat": "celsius",
-    "quicklinksenabled": "false",
-    "quicklinksddgProxy": "true",
-    "tweetButton": "false",
-    "defaultGreetingMessage": "true",
-    "showlocation": "false",
-    "zoomQuote": "80",
-    "mintemp": "false",
-    "quicklinks": "[]",
-    "birthdayage": "false",
-    "view": "true",
-    "currentQuote": "{\"quote\":\"\\\"In the middle of every difficulty lies opportunity.\\\"\",\"author\":\"Albert Einstein\",\"authorlink\":null,\"quoteLanguage\":\"English\"}",
     "blur": "5",
-    "quicklinkstooltip": "true",
-    "visibility": "false",
+    "brightness": "90",
+    "backgroundFilter": "none",
+    "backgroundFilterAmount": "0",
+    "bgtransition": "true",
+    "photoInformation": "true",
+    "order": "[\"greeting\",\"time\",\"quicklinks\",\"quote\",\"date\"]",
+    "searchBar": "true",
+    "greeting": "true",
+    "time": "true",
+    "timeType": "digital",
     "timeformat": "twelvehour",
-    "autocompleteProvider": "google",
+    "seconds": "true",
+    "zero": "true",
+    "zoomClock": "95",
+    "date": "true",
     "dateType": "long",
-    "searchEngine": "google",
+    "datezero": "true",
     "quote": "true",
-    "notesEnabled": "true",
-    "order": "[\"greeting\", \"time\", \"quicklinks\", \"quote\", \"date\"]",
-    "bgtransition": "true"
+    "zoomQuote": "80",
+    "authorLink": "false",
+    "quicklinksenabled": "false",
+    "weatherEnabled": "true",
+    "view": "true",
+    "refresh": "true",
+    "animations": "true",
+    "message": "false",
+    "zoomGreeting": "100",
+    "zoomDate": "100",
+    "zoomWeather": "100"
   }
 }

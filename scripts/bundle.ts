@@ -3,9 +3,8 @@ import { existsSync, readdirSync } from 'node:fs';
 import simpleGit from 'simple-git';
 import pLimit from 'p-limit';
 
-import { BUILD_CONFIG, REPO_CONFIG } from './config.js';
+import { BUILD_CONFIG, FOLDERS, REPO_CONFIG } from './config.js';
 import type {
-  FolderType,
   DataStructure,
   Curators,
   IdRegistry,
@@ -74,10 +73,8 @@ const limit = pLimit(BUILD_CONFIG.CONCURRENCY_LIMIT);
 const photoLimit = pLimit(BUILD_CONFIG.PHOTO_PROCESSING_RATE_LIMIT);
 
 // STATE
-const FOLDERS: FolderType[] = ['preset_settings', 'photo_packs', 'quote_packs'];
-
 const idRegistry: IdRegistry = { hashes: new Map(), paths: new Set() };
-const data: DataStructure = { preset_settings: {}, photo_packs: {}, quote_packs: {} };
+const data: DataStructure = { preset_settings: {}, photo_packs: {}, quote_packs: {}, widgets: {} };
 const curators: Curators = {};
 
 // fetch history for updated_at, and to detect changes
@@ -116,11 +113,7 @@ const packageJson = await readJSON<{ version: string }>('./package.json');
 const generatedAt = new Date().toISOString();
 const { version } = packageJson;
 
-const allItems = [
-  ...Object.values(data.preset_settings),
-  ...Object.values(data.photo_packs),
-  ...Object.values(data.quote_packs),
-] as ExtendedItemSummary[];
+const allItems = FOLDERS.flatMap((folder) => Object.values(data[folder])) as ExtendedItemSummary[];
 
 console.log('Writing outputs...');
 await Promise.all([

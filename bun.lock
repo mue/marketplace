@@ -5,8 +5,10 @@
     "": {
       "name": "mue-marketplace",
       "dependencies": {
+        "@mue/widget-kit": "github:mue/widget-kit#v0.3.0",
         "blurhash": "^2.0.5",
         "fast-average-color-node": "^3.2.0",
+        "lucide-static": "^1.96.0",
         "p-limit": "^7.3.0",
         "sharp": "^0.34.5",
         "simple-git": "^3.36.0",
@@ -75,6 +77,8 @@
     "@kwsites/file-exists": ["@kwsites/file-exists@1.1.1", "", { "dependencies": { "debug": "^4.1.1" } }, "sha512-m9/5YGR18lIwxSFDwfE3oA7bWuq9kdau6ugN4H2rJeyhFQZcG9AgSHkQtSD15a8WvTgfz9aikZMrKPHvbpqFiw=="],
 
     "@kwsites/promise-deferred": ["@kwsites/promise-deferred@1.1.1", "", {}, "sha512-GaHYm+c0O9MjZRu0ongGBRbinu8gVAMd2UZjji6jVmqKtZluZnptXGWhz1E8j8D2HJ3f/yMxKAUC0b+57wncIw=="],
+
+    "@mue/widget-kit": ["@mue/widget-kit@github:mue/widget-kit#ad5fbf0", { "dependencies": { "fflate": "^0.8.4" }, "peerDependencies": { "lucide-react": "^1.0.0", "react": "^19.0.0" }, "optionalPeers": ["lucide-react", "react"] }, "mue-widget-kit-ad5fbf0", "sha512-ToxrVSL+VNtiJke6hpVd9t8ragRwuJ4bYVnOpDZHUJnS6a9c42uLaGBanC4SlM4WOJ3oi5VXFCRLKONxjL7qYQ=="],
 
     "@oxfmt/binding-android-arm-eabi": ["@oxfmt/binding-android-arm-eabi@0.83.0", "", { "os": "android", "cpu": "arm" }, "sha512-4VohJpL1r/O4fGE1jMOQvyDIAw59BTcQP/Y2k4McA+3TuI0xLX8osXPm5q18+B6KrMJ7xhPWiVgcYKQbkCBfPA=="],
 
@@ -183,6 +187,10 @@
     "fast-average-color": ["fast-average-color@9.5.0", "", {}, "sha512-nC6x2YIlJ9xxgkMFMd1BNoM1ctMjNoRKfRliPmiEWW3S6rLTHiQcy9g3pt/xiKv/D0NAAkhb9VyV+WJFvTqMGg=="],
 
     "fast-average-color-node": ["fast-average-color-node@3.2.0", "", { "dependencies": { "fast-average-color": "^9.5.0", "sharp": "^0.34.5" } }, "sha512-vXHrwbe3znQnqctHlzpBFamOjR2rxaQy+3cvXzjuPAA13/dNGxl5WmAFXjS4lq71o06wzvV//SGt98awhk8H+A=="],
+
+    "fflate": ["fflate@0.8.4", "", {}, "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ=="],
+
+    "lucide-static": ["lucide-static@1.96.0", "", {}, "sha512-xjj8LLed8VFbH0iG45D7SCUkA/kZbGWP0vCwsufIeZE2TaGMJ4b8yKMY6dguauvTaNpliK1ofjAfiIuHY0USzQ=="],
 
     "ms": ["ms@2.1.3", "", {}, "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA=="],
 

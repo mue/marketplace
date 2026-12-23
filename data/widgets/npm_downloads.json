@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "npm downloads",
+  "description": "How often a package was downloaded this week, with a chart of the month.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "package",
+  "colour": "#c4463d",
+  "keywords": ["npm", "code", "developer"],
+  "category_tags": ["professional"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "package",
+        "type": "text",
+        "label": "Package",
+        "default": "react",
+        "placeholder": "react"
+      }
+    ],
+    "data": {
+      "week": {
+        "url": "https://api.npmjs.org/downloads/point/last-week/{options.package}",
+        "every": 360
+      },
+      "month": {
+        "url": "https://api.npmjs.org/downloads/range/last-month/{options.package}",
+        "every": 720
+      }
+    },
+    "view": [
+      {
+        "link": "https://www.npmjs.com/package/{options.package}",
+        "text": "{options.package}"
+      },
+      {
+        "value": "{data.week.downloads | compact}"
+      },
+      {
+        "label": "Downloads in the last week"
+      },
+      {
+        "spark": "{data.month.downloads | pick:downloads}",
+        "label": "Downloads each day over the last month"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "week": {
+        "downloads": 298318649,
+        "start": "2026-12-16",
+        "end": "2026-12-22",
+        "package": "react"
+      },
+      "month": {
+        "start": "2026-11-23",
+        "end": "2026-12-22",
+        "package": "react",
+        "downloads": [
+          {
+            "downloads": 49770980,
+            "day": "2026-12-16"
+          },
+          {
+            "downloads": 48543513,
+            "day": "2026-12-17"
+          },
+          {
+            "downloads": 43825757,
+            "day": "2026-12-18"
+          },
+          {
+            "downloads": 28376344,
+            "day": "2026-12-19"
+          },
+          {
+            "downloads": 27799010,
+            "day": "2026-12-20"
+          },
+          {
+            "downloads": 46039816,
+            "day": "2026-12-21"
+          },
+          {
+            "downloads": 53963229,
+            "day": "2026-12-22"
+          }
+        ]
+      }
+    }
+  }
+}

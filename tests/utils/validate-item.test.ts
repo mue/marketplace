@@ -274,18 +274,19 @@ describe('validateItem: preset_settings', () => {
       name: 'Dark Theme',
       description: 'A dark color scheme',
       author: 'designer',
-      settings: { theme: 'dark', fontSize: 14 },
+      setup: { v: 1, look: { theme: 'dark' } },
+      settings: { theme: 'dark' },
     };
 
     expect(validateItem(item, 'preset_settings', 'preset_settings/dark').success).toBe(true);
   });
 
-  it('should pass with an empty settings object', () => {
+  it('should pass without the settings Mue 7 reads', () => {
     const item: PresetSettingsItem = {
       name: 'Settings',
       description: 'Some settings',
       author: 'author',
-      settings: {},
+      setup: { v: 1, look: { theme: 'dark' } },
     };
 
     expect(validateItem(item, 'preset_settings', 'preset_settings/test').success).toBe(true);
@@ -295,7 +296,7 @@ describe('validateItem: preset_settings', () => {
     const item = {
       description: 'Some settings',
       author: 'author',
-      settings: { theme: 'dark' },
+      setup: { v: 1, look: { theme: 'dark' } },
     } as unknown as PresetSettingsItem;
 
     const result = validateItem(item, 'preset_settings', 'preset_settings/test');
@@ -308,7 +309,7 @@ describe('validateItem: preset_settings', () => {
     const item = {
       name: 'Settings',
       author: 'author',
-      settings: { theme: 'dark' },
+      setup: { v: 1, look: { theme: 'dark' } },
     } as unknown as PresetSettingsItem;
 
     const result = validateItem(item, 'preset_settings', 'preset_settings/test');
@@ -321,7 +322,7 @@ describe('validateItem: preset_settings', () => {
     const item = {
       name: 'Settings',
       description: 'Some settings',
-      settings: { theme: 'dark' },
+      setup: { v: 1, look: { theme: 'dark' } },
     } as unknown as PresetSettingsItem;
 
     const result = validateItem(item, 'preset_settings', 'preset_settings/test');
@@ -330,7 +331,7 @@ describe('validateItem: preset_settings', () => {
     expect(result.error?.field).toBe('author');
   });
 
-  it('should fail if settings object is missing', () => {
+  it('should fail if the setup is missing', () => {
     const item = {
       name: 'Settings',
       description: 'Some settings',
@@ -340,6 +341,6 @@ describe('validateItem: preset_settings', () => {
     const result = validateItem(item, 'preset_settings', 'preset_settings/test');
 
     expect(result.success).toBe(false);
-    expect(result.error?.field).toBe('settings');
+    expect(result.error?.field).toBe('setup');
   });
 });

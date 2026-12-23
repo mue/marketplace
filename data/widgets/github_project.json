@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "GitHub project",
+  "description": "Stars, forks and open issues for a project on GitHub.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "star",
+  "colour": "#4a5568",
+  "keywords": ["github", "code", "developer"],
+  "category_tags": ["professional"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "project",
+        "type": "text",
+        "label": "Project",
+        "hint": "Write it as owner/name.",
+        "default": "mue/mue",
+        "placeholder": "owner/name"
+      }
+    ],
+    "data": {
+      "project": {
+        "url": "https://api.github.com/repos/{options.project}",
+        "every": 60
+      }
+    },
+    "view": [
+      {
+        "link": "{data.project.html_url}",
+        "text": "{data.project.full_name}"
+      },
+      {
+        "text": "{data.project.description}",
+        "size": "small",
+        "tone": "muted",
+        "lines": 2
+      },
+      {
+        "grid": [
+          {
+            "stack": [
+              {
+                "value": "{data.project.stargazers_count | compact}"
+              },
+              {
+                "label": "Stars"
+              }
+            ],
+            "gap": "none"
+          },
+          {
+            "stack": [
+              {
+                "value": "{data.project.forks_count | compact}"
+              },
+              {
+                "label": "Forks"
+              }
+            ],
+            "gap": "none"
+          },
+          {
+            "stack": [
+              {
+                "value": "{data.project.open_issues_count | compact}"
+              },
+              {
+                "label": "Open issues"
+              }
+            ],
+            "gap": "none"
+          }
+        ],
+        "columns": 3,
+        "when": "{data.project}"
+      },
+      {
+        "text": "Updated {data.project.pushed_at | relative}",
+        "size": "small",
+        "tone": "muted",
+        "when": "{data.project.pushed_at}"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-23T22:00:00Z",
+    "data": {
+      "project": {
+        "full_name": "mue/mue",
+        "html_url": "https://github.com/mue/mue",
+        "description": "Fast, open and free-to-use new tab page for modern browsers",
+        "stargazers_count": 777,
+        "forks_count": 91,
+        "open_issues_count": 25,
+        "pushed_at": "2026-12-23T21:40:45Z"
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Year progress",
+  "description": "How much of the year, month, week or day has gone. It works without the internet.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "timer",
+  "colour": "#5b7fd1",
+  "keywords": ["time", "year", "progress"],
+  "category_tags": ["productivity", "minimal"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "period",
+        "type": "choice",
+        "label": "Show",
+        "choices": [
+          {
+            "value": "year",
+            "label": "This year"
+          },
+          {
+            "value": "month",
+            "label": "This month"
+          },
+          {
+            "value": "week",
+            "label": "This week"
+          },
+          {
+            "value": "day",
+            "label": "Today"
+          }
+        ],
+        "default": "year"
+      }
+    ],
+    "view": [
+      {
+        "row": [
+          {
+            "label": "Today",
+            "when": "{options.period | is:day}"
+          },
+          {
+            "label": "This {options.period}",
+            "unless": "{options.period | is:day}"
+          },
+          {
+            "label": "{now | end:options.period | countdown} left",
+            "unless": "{options.period | is:day}"
+          }
+        ],
+        "align": "spread"
+      },
+      {
+        "value": "{now | through:options.period | percent:0}"
+      },
+      {
+        "progress": "{now | through:options.period}",
+        "label": "How much has gone"
+      }
+    ]
+  }
+}

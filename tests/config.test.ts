@@ -34,7 +34,7 @@ describe('VALIDATION_CONFIG', () => {
       'name',
       'description',
       'author',
-      'settings',
+      'setup',
     ]);
   });
 });
