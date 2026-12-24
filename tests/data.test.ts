@@ -3,7 +3,7 @@ import { describe, it, expect } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { generateStableHash, validateItem, formatValidationError } from '@/utils.js';
+import { idOf, validateItem, formatValidationError } from '@/utils.js';
 import { FOLDERS } from '@/config.js';
 import { drawLook } from '@/lib/setup-icon.js';
 import { settingsForMue7 } from '@/lib/setups.js';
@@ -66,14 +66,14 @@ describe('marketplace data', () => {
   it('should give every item and collection a unique id', () => {
     const seen = new Map<string, string>();
     const ids = [
-      ...published.map((i) => [`${i.folder}/${i.name}`, i.file.author] as const),
+      ...published.map((i) => [`${i.folder}/${i.name}`, i.file] as const),
       ...collections
         .filter((c) => c.file.draft !== true)
-        .map((c) => [`collections/${c.name}`, 'marketplace'] as const),
+        .map((c) => [`collections/${c.name}`, { author: 'marketplace' }] as const),
     ];
 
-    for (const [canonicalPath, author] of ids) {
-      const hash = generateStableHash(canonicalPath, author);
+    for (const [canonicalPath, file] of ids) {
+      const hash = idOf(canonicalPath, file);
       expect(seen.get(hash) ?? canonicalPath).toBe(canonicalPath);
       seen.set(hash, canonicalPath);
     }
@@ -82,9 +82,7 @@ describe('marketplace data', () => {
 
 describe('setups', () => {
   const setups = published.filter((i) => i.folder === 'preset_settings');
-  const packIds = new Set(
-    published.map((i) => generateStableHash(`${i.folder}/${i.name}`, i.file.author)),
-  );
+  const packIds = new Set(published.map((i) => idOf(`${i.folder}/${i.name}`, i.file)));
 
   // the settings for Mue 7 are made from the setup when a file leaves them out
   const withOwnSettings = setups.filter((i) => (i.file as PresetSettingsItem).settings);
@@ -108,6 +106,14 @@ describe('setups', () => {
       expect((await drawLook(setup.look!)).length).toBeGreaterThan(500);
     },
   );
+});
+
+it('lets an item keep its id when its author changes', () => {
+  const before = idOf('photo_packs/a', { author: 'Ada' });
+
+  expect(idOf('photo_packs/a', { author: 'Grace' })).not.toBe(before);
+  expect(idOf('photo_packs/a', { author: 'Grace', id: before })).toBe(before);
+  expect(() => idOf('photo_packs/a', { author: 'Ada', id: 'mine' })).toThrow();
 });
 
 describe('themes', () => {

@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 
 import {
   validateItem,
-  generateStableHash,
+  idOf,
   generateSlug,
   generateSearchText,
   readJSON,
@@ -65,7 +65,7 @@ export async function processItem(
     process.exit(1);
   }
 
-  const stableHash = generateStableHash(canonicalPath, file.author);
+  const stableHash = idOf(canonicalPath, file);
 
   if (ctx.idRegistry.paths.has(canonicalPath)) {
     console.error('DUPLICATE PATH: %s already exists', canonicalPath);

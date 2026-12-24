@@ -49,6 +49,20 @@ export function generateStableHash(canonicalPath: string, author: string): strin
     .slice(0, ID_CONFIG.HASH_LENGTH);
 }
 
+const KEPT_ID = /^[0-9a-f]{12}$/;
+
+/** An item's id. A file can keep its own, so changing its author doesn't break what people installed. */
+export function idOf(
+  canonicalPath: string,
+  { id, author }: Pick<ItemData, 'id' | 'author'>,
+): string {
+  if (id !== undefined && !KEPT_ID.test(id)) {
+    throw new Error(`${canonicalPath} has an id that isn't 12 letters and numbers: ${id}`);
+  }
+
+  return id ?? generateStableHash(canonicalPath, author);
+}
+
 export function generateSlug(name: string): string {
   return name
     .toLowerCase()

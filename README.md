@@ -14,6 +14,8 @@ If you wish to create your own add-on, please read the [documentation](https://m
 | `data/widgets`         | Widgets, custom or ready-made         | [custom_widget.json](examples/custom_widget.json), [ready_made_widget.json](examples/ready_made_widget.json) |
 | `data/collections`     | Lists of the items above              |                                                                                                              |
 
+An item’s id comes from its file name and author. Before you change the `author` of something that is published, add its current id to the file as `id`, or it stops updating for people who have it.
+
 Name a file in small letters with `_` for spaces, such as `cat_fact.json`. Don't rename it later, because its address comes from its name.
 
 ### Photo packs from another site
