@@ -23,7 +23,7 @@
     "test:coverage": "bun test --coverage"
   },
   "dependencies": {
-    "@mue/widget-kit": "github:mue/widget-kit#v0.3.0",
+    "@mue/widget-kit": "github:mue/widget-kit#v0.8.0",
     "blurhash": "^2.0.5",
     "fast-average-color-node": "^3.2.0",
     "lucide-static": "^1.96.0",

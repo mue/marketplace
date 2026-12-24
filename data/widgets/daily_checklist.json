@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Daily checklist",
+  "description": "Things you do every day, ready to tick again each morning. It works without the internet.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "check",
+  "colour": "#7a6bc4",
+  "keywords": ["routine", "checklist", "today"],
+  "category_tags": ["productivity"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "things",
+        "type": "list",
+        "label": "Things to do",
+        "hint": "One on each line",
+        "default": ["Stretch", "Drink some water", "Go outside"]
+      }
+    ],
+    "saved": {
+      "done": {
+        "type": "list",
+        "reset": "day"
+      }
+    },
+    "view": [
+      {
+        "list": {
+          "check": "done",
+          "value": "{item}",
+          "text": "{item}"
+        },
+        "each": "{options.things}",
+        "max": 20,
+        "empty": "Add things to do in the options."
+      }
+    ]
+  }
+}

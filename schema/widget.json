@@ -210,6 +210,29 @@
           },
           "description": "The sites pictures come from when their address is in the data."
         },
+        "saved": {
+          "type": "object",
+          "maxProperties": 6,
+          "propertyNames": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,29}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "description": "What it holds.",
+                "enum": ["text", "number", "switch", "list"]
+              },
+              "reset": {
+                "description": "Starts again each day.",
+                "enum": ["day"]
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "What the widget remembers. It stays on the person’s own devices."
+        },
         "view": {
           "$ref": "#/$defs/view",
           "description": "What the widget shows."
@@ -772,6 +795,242 @@
           "additionalProperties": false
         },
         {
+          "title": "input",
+          "description": "A box people type in. What they type is kept in saved. With a list, each thing is added to it. For example: { \"input\": \"focus\", \"label\": \"What is your main focus today?\" }",
+          "type": "object",
+          "required": ["input", "label"],
+          "properties": {
+            "input": {
+              "description": "Where it is kept.",
+              "type": "string",
+              "maxLength": 30
+            },
+            "label": {
+              "description": "What to type. It shows while empty.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "size": {
+              "description": "How big it is.",
+              "default": "normal",
+              "enum": ["normal", "large"]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "check",
+          "description": "A box to tick. It is kept in a saved switch, or in a saved list that holds what is ticked. For example: { \"check\": \"done\", \"text\": \"{saved.focus}\" }",
+          "type": "object",
+          "required": ["check", "text"],
+          "properties": {
+            "check": {
+              "description": "Where it is kept.",
+              "type": "string",
+              "maxLength": 30
+            },
+            "text": {
+              "description": "The words next to it.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "value": {
+              "description": "What to put in the list when it is ticked.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "hidden": {
+              "description": "Only reads the words out, without showing them.",
+              "type": "boolean"
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "button",
+          "description": "Changes something in saved when it is pressed. Without to, add or remove, it clears it. For example: { \"button\": \"Drink a glass\", \"save\": \"glasses\", \"add\": 1 }",
+          "type": "object",
+          "required": ["button", "save"],
+          "properties": {
+            "button": {
+              "description": "What the button says.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "save": {
+              "description": "What it changes.",
+              "type": "string",
+              "maxLength": 30
+            },
+            "to": {
+              "description": "The new value.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "add": {
+              "description": "A number to add, or something to put in a list.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": -1000000,
+                  "maximum": 1000000
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "remove": {
+              "description": "What to take out of a list.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "icon": {
+              "description": "Shows an icon instead of the words, which are still read out.",
+              "anyOf": [
+                {
+                  "enum": [
+                    "activity",
+                    "alarm-clock",
+                    "arrow-down",
+                    "arrow-right",
+                    "arrow-up",
+                    "baby",
+                    "banknote",
+                    "bell",
+                    "bike",
+                    "bird",
+                    "book-open",
+                    "bus",
+                    "cake",
+                    "calendar",
+                    "camera",
+                    "car",
+                    "cat",
+                    "check",
+                    "chef-hat",
+                    "circle",
+                    "circle-dot",
+                    "clock",
+                    "cloud",
+                    "cloud-rain",
+                    "cloud-snow",
+                    "cloud-sun",
+                    "coffee",
+                    "coins",
+                    "compass",
+                    "croissant",
+                    "dog",
+                    "download",
+                    "droplets",
+                    "dumbbell",
+                    "eye",
+                    "film",
+                    "fish",
+                    "flag",
+                    "flame",
+                    "gamepad-2",
+                    "gift",
+                    "git-fork",
+                    "git-pull-request",
+                    "globe",
+                    "graduation-cap",
+                    "hash",
+                    "heart",
+                    "house",
+                    "info",
+                    "landmark",
+                    "leaf",
+                    "lightbulb",
+                    "map-pin",
+                    "medal",
+                    "message-circle",
+                    "moon",
+                    "mountain",
+                    "music",
+                    "newspaper",
+                    "package",
+                    "palette",
+                    "party-popper",
+                    "paw-print",
+                    "pizza",
+                    "plane",
+                    "rabbit",
+                    "rocket",
+                    "satellite",
+                    "ship",
+                    "shopping-cart",
+                    "smile",
+                    "snowflake",
+                    "sparkles",
+                    "star",
+                    "sun",
+                    "sunrise",
+                    "sunset",
+                    "tag",
+                    "telescope",
+                    "thermometer",
+                    "ticket",
+                    "timer",
+                    "train-front",
+                    "trees",
+                    "trending-down",
+                    "trending-up",
+                    "triangle-alert",
+                    "trophy",
+                    "tv",
+                    "umbrella",
+                    "users",
+                    "utensils",
+                    "waves",
+                    "wifi",
+                    "wind",
+                    "wrench",
+                    "x",
+                    "zap"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
           "title": "stack",
           "description": "Puts blocks under each other. A plain list of blocks does the same. For example: { \"stack\": [{ \"label\": \"Now\" }, { \"value\": \"12:00\" }], \"gap\": \"small\" }",
           "type": "object",
@@ -911,6 +1170,10 @@
               "description": "The space between the blocks.",
               "default": "normal",
               "enum": ["none", "small", "normal", "large"]
+            },
+            "across": {
+              "description": "Puts the things next to each other.",
+              "type": "boolean"
             },
             "when": {
               "description": "Show the block only when this gives something.",
@@ -1064,6 +1327,47 @@
               "description": "The value picked at first.",
               "type": "string",
               "maxLength": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "title": "list",
+          "description": "Several things people write themselves, one on each line. Use it with a list block.",
+          "type": "object",
+          "required": ["key", "type", "label"],
+          "properties": {
+            "key": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,29}$",
+              "description": "The name you use in {options.name}."
+            },
+            "type": {
+              "const": "list"
+            },
+            "label": {
+              "description": "What people see next to it.",
+              "type": "string",
+              "maxLength": 60
+            },
+            "hint": {
+              "description": "A sentence that explains it.",
+              "type": "string",
+              "maxLength": 200
+            },
+            "default": {
+              "description": "What it starts with.",
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            },
+            "placeholder": {
+              "description": "Faint words shown while it is empty.",
+              "type": "string",
+              "maxLength": 60
             }
           },
           "additionalProperties": false

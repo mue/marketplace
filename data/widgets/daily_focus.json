@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Daily focus",
+  "description": "Asks for the one thing that matters today, and starts again tomorrow. It works without the internet.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "star",
+  "colour": "#d9a441",
+  "keywords": ["focus", "goal", "today"],
+  "category_tags": ["productivity"],
+  "recipe": {
+    "v": 1,
+    "card": "plain",
+    "options": [
+      {
+        "key": "question",
+        "type": "text",
+        "label": "Question",
+        "default": "What is your main focus today?"
+      }
+    ],
+    "saved": {
+      "focus": {
+        "type": "text",
+        "reset": "day"
+      },
+      "done": {
+        "type": "switch",
+        "reset": "day"
+      }
+    },
+    "view": {
+      "stack": [
+        {
+          "input": "focus",
+          "label": "{options.question}",
+          "size": "large",
+          "unless": "{saved.focus}"
+        },
+        {
+          "label": "Today",
+          "when": "{saved.focus}"
+        },
+        {
+          "row": [
+            {
+              "check": "done",
+              "text": "{saved.focus}"
+            },
+            {
+              "button": "Clear",
+              "save": "focus",
+              "icon": "x"
+            }
+          ],
+          "when": "{saved.focus}"
+        }
+      ],
+      "align": "center"
+    }
+  }
+}

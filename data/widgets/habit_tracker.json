@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Habit tracker",
+  "description": "Tick a habit each day and watch your streak grow. It works without the internet.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "check",
+  "colour": "#3f8f6b",
+  "keywords": ["habit", "streak", "goal"],
+  "category_tags": ["productivity"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "habit",
+        "type": "text",
+        "label": "Habit",
+        "default": "Read for ten minutes"
+      }
+    ],
+    "saved": {
+      "days": {
+        "type": "list"
+      }
+    },
+    "view": [
+      {
+        "row": [
+          {
+            "text": "{options.habit}",
+            "bold": true
+          },
+          {
+            "badge": "Streak: {saved.days | streak}",
+            "tone": "good",
+            "when": "{saved.days | streak}"
+          }
+        ],
+        "align": "spread"
+      },
+      {
+        "list": {
+          "stack": [
+            {
+              "label": "{item | date:weekday-short}"
+            },
+            {
+              "check": "days",
+              "value": "{item}",
+              "text": "{item | date:weekday}",
+              "hidden": true
+            }
+          ],
+          "gap": "small",
+          "align": "center"
+        },
+        "each": "{now | days:7}",
+        "across": true,
+        "gap": "small"
+      }
+    ]
+  }
+}

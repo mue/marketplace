@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Water counter",
+  "description": "Counts the glasses you drink, and starts again each day. It works without the internet.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "droplets",
+  "colour": "#3f8fc4",
+  "keywords": ["water", "health", "counter"],
+  "category_tags": ["productivity"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "goal",
+        "type": "number",
+        "label": "Glasses a day",
+        "min": 1,
+        "max": 30,
+        "default": 8
+      }
+    ],
+    "saved": {
+      "glasses": {
+        "type": "number",
+        "reset": "day"
+      }
+    },
+    "view": [
+      {
+        "value": "{saved.glasses} / {options.goal}"
+      },
+      {
+        "progress": "{saved.glasses | divide:options.goal | times:100}",
+        "label": "Water today"
+      },
+      {
+        "row": [
+          {
+            "button": "Drink a glass",
+            "save": "glasses",
+            "add": 1
+          },
+          {
+            "button": "Take one back",
+            "save": "glasses",
+            "add": -1,
+            "when": "{saved.glasses | above:0}"
+          }
+        ]
+      }
+    ]
+  }
+}
