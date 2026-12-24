@@ -166,6 +166,7 @@ export interface WidgetItem {
   icon?: string;
   recipe?: Recipe; // A custom widget
   items?: SetupWidget[]; // Built-in widgets that are already set up
+  gallery?: 'time_weather' | 'text' | 'search_links'; // The filter in “Add a widget”
   sample?: WidgetSample; // Saved answers for the preview, published on their own
   language?: string;
   keywords?: string[];

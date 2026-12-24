@@ -4,6 +4,7 @@
   "description": "The newest stories from The Verge, Ars Technica and Hacker News.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "text",
   "version": "1.0.0",
   "icon": "newspaper",
   "colour": "#6a5acd",

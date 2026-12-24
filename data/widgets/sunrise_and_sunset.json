@@ -4,6 +4,7 @@
   "description": "When the sun comes up and goes down where you are.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "time_weather",
   "version": "1.0.0",
   "icon": "sunrise",
   "colour": "#e98a4b",

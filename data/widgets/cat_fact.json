@@ -4,6 +4,7 @@
   "description": "A new fact about cats every hour.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "text",
   "version": "1.0.0",
   "icon": "cat",
   "colour": "#d17f9b",

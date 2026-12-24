@@ -4,6 +4,7 @@
   "description": "The next bank holidays in the UK, and how long there is to wait.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "time_weather",
   "version": "1.0.0",
   "icon": "calendar",
   "colour": "#7a5bb5",

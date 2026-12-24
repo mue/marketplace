@@ -4,6 +4,7 @@
   "description": "How much of the year, month, week or day has gone. It works without the internet.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "time_weather",
   "version": "1.0.0",
   "icon": "timer",
   "colour": "#5b7fd1",

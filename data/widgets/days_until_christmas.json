@@ -4,6 +4,7 @@
   "description": "Counts down to Christmas, every year.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "time_weather",
   "version": "1.0.0",
   "icon": "gift",
   "colour": "#b8383d",

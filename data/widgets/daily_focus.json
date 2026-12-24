@@ -4,6 +4,7 @@
   "description": "Asks for the one thing that matters today, and starts again tomorrow. It works without the internet.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "text",
   "version": "1.0.0",
   "icon": "star",
   "colour": "#d9a441",

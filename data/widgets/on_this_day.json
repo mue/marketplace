@@ -4,6 +4,7 @@
   "description": "Things that happened on today’s date in the past.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "text",
   "version": "1.0.0",
   "icon": "landmark",
   "colour": "#8a6a4f",

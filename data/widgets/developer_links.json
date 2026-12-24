@@ -4,6 +4,7 @@
   "description": "The sites developers open every day, ready to press.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "search_links",
   "version": "1.0.0",
   "icon": "wrench",
   "colour": "#46566b",

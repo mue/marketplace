@@ -31,6 +31,7 @@ A custom widget has a `recipe`, and a ready-made one has `items`. The [guides](h
 
 - Start the file with `"$schema": "../../schema/widget.json"` to get suggestions in editors such as VS Code.
 - `icon` is a name from the [list](https://muetab.com/docs/widgets/blocks#icons), and `colour` goes behind it.
+- `gallery` says which filter it is under in **Add a widget** in Mue: `time_weather`, `text` or `search_links`. Leave it out for More.
 - `sample` holds a saved answer from each address, so the widget's page can show it without asking those sites. Leave out the parts the widget doesn't use. It is not part of what people add.
 - Only use services that work without a key and allow this use.
 

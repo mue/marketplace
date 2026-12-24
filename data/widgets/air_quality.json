@@ -4,6 +4,7 @@
   "description": "How clean the air is and how strong the sun is where you are.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "time_weather",
   "version": "1.0.0",
   "icon": "wind",
   "colour": "#4fa3a5",

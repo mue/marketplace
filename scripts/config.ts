@@ -32,6 +32,11 @@ export const OUTPUT_CONFIG = {
 
 export const FOLDERS = ['preset_settings', 'photo_packs', 'quote_packs', 'widgets'] as const;
 
+export const GALLERY_FILTERS = ['time_weather', 'text', 'search_links'] as const;
+
+/** How many of the newest items Mue shows where people choose widgets and looks. */
+export const SHELF_SIZE = 60;
+
 export const SETUP_ICON_URL = 'https://marketplace-data.muetab.com/setup_icons';
 
 export const WIDGET_CONFIG = {

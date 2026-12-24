@@ -19,7 +19,7 @@ type Settled = { type: string; settings?: Record<string, unknown>; items?: Settl
 const HEX = /^#[0-9a-f]{6}$/i;
 
 // Parts of an item only the marketplace uses. The rest is checked by @mue/widget-kit.
-const OWN_FIELDS = ['colour', 'sample', 'language', 'draft'];
+const OWN_FIELDS = ['colour', 'sample', 'language', 'draft', 'gallery'];
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -158,7 +158,7 @@ export async function drawIcon(icon: string, colour: string): Promise<Buffer> {
 }
 
 export async function writeWidgetExtras(name: string, file: WidgetItem): Promise<WidgetItem> {
-  const { sample, $schema: _schema, ...item } = file;
+  const { sample, gallery: _gallery, $schema: _schema, ...item } = file;
   const colour = item.colour ?? WIDGET_CONFIG.COLOUR;
 
   if (sample) {

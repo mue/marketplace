@@ -22,6 +22,7 @@ import {
   buildSearchIndex,
   buildStats,
 } from './lib/output-writers.js';
+import { writeShelves } from './lib/shelves.js';
 import { pathExists, readJSON, writeJSON } from './utils.js';
 
 // START
@@ -128,6 +129,7 @@ await Promise.all([
   writeJSON('./dist/search-index.json', buildSearchIndex(allItems)),
   writeJSON('./dist/stats.json', buildStats(allItems, data, collections, curators, generatedAt)),
 ]);
+await writeShelves(data);
 console.log('Written manifest.json, manifest-lite.json, search-index.json, stats.json');
 
 // SET CACHE

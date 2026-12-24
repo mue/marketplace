@@ -262,6 +262,11 @@
       "type": "string",
       "description": "The language of the words, such as en."
     },
+    "gallery": {
+      "type": "string",
+      "enum": ["time_weather", "text", "search_links"],
+      "description": "Which filter it is under in “Add a widget” in Mue. Left out, it is under More."
+    },
     "draft": {
       "type": "boolean",
       "description": "Keeps the widget out of the marketplace."

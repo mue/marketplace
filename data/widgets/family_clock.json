@@ -4,6 +4,7 @@
   "description": "The time where the people you love are. Change the names and cities to your own.",
   "type": "widget",
   "author": "The Mue Authors",
+  "gallery": "time_weather",
   "version": "1.0.0",
   "icon": "users",
   "colour": "#4d8bb8",
