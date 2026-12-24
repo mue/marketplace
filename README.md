@@ -38,6 +38,8 @@ A custom widget has a `recipe`, and a ready-made one has `items`. The [guides](h
 
 A setup never holds anything personal. The easiest way to make one is to share your own from Mue and paste the link on the [create page](https://muetab.com/marketplace/create).
 
+A setup with only a `look` is a theme: it changes the colours, font and background, and leaves people’s widgets where they are. Its icon is drawn for you.
+
 Mue 7 reads `settings` instead of `setup`. Leave it out and it is made for you.
 
 ## Development

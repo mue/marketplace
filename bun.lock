@@ -5,7 +5,7 @@
     "": {
       "name": "mue-marketplace",
       "dependencies": {
-        "@mue/widget-kit": "github:mue/widget-kit#v0.9.0",
+        "@mue/widget-kit": "github:mue/widget-kit#v0.10.0",
         "blurhash": "^2.0.5",
         "fast-average-color-node": "^3.2.0",
         "lucide-static": "^1.96.0",
@@ -78,7 +78,7 @@
 
     "@kwsites/promise-deferred": ["@kwsites/promise-deferred@1.1.1", "", {}, "sha512-GaHYm+c0O9MjZRu0ongGBRbinu8gVAMd2UZjji6jVmqKtZluZnptXGWhz1E8j8D2HJ3f/yMxKAUC0b+57wncIw=="],
 
-    "@mue/widget-kit": ["@mue/widget-kit@github:mue/widget-kit#a1f9c68", { "dependencies": { "fflate": "^0.8.4" }, "peerDependencies": { "lucide-react": "^1.0.0", "react": "^19.0.0" }, "optionalPeers": ["lucide-react", "react"] }, "mue-widget-kit-a1f9c68", "sha512-FCgSwTC/wsBx/v7386Gm7cBZb+W0OXKIVDPrkPkpdWuQHaIchwaWRsUfBe0RE/lT1Xxq9uiRK32SUghM/Ifd5g=="],
+    "@mue/widget-kit": ["@mue/widget-kit@github:mue/widget-kit#7389bf5", { "dependencies": { "fflate": "^0.8.4" }, "peerDependencies": { "lucide-react": "^1.0.0", "react": "^19.0.0" }, "optionalPeers": ["lucide-react", "react"] }, "mue-widget-kit-7389bf5", "sha512-8d0uvt2I8zBJOjbPeoMcBTCZO9hpvBMCJsrOmfH0IYcUFbN7aGHMAgXHOBb7yM0EDLt27wd4Sz7LTsJGEvarNg=="],
 
     "@oxfmt/binding-android-arm-eabi": ["@oxfmt/binding-android-arm-eabi@0.83.0", "", { "os": "android", "cpu": "arm" }, "sha512-4VohJpL1r/O4fGE1jMOQvyDIAw59BTcQP/Y2k4McA+3TuI0xLX8osXPm5q18+B6KrMJ7xhPWiVgcYKQbkCBfPA=="],
 

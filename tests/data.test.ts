@@ -5,6 +5,7 @@ import path from 'node:path';
 
 import { generateStableHash, validateItem, formatValidationError } from '@/utils.js';
 import { FOLDERS } from '@/config.js';
+import { drawLook } from '@/lib/setup-icon.js';
 import { settingsForMue7 } from '@/lib/setups.js';
 import { buildWidgetSchema } from '@/schema.js';
 import type { CollectionFile, ItemData, PresetSettingsItem } from '@/types.js';
@@ -85,7 +86,10 @@ describe('setups', () => {
     published.map((i) => generateStableHash(`${i.folder}/${i.name}`, i.file.author)),
   );
 
-  it.each(setups.map((i) => [i.name, i.file as PresetSettingsItem] as const))(
+  // the settings for Mue 7 are made from the setup when a file leaves them out
+  const withOwnSettings = setups.filter((i) => (i.file as PresetSettingsItem).settings);
+
+  it.each(withOwnSettings.map((i) => [i.name, i.file as PresetSettingsItem] as const))(
     '%s looks the same in Mue 7 and 8',
     (_name, { setup, settings }) => {
       const { order, ...expected } = settingsForMue7(setup);
@@ -93,6 +97,15 @@ describe('setups', () => {
       expect(settings).toMatchObject(expected);
       expect(order).toBeString();
       expect((setup.packs ?? []).filter((id) => !packIds.has(id))).toEqual([]);
+    },
+  );
+
+  const themes = setups.filter((i) => !(i.file as PresetSettingsItem).setup.widgets);
+
+  it.each(themes.map((i) => [i.name, i.file as PresetSettingsItem] as const))(
+    '%s gets a picture',
+    async (_name, { setup }) => {
+      expect((await drawLook(setup.look!)).length).toBeGreaterThan(500);
     },
   );
 });

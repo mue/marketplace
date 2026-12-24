@@ -1,0 +1,37 @@
+{
+  "name": "Paper",
+  "description": "Warm paper, ink and a little red, like a page from a notebook. Changes the look and leaves your widgets where they are.",
+  "type": "settings",
+  "version": "1.0.0",
+  "author": "The Mue Authors",
+  "keywords": ["theme", "cream", "beige", "writing", "simple"],
+  "category_tags": ["light", "minimal", "productivity"],
+  "setup": {
+    "v": 1,
+    "look": {
+      "theme": "light",
+      "accent": "#b4412e",
+      "textShadow": "none",
+      "widgetFont": {
+        "family": "Bitter",
+        "weight": "500",
+        "style": "normal"
+      },
+      "widgetColour": "#2b2723",
+      "surface": {
+        "background": "solid",
+        "colour": "#fffdf8",
+        "radius": 6,
+        "border": 0,
+        "shadow": "soft"
+      },
+      "background": {
+        "type": "colour",
+        "colour": "#efe7d8",
+        "texture": "grain",
+        "textureAmount": 14,
+        "brightness": 100
+      }
+    }
+  }
+}

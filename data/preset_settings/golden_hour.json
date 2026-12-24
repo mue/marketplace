@@ -1,0 +1,38 @@
+{
+  "name": "Golden Hour",
+  "description": "The last light of the day, from deep purple to warm orange. Changes the look and leaves your widgets where they are.",
+  "type": "settings",
+  "version": "1.0.0",
+  "author": "The Mue Authors",
+  "keywords": ["theme", "orange", "sunset", "warm", "gradient"],
+  "category_tags": ["colorful", "aesthetic"],
+  "setup": {
+    "v": 1,
+    "look": {
+      "theme": "dark",
+      "accent": "#ffa45c",
+      "widgetFont": {
+        "family": "Poppins",
+        "weight": "600",
+        "style": "normal"
+      },
+      "widgetColour": "#fff4e8",
+      "surface": {
+        "background": "glass",
+        "colour": "#2a1538",
+        "opacity": 55,
+        "blur": 16,
+        "radius": 18,
+        "border": 0
+      },
+      "background": {
+        "type": "colour",
+        "colour": "linear-gradient(200deg, #2b1b47 0%, #a13d68 58%, #f08a52 100%)",
+        "moving": true,
+        "texture": "grain",
+        "textureAmount": 8,
+        "brightness": 100
+      }
+    }
+  }
+}

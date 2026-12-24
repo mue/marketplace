@@ -1,0 +1,37 @@
+{
+  "name": "Terminal",
+  "description": "Green on black with sharp corners and a typewriter font. Changes the look and leaves your widgets where they are.",
+  "type": "settings",
+  "version": "1.0.0",
+  "author": "The Mue Authors",
+  "keywords": ["theme", "green", "code", "developer", "monospace", "retro"],
+  "category_tags": ["dark", "minimal", "productivity"],
+  "setup": {
+    "v": 1,
+    "look": {
+      "theme": "dark",
+      "accent": "#3ddc84",
+      "textShadow": "none",
+      "widgetFont": {
+        "family": "JetBrains Mono",
+        "weight": "500",
+        "style": "normal"
+      },
+      "widgetColour": "#b8f5c8",
+      "surface": {
+        "background": "solid",
+        "colour": "#101813",
+        "radius": 2,
+        "border": 1,
+        "borderColour": "#2b5c3f"
+      },
+      "background": {
+        "type": "colour",
+        "colour": "#090d0a",
+        "texture": "lines",
+        "textureAmount": 5,
+        "brightness": 100
+      }
+    }
+  }
+}

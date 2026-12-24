@@ -1,0 +1,37 @@
+{
+  "name": "Evergreen",
+  "description": "A quiet forest at dusk, with deep greens and frosted dark cards. Changes the look and leaves your widgets where they are.",
+  "type": "settings",
+  "version": "1.0.0",
+  "author": "The Mue Authors",
+  "keywords": ["theme", "green", "forest", "calm"],
+  "category_tags": ["dark", "nature", "minimal"],
+  "setup": {
+    "v": 1,
+    "look": {
+      "theme": "dark",
+      "accent": "#8fc97a",
+      "widgetFont": {
+        "family": "Nunito",
+        "weight": "600",
+        "style": "normal"
+      },
+      "widgetColour": "#eef6e8",
+      "surface": {
+        "background": "glass",
+        "colour": "#0c1a15",
+        "opacity": 60,
+        "blur": 14,
+        "radius": 14,
+        "border": 0
+      },
+      "background": {
+        "type": "colour",
+        "colour": "linear-gradient(160deg, #10231c 0%, #24483a 55%, #4d7a5c 100%)",
+        "texture": "grain",
+        "textureAmount": 10,
+        "brightness": 100
+      }
+    }
+  }
+}

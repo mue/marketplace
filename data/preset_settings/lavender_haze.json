@@ -1,0 +1,37 @@
+{
+  "name": "Lavender Haze",
+  "description": "Soft purples and pinks that drift slowly, with round cards and dark text. Changes the look and leaves your widgets where they are.",
+  "type": "settings",
+  "version": "1.0.0",
+  "author": "The Mue Authors",
+  "keywords": ["theme", "purple", "pink", "pastel", "gradient"],
+  "category_tags": ["light", "colorful", "aesthetic"],
+  "setup": {
+    "v": 1,
+    "look": {
+      "theme": "light",
+      "accent": "#7a56c9",
+      "textShadow": "none",
+      "widgetFont": {
+        "family": "Quicksand",
+        "weight": "600",
+        "style": "normal"
+      },
+      "widgetColour": "#3a2b57",
+      "surface": {
+        "background": "glass",
+        "colour": "#ffffff",
+        "opacity": 65,
+        "blur": 16,
+        "radius": 24,
+        "border": 0
+      },
+      "background": {
+        "type": "colour",
+        "colour": "linear-gradient(135deg, #cdb9ec 0%, #f3c9dc 55%, #fbe3cf 100%)",
+        "moving": true,
+        "brightness": 100
+      }
+    }
+  }
+}

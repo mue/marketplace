@@ -139,7 +139,7 @@ export function validateItem(
       }
 
       const schema = photoFile.settings_schema;
-      if (!Array.isArray(schema) || schema.length === 0) {
+      if (!Array.isArray(schema) || (schema.length === 0 && !photoFile.photo_map)) {
         return {
           success: false,
           error: {

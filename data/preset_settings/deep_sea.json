@@ -1,0 +1,38 @@
+{
+  "name": "Deep Sea",
+  "description": "Dark blue water with a bright cyan accent, darker towards the edges. Changes the look and leaves your widgets where they are.",
+  "type": "settings",
+  "version": "1.0.0",
+  "author": "The Mue Authors",
+  "keywords": ["theme", "blue", "ocean", "cyan", "calm"],
+  "category_tags": ["dark", "minimal", "nature"],
+  "setup": {
+    "v": 1,
+    "look": {
+      "theme": "dark",
+      "accent": "#4cc9f0",
+      "widgetFont": {
+        "family": "Manrope",
+        "weight": "600",
+        "style": "normal"
+      },
+      "widgetColour": "#e3f6fd",
+      "surface": {
+        "background": "glass",
+        "colour": "#041421",
+        "opacity": 55,
+        "blur": 12,
+        "radius": 16,
+        "border": 1,
+        "borderColour": "#1d5068"
+      },
+      "background": {
+        "type": "colour",
+        "colour": "linear-gradient(180deg, #0b4f6c 0%, #06283d 60%, #04141f 100%)",
+        "texture": "vignette",
+        "textureAmount": 40,
+        "brightness": 100
+      }
+    }
+  }
+}

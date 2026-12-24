@@ -10,7 +10,9 @@ import {
   formatValidationError,
 } from '../utils.js';
 
+import { SETUP_ICON_URL } from '../config.js';
 import { extractIconColour, attachPhotoBlurhashes } from './image-processing.js';
+import { writeSetupIcon } from './setup-icon.js';
 import { settingsForMue7 } from './setups.js';
 import { countWidgets, isDarkColour, writeWidgetExtras } from './widgets.js';
 import type {
@@ -87,8 +89,9 @@ export async function processItem(
   }
 
   if (folder === 'preset_settings') {
-    const preset = file as PresetSettingsItem;
+    const preset = await writeSetupIcon(name, file as PresetSettingsItem);
     preset.settings ??= settingsForMue7(preset.setup);
+    file = preset;
   }
 
   const timestamps = ctx.gitHistoryMap.get(path);
@@ -96,9 +99,12 @@ export async function processItem(
   file.created_at = timestamps?.created_at ?? now;
   file.updated_at = timestamps?.updated_at ?? now;
 
+  // it isn't published yet, so its colour can't be read from its address
+  const drawn = file.icon_url?.startsWith(SETUP_ICON_URL);
+
   let isDark = false;
   let isLight = false;
-  if (folder === 'widgets' && file.colour) {
+  if ((folder === 'widgets' || drawn) && file.colour) {
     isDark = isDarkColour(file.colour);
     isLight = !isDark;
   } else if (file.icon_url) {
