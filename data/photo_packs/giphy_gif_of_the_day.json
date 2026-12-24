@@ -1,0 +1,68 @@
+{
+  "draft": true,
+  "name": "GIPHY GIF of the Day",
+  "display_name": "GIPHY GIF of the Day",
+  "type": "photos",
+  "description": "The most popular GIF on GIPHY today as your background. Needs a free API key from GIPHY.",
+  "version": "1.0.0",
+  "author": "The Mue Authors",
+  "icon_url": "https://avatars.githubusercontent.com/u/3588525?s=200&v=4",
+  "screenshot_url": "https://avatars.githubusercontent.com/u/3588525?s=200&v=4",
+  "api_enabled": true,
+  "api_provider": "giphy",
+  "api_endpoint": "https://api.giphy.com/v1/gifs/trending?rating=g",
+  "requires_api_key": true,
+  "photo_map": {
+    "list": "data",
+    "url": "{images.original.mp4}",
+    "photographer": "GIPHY",
+    "description": "{title}",
+    "photo_page": "{url}"
+  },
+  "attribution": {
+    "enabled": true,
+    "photographer_link": false,
+    "source_link": false,
+    "utm_enabled": false,
+    "photo_page_link": true,
+    "format": "custom",
+    "custom_text": "Powered By GIPHY"
+  },
+  "photos": [],
+  "settings_schema": [
+    {
+      "key": "api_key",
+      "type": "text",
+      "label": "GIPHY API Key",
+      "placeholder": "Paste your API key here",
+      "default": "",
+      "required": true,
+      "secure": true,
+      "help_text": "Get your free API key from https://developers.giphy.com/dashboard/"
+    },
+    {
+      "key": "limit",
+      "type": "dropdown",
+      "label": "Show",
+      "default": "1",
+      "required": false,
+      "options": [
+        {
+          "value": "1",
+          "label": "The most popular GIF"
+        },
+        {
+          "value": "10",
+          "label": "Any of the top 10"
+        },
+        {
+          "value": "25",
+          "label": "Any of the top 25"
+        }
+      ],
+      "help_text": "How many of today's popular GIFs to choose from"
+    }
+  ],
+  "keywords": ["giphy", "gif", "gifs", "animated", "video", "trending", "daily"],
+  "category_tags": ["colorful"]
+}

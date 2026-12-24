@@ -58,6 +58,16 @@ export interface PhotoEntry {
   blur_hash?: string;
 }
 
+/** Where things are in the answer of an API or feed. Texts can hold {paths}, such as {user.name}. */
+export interface PhotoMap {
+  list: string; // The path to the photos, or their tag in a feed
+  take?: number; // How many of them to use, from the first
+  url: string;
+  photographer: string;
+  description?: string;
+  photo_page?: string;
+}
+
 export interface PhotoPackItem {
   name: string;
   description: string;
@@ -78,6 +88,7 @@ export interface PhotoPackItem {
   api_enabled?: boolean;
   api_provider?: string;
   api_endpoint?: string; // The API endpoint URL to fetch photos from
+  photo_map?: PhotoMap; // Lets Mue 8 read any API or feed that websites may ask
   direct_api?: boolean; // If true, frontend calls provider directly (no backend proxy)
   requires_api_key?: boolean;
   cache_refresh_interval?: number; // Optional cache refresh interval in seconds (default: 3600)

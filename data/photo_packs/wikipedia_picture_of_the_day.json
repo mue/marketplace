@@ -1,0 +1,59 @@
+{
+  "draft": true,
+  "name": "Wikipedia Picture of the Day",
+  "display_name": "Wikipedia Picture of the Day",
+  "type": "photos",
+  "description": "The picture Wikipedia and Wikimedia Commons feature each day, chosen by their volunteers, with its author and licence.",
+  "version": "1.0.0",
+  "author": "The Mue Authors",
+  "icon_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Wikipedia-logo-v2.svg/330px-Wikipedia-logo-v2.svg.png",
+  "screenshot_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Wikipedia-logo-v2.svg/330px-Wikipedia-logo-v2.svg.png",
+  "api_enabled": true,
+  "api_provider": "wikipedia",
+  "api_endpoint": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&generator=images&titles=Template:Potd/{date}&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=Artist|LicenseShortName|ImageDescription&iiextmetadatalanguage=en",
+  "requires_api_key": false,
+  "photo_map": {
+    "list": "query.pages",
+    "take": 1,
+    "url": "{imageinfo.0.thumburl}",
+    "photographer": "{imageinfo.0.extmetadata.Artist.value} ({imageinfo.0.extmetadata.LicenseShortName.value})",
+    "description": "{imageinfo.0.extmetadata.ImageDescription.value}",
+    "photo_page": "{imageinfo.0.descriptionurl}"
+  },
+  "attribution": {
+    "enabled": true,
+    "photographer_link": false,
+    "source_link": true,
+    "source_name": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/Commons:Picture_of_the_day",
+    "utm_enabled": false,
+    "photo_page_link": true
+  },
+  "photos": [],
+  "settings_schema": [
+    {
+      "key": "iiurlwidth",
+      "type": "dropdown",
+      "label": "Image Quality",
+      "default": "3840",
+      "required": false,
+      "options": [
+        {
+          "value": "1280",
+          "label": "Data Saver (Faster)"
+        },
+        {
+          "value": "1920",
+          "label": "Normal"
+        },
+        {
+          "value": "3840",
+          "label": "High (Best Quality)"
+        }
+      ],
+      "help_text": "Lower is faster to load"
+    }
+  ],
+  "keywords": ["wikipedia", "wikimedia", "commons", "picture of the day", "daily", "potd"],
+  "category_tags": ["nature", "architecture", "travel"]
+}

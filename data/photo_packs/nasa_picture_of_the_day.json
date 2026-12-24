@@ -1,0 +1,36 @@
+{
+  "draft": true,
+  "name": "NASA Astronomy Picture of the Day",
+  "display_name": "NASA Astronomy Picture of the Day",
+  "type": "photos",
+  "description": "A new picture of the universe every day, chosen by NASA's astronomers. Some days are a still from a video.",
+  "version": "1.0.0",
+  "author": "The Mue Authors",
+  "icon_url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~medium.jpg",
+  "screenshot_url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~medium.jpg",
+  "api_enabled": true,
+  "api_provider": "nasa",
+  "api_endpoint": "https://science.nasa.gov/feed/apod-basic/",
+  "requires_api_key": false,
+  "photo_map": {
+    "list": "item",
+    "take": 1,
+    "url": "{apod:hdurl}",
+    "photographer": "{apod:credit}",
+    "description": "{title}",
+    "photo_page": "{link}"
+  },
+  "attribution": {
+    "enabled": true,
+    "photographer_link": false,
+    "source_link": true,
+    "source_name": "NASA APOD",
+    "source_url": "https://science.nasa.gov/apod/",
+    "utm_enabled": false,
+    "photo_page_link": true
+  },
+  "photos": [],
+  "settings_schema": [],
+  "keywords": ["nasa", "apod", "astronomy", "space", "picture of the day", "daily", "stars"],
+  "category_tags": ["space", "dark"]
+}

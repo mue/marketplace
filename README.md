@@ -16,6 +16,15 @@ If you wish to create your own add-on, please read the [documentation](https://m
 
 Name a file in small letters with `_` for spaces, such as `cat_fact.json`. Don't rename it later, because its address comes from its name.
 
+### Photo packs from another site
+
+A pack can ask an API or feed for its photos, if that site lets browsers read it. Set `api_enabled`, `api_endpoint` and `photo_map`, which says where the photo and its credit are in the answer. [wikipedia_picture_of_the_day.json](data/photo_packs/wikipedia_picture_of_the_day.json) reads JSON and [nasa_picture_of_the_day.json](data/photo_packs/nasa_picture_of_the_day.json) reads a feed.
+
+- `list` is the path to the photos, such as `query.pages`, or their tag in a feed. `take` limits how many are used.
+- `url`, `photographer`, `description` and `photo_page` are texts with paths in them, such as `{user.name}`.
+- `{date}` in the address is today, such as 2027-01-31. Settings are added to the address by their `key`.
+- Mue 7 can't read these.
+
 ### Widgets
 
 A custom widget has a `recipe`, and a ready-made one has `items`. The [guides](https://muetab.com/docs/widgets/introduction) explain both, and [@mue/widget-kit](https://github.com/mue/widget-kit) checks them.
