@@ -61,6 +61,15 @@ export function buildManifestLite(
   };
 }
 
+/** When each item last changed, so Mue can check for updates with one small request. */
+export function buildVersions(allItems: ExtendedItemSummary[]): Record<string, string> {
+  return Object.fromEntries(
+    allItems
+      .filter(({ type }) => type !== 'preset_settings')
+      .map(({ id, updated_at }) => [id, updated_at]),
+  );
+}
+
 const searchable = (item: ExtendedItemSummary): SearchIndexItem => ({
   id: item.id,
   canonical_path: item.canonical_path,

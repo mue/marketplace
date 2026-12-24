@@ -21,6 +21,7 @@ import {
   buildManifestLite,
   buildSearchIndex,
   buildStats,
+  buildVersions,
 } from './lib/output-writers.js';
 import { writeShelves } from './lib/shelves.js';
 import { pathExists, readJSON, writeJSON } from './utils.js';
@@ -126,6 +127,7 @@ await Promise.all([
     './dist/manifest-lite.json',
     buildManifestLite(allItems, collections, version, generatedAt),
   ),
+  writeJSON('./dist/versions.json', buildVersions(allItems)),
   writeJSON('./dist/search-index.json', buildSearchIndex(allItems)),
   writeJSON('./dist/stats.json', buildStats(allItems, data, collections, curators, generatedAt)),
 ]);
