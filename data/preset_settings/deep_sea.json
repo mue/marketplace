@@ -9,8 +9,12 @@
   "setup": {
     "v": 1,
     "look": {
-      "theme": "dark",
-      "accent": "#4cc9f0",
+      "theme": "custom",
+      "palette": {
+        "background": "#0a2233",
+        "text": "#e3f6fd",
+        "accent": "#4cc9f0"
+      },
       "widgetFont": {
         "family": "Manrope",
         "weight": "600",

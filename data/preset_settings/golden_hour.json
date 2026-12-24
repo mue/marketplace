@@ -9,8 +9,12 @@
   "setup": {
     "v": 1,
     "look": {
-      "theme": "dark",
-      "accent": "#ffa45c",
+      "theme": "custom",
+      "palette": {
+        "background": "#2a1a33",
+        "text": "#fff4e8",
+        "accent": "#ffa45c"
+      },
       "widgetFont": {
         "family": "Poppins",
         "weight": "600",

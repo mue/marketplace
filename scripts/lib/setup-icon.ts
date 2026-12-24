@@ -41,14 +41,14 @@ function fillOf(colour = '') {
 /** Draws a look as a small page: its background, a card and its accent. */
 export function drawLook({
   accent,
+  palette,
   widgetColour,
   surface = {},
-  theme,
   background,
 }: Look): Promise<Buffer> {
   const { fill, defs } = fillOf(background?.colour);
   const text = colourOr(widgetColour, '#ffffff');
-  const card = colourOr(surface.colour, theme === 'light' ? '#ffffff' : '#000000');
+  const card = colourOr(surface.colour, palette?.background ?? '#000000');
   const opacity = surface.background === 'solid' ? 1 : (surface.opacity ?? 70) / 100;
   const radius = Math.min(44, (surface.radius ?? 12) * 1.8);
 
@@ -58,7 +58,7 @@ export function drawLook({
       <rect width="${SIZE}" height="${SIZE}" fill="${fill}" />
       <rect x="52" y="52" width="152" height="26" rx="13" fill="${text}" />
       <rect x="40" y="104" width="176" height="104" rx="${radius}" fill="${card}" fill-opacity="${opacity}" />
-      <rect x="64" y="136" width="40" height="40" rx="${Math.min(12, radius)}" fill="${colourOr(accent, '#ff5c25')}" />
+      <rect x="64" y="136" width="40" height="40" rx="${Math.min(12, radius)}" fill="${colourOr(palette?.accent ?? accent, '#ff5c25')}" />
       <rect x="120" y="148" width="72" height="16" rx="8" fill="${text}" fill-opacity="0.75" />
     </svg>`),
   )

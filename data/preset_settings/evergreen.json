@@ -9,8 +9,12 @@
   "setup": {
     "v": 1,
     "look": {
-      "theme": "dark",
-      "accent": "#8fc97a",
+      "theme": "custom",
+      "palette": {
+        "background": "#14251d",
+        "text": "#eef6e8",
+        "accent": "#8fc97a"
+      },
       "widgetFont": {
         "family": "Nunito",
         "weight": "600",

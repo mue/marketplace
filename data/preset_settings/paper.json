@@ -9,8 +9,12 @@
   "setup": {
     "v": 1,
     "look": {
-      "theme": "light",
-      "accent": "#b4412e",
+      "theme": "custom",
+      "palette": {
+        "background": "#fbf7ee",
+        "text": "#2b2723",
+        "accent": "#b4412e"
+      },
       "textShadow": "none",
       "widgetFont": {
         "family": "Bitter",

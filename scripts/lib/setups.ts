@@ -1,6 +1,6 @@
-import { readSetup, type Setup, type SetupWidget } from '@mue/widget-kit/setup';
+import { readSetup, type Look, type Setup, type SetupWidget } from '@mue/widget-kit/setup';
 
-import { checkBuiltIn, type WidgetProblem } from './widgets.js';
+import { checkBuiltIn, isDarkColour, type WidgetProblem } from './widgets.js';
 
 const REASONS: Record<string, string> = {
   'newer-version': 'This was made for a newer version of Mue.',
@@ -64,6 +64,13 @@ const SIZES: Record<string, string> = {
   weather: 'zoomWeather',
 };
 
+/** Mue 7 has no themes of its own colours, so it gets the closest of light and dark. */
+function themeForMue7({ theme = 'auto', palette }: Look) {
+  if (theme !== 'custom') return theme;
+
+  return palette?.background && !isDarkColour(palette.background) ? 'light' : 'dark';
+}
+
 /** What Mue 7 can show of a setup, in the flat settings it reads. */
 export function settingsForMue7({ look = {}, widgets = [] }: Setup): Record<string, string> {
   const { background = {}, widgetFont } = look;
@@ -74,7 +81,7 @@ export function settingsForMue7({ look = {}, widgets = [] }: Setup): Record<stri
 
   const settings: Record<string, unknown> = {
     background: flag(background.enabled ?? true),
-    theme: look.theme ?? 'auto',
+    theme: themeForMue7(look),
     animations: flag(look.animations ?? true),
     blur: background.blur ?? 0,
     brightness: background.brightness ?? 90,

@@ -34,6 +34,10 @@ A custom widget has a `recipe`, and a ready-made one has `items`. The [guides](h
 - `sample` holds a saved answer from each address, so the widget's page can show it without asking those sites. Leave out the parts the widget doesn't use. It is not part of what people add.
 - Only use services that work without a key and allow this use.
 
+### Themes
+
+`data/themes.json` is one list of the themes people choose under **Appearance** in Mue. A theme is a line with a `name`, an `author`, a `background` and an `accent`, and a `text` colour if the usual one doesn't suit it. Mue makes every other colour from those, and keeps text readable. Put dark ones first, by name within an author's group.
+
 ### Setups
 
 A setup never holds anything personal. The easiest way to make one is to share your own from Mue and paste the link on the [create page](https://muetab.com/marketplace/create).

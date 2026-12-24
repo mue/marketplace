@@ -1,0 +1,187 @@
+[
+  { "name": "Midnight", "author": "Mue", "background": "#0f1424", "accent": "#8ab4ff" },
+  { "name": "Black", "author": "Mue", "background": "#000000", "accent": "#ff7a4d" },
+  { "name": "Slate", "author": "Mue", "background": "#1f252d", "accent": "#9fb4cc" },
+  {
+    "name": "Evergreen",
+    "author": "Mue",
+    "background": "#14251d",
+    "text": "#eef6e8",
+    "accent": "#8fc97a"
+  },
+  {
+    "name": "Deep Sea",
+    "author": "Mue",
+    "background": "#0a2233",
+    "text": "#e3f6fd",
+    "accent": "#4cc9f0"
+  },
+  { "name": "Aubergine", "author": "Mue", "background": "#241a33", "accent": "#c99bff" },
+  {
+    "name": "Cocoa",
+    "author": "Mue",
+    "background": "#2a1f1a",
+    "text": "#f6ebe2",
+    "accent": "#e5a36b"
+  },
+  {
+    "name": "Wine",
+    "author": "Mue",
+    "background": "#2b141b",
+    "text": "#fbe9ec",
+    "accent": "#f2849e"
+  },
+  {
+    "name": "Terminal",
+    "author": "Mue",
+    "background": "#0b0f0c",
+    "text": "#b8f5c8",
+    "accent": "#3ddc84"
+  },
+  {
+    "name": "Catppuccin Mocha",
+    "author": "Catppuccin",
+    "background": "#1e1e2e",
+    "text": "#cdd6f4",
+    "accent": "#cba6f7"
+  },
+  {
+    "name": "Catppuccin Macchiato",
+    "author": "Catppuccin",
+    "background": "#24273a",
+    "text": "#cad3f5",
+    "accent": "#c6a0f6"
+  },
+  {
+    "name": "Catppuccin Frappé",
+    "author": "Catppuccin",
+    "background": "#303446",
+    "text": "#c6d0f5",
+    "accent": "#ca9ee6"
+  },
+  {
+    "name": "Dracula",
+    "author": "Zeno Rocha",
+    "background": "#282a36",
+    "text": "#f8f8f2",
+    "accent": "#bd93f9"
+  },
+  {
+    "name": "Everforest Dark",
+    "author": "Sainnhe Park",
+    "background": "#2d353b",
+    "text": "#d3c6aa",
+    "accent": "#a7c080"
+  },
+  {
+    "name": "Gruvbox Dark",
+    "author": "Pavel Pertsev",
+    "background": "#282828",
+    "text": "#ebdbb2",
+    "accent": "#fe8019"
+  },
+  {
+    "name": "Kanagawa",
+    "author": "Tommaso Laurenzi",
+    "background": "#1f1f28",
+    "text": "#dcd7ba",
+    "accent": "#7e9cd8"
+  },
+  {
+    "name": "Nord",
+    "author": "Arctic Ice Studio",
+    "background": "#2e3440",
+    "text": "#eceff4",
+    "accent": "#88c0d0"
+  },
+  {
+    "name": "One Dark",
+    "author": "Atom",
+    "background": "#282c34",
+    "text": "#abb2bf",
+    "accent": "#61afef"
+  },
+  {
+    "name": "Rosé Pine",
+    "author": "Rosé Pine",
+    "background": "#191724",
+    "text": "#e0def4",
+    "accent": "#ebbcba"
+  },
+  {
+    "name": "Rosé Pine Moon",
+    "author": "Rosé Pine",
+    "background": "#232136",
+    "text": "#e0def4",
+    "accent": "#ea9a97"
+  },
+  {
+    "name": "Solarized Dark",
+    "author": "Ethan Schoonover",
+    "background": "#002b36",
+    "text": "#93a1a1",
+    "accent": "#2aa198"
+  },
+  {
+    "name": "Tokyo Night",
+    "author": "Folke Lemaitre",
+    "background": "#1a1b26",
+    "text": "#c0caf5",
+    "accent": "#7aa2f7"
+  },
+  {
+    "name": "Paper",
+    "author": "Mue",
+    "background": "#fbf7ee",
+    "text": "#2b2723",
+    "accent": "#b4412e"
+  },
+  {
+    "name": "Lavender",
+    "author": "Mue",
+    "background": "#f3eefb",
+    "text": "#3a2b57",
+    "accent": "#7a56c9"
+  },
+  { "name": "Rose", "author": "Mue", "background": "#fdf0f3", "accent": "#c9456b" },
+  { "name": "Mint", "author": "Mue", "background": "#edf8f2", "accent": "#1f8a5b" },
+  { "name": "Sky", "author": "Mue", "background": "#eef5fc", "accent": "#2c6fbb" },
+  { "name": "Sand", "author": "Mue", "background": "#f7f0e3", "accent": "#b4662e" },
+  { "name": "Peach", "author": "Mue", "background": "#fff1e8", "accent": "#d9622b" },
+  { "name": "Lemon", "author": "Mue", "background": "#fdf9e1", "accent": "#8a7400" },
+  {
+    "name": "Catppuccin Latte",
+    "author": "Catppuccin",
+    "background": "#eff1f5",
+    "text": "#4c4f69",
+    "accent": "#8839ef"
+  },
+  {
+    "name": "Everforest Light",
+    "author": "Sainnhe Park",
+    "background": "#fdf6e3",
+    "text": "#5c6a72",
+    "accent": "#8da101"
+  },
+  {
+    "name": "Gruvbox Light",
+    "author": "Pavel Pertsev",
+    "background": "#fbf1c7",
+    "text": "#3c3836",
+    "accent": "#af3a03"
+  },
+  {
+    "name": "Rosé Pine Dawn",
+    "author": "Rosé Pine",
+    "background": "#faf4ed",
+    "text": "#575279",
+    "accent": "#d7827e"
+  },
+  {
+    "name": "Solarized Light",
+    "author": "Ethan Schoonover",
+    "background": "#fdf6e3",
+    "text": "#586e75",
+    "accent": "#268bd2"
+  }
+]

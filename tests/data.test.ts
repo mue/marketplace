@@ -110,6 +110,33 @@ describe('setups', () => {
   );
 });
 
+describe('themes', () => {
+  const themes = JSON.parse(readFileSync(path.join(DATA_DIR, 'themes.json'), 'utf8')) as Array<
+    Record<string, string>
+  >;
+
+  it('have different names and colours', () => {
+    const colours = themes.map(({ background, text, accent }) => [background, text, accent].join());
+
+    expect(new Set(themes.map(({ name }) => name)).size).toBe(themes.length);
+    expect(new Set(colours).size).toBe(themes.length);
+  });
+
+  it.each(themes.map((theme) => [theme.name!, theme] as const))(
+    '%s is complete',
+    (_name, theme) => {
+      const { name, author, background, accent, text = '#000000', ...rest } = theme;
+
+      expect(name && author).toBeTruthy();
+      expect(rest).toEqual({});
+
+      for (const colour of [background, accent, text]) {
+        expect(colour).toMatch(/^#[0-9a-f]{6}$/);
+      }
+    },
+  );
+});
+
 describe('schema/widget.json', () => {
   it('should be up to date. Run bun run schema if not', () => {
     const saved = JSON.parse(readFileSync(path.join(DATA_DIR, '../schema/widget.json'), 'utf8'));
