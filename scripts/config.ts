@@ -48,6 +48,7 @@ export const WIDGET_CONFIG = {
     'notes',
     'todo',
     'countdown',
+    'pomodoro',
     'news',
     'embed',
     'group',
