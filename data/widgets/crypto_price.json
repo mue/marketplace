@@ -4,7 +4,7 @@
   "description": "The price of a coin, how it changed today and a chart of the week.",
   "type": "widget",
   "author": "The Mue Authors",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icon": "coins",
   "colour": "#f0a43a",
   "keywords": ["crypto", "bitcoin", "price"],
@@ -48,6 +48,10 @@
           {
             "value": "polkadot",
             "label": "Polkadot"
+          },
+          {
+            "value": "nano",
+            "label": "Nano"
           }
         ]
       },
