@@ -1,6 +1,12 @@
-# marketplace
+<h1 align="center">Mue Marketplace</h1>
 
-Welcome to the Mue Marketplace repository. Here you can find a list of everything submitted to the marketplace.
+<p align="center">The photo packs, quote packs, widgets and setups people can add to Mue.</p>
+
+<p align="center">
+  <a href="https://muetab.com/marketplace">Marketplace</a> ·
+  <a href="https://muetab.com/docs/marketplace/create">Documentation</a> ·
+  <a href="https://discord.gg/zv8C9F8">Discord</a>
+</p>
 
 If you wish to create your own add-on, please read the [documentation](https://muetab.com/docs/marketplace/create), or make one on the [create page](https://muetab.com/marketplace/create).
 
@@ -81,3 +87,11 @@ bun run lint
 # Format with oxfmt
 bun run format
 ```
+
+## Contributing
+
+Read the [contributing guidelines](https://github.com/mue/.github/blob/main/CONTRIBUTING.md) and [Code of Conduct](https://github.com/mue/.github/blob/main/CODE_OF_CONDUCT.md). For help, join us on [Discord](https://discord.gg/zv8C9F8).
+
+## License
+
+[MIT](LICENSE)
