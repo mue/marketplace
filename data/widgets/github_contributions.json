@@ -1,0 +1,1174 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "GitHub contributions",
+  "description": "A year of someone’s contributions on GitHub, with a square for each day.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "git-pull-request",
+  "colour": "#4a5568",
+  "keywords": ["github", "code", "developer", "streak"],
+  "category_tags": ["professional"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "username",
+        "type": "text",
+        "label": "Username",
+        "hint": "The name in the address of the profile on GitHub.",
+        "placeholder": "octocat"
+      }
+    ],
+    "data": {
+      "github": {
+        "url": "https://github-contributions-api.jogruber.de/v4/{options.username}?y=last",
+        "every": 240
+      }
+    },
+    "view": [
+      {
+        "link": "https://github.com/{options.username}",
+        "text": "{options.username}",
+        "when": "{data.github}"
+      },
+      {
+        "squares": "{data.github.contributions | pick:level}",
+        "max": 4,
+        "start": "{data.github.contributions.0.date}",
+        "week": "sunday",
+        "tone": "good",
+        "alt": "Contributions on each day of the last year"
+      },
+      {
+        "text": "{data.github.total.lastYear | number} {data.github.total.lastYear | is:1 | if:contribution:contributions} in the last year",
+        "size": "small",
+        "tone": "muted",
+        "when": "{data.github}"
+      }
+    ]
+  },
+  "sample": {
+    "now": "2026-12-25T12:00:00Z",
+    "data": {
+      "github": {
+        "total": {
+          "lastYear": 1126
+        },
+        "contributions": [
+          {
+            "date": "2025-12-21",
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 4
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 3
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 1
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 0
+          },
+          {
+            "level": 2
+          },
+          {
+            "level": 0
+          }
+        ]
+      }
+    }
+  }
+}

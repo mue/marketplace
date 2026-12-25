@@ -777,6 +777,84 @@
           "additionalProperties": false
         },
         {
+          "title": "squares",
+          "description": "A chart of small squares, one for each day. The bigger the number, the stronger the colour. It fills each column from the top, and shows the latest days when there isn’t room for all of them. For example: { \"squares\": \"{data.year.days | pick:visits}\", \"start\": \"{data.year.days.0.date}\", \"alt\": \"Visits in the last year\" }",
+          "type": "object",
+          "required": ["squares", "alt"],
+          "properties": {
+            "squares": {
+              "description": "The list of numbers, oldest first. The last 371 are used. With ticked, a list of days.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "alt": {
+              "description": "What the chart shows, for people who can’t see it.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "max": {
+              "description": "The number that gets the strongest colour. Without it, the biggest one in the list.",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "ticked": {
+              "description": "The days to colour in, such as a saved list. Use it when squares is a list of days.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "start": {
+              "description": "The day of the first thing in the list, so that each row is a day of the week. A list of days doesn’t need it.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "week": {
+              "description": "The day in the top row.",
+              "default": "monday",
+              "enum": ["monday", "sunday"]
+            },
+            "rows": {
+              "description": "How many squares are in a column. Only 7 can be days of the week.",
+              "default": 7,
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "tone": {
+              "description": "The colour of the squares.",
+              "default": "normal",
+              "anyOf": [
+                {
+                  "enum": ["normal", "muted", "good", "warning", "bad"]
+                },
+                {
+                  "type": "string",
+                  "pattern": "\\{"
+                }
+              ]
+            },
+            "when": {
+              "description": "Show the block only when this gives something.",
+              "type": "string",
+              "maxLength": 500
+            },
+            "unless": {
+              "description": "Show the block only when this gives nothing.",
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "additionalProperties": false
+        },
+        {
           "title": "divider",
           "description": "A thin line between two parts. For example: { \"divider\": true }",
           "type": "object",
