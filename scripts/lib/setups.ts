@@ -33,7 +33,8 @@ export function checkSetup(setup: unknown, settings?: Record<string, unknown>): 
       .filter((key) => NOT_LOOKS.test(key))
       .map((key) => ({
         path: `settings.${key}`,
-        message: 'Setups are not allowed to use this property, due to it changing user data on Mue 7.',
+        message:
+          'Setups are not allowed to use this property, due to it changing user data on Mue 7.',
       })),
   ];
 }

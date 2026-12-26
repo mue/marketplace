@@ -38,9 +38,7 @@ export function checkBuiltIn(widgets: Settled[], where: string): WidgetProblem[]
         : [say(`${at}.type`, `Mue has no widget called "${widget.type}".`)]),
       ...personal
         .filter((name) => widget.settings?.[name] !== undefined)
-        .map((name) =>
-          say(`${at}.settings.${name}`, 'This setting contains personal data.'),
-        ),
+        .map((name) => say(`${at}.settings.${name}`, 'This setting contains personal data.')),
       ...checkBuiltIn(widget.items ?? [], `${at}.items`),
     ];
   });
@@ -125,7 +123,7 @@ export function isDarkColour(colour: string): boolean {
   return (red * 299 + green * 587 + blue * 114) / 1000 < 128;
 }
 
-const shade = (colour: string, towards: number, amount: number) => 
+const shade = (colour: string, towards: number, amount: number) =>
   `rgb(${channels(colour)
     .map((channel) => Math.round(channel + (towards - channel) * amount))
     .join(' ')})`;
