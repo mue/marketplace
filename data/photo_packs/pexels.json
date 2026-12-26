@@ -2,8 +2,8 @@
   "name": "Pexels Photos",
   "display_name": "Pexels Photos",
   "type": "photos",
-  "description": "High-quality stock photos from Pexels. Completely free to use with no API key required. Fresh photos fetched dynamically based on your search query.",
-  "version": "1.0.1",
+  "description": "High-quality stock photos from Pexels, free to use. Requires a free API key from Pexels. Fresh photos fetched dynamically based on your search query.",
+  "version": "1.1.0",
   "author": "The Mue Authors",
   "icon_url": "https://cdn.muetab.com/misc/pexels.png",
   "screenshot_url": "https://cdn.muetab.com/misc/pexels.png",
@@ -12,7 +12,24 @@
   "api_provider": "pexels",
   "api_endpoint": "https://api.pexels.com/v1/search",
   "direct_api": true,
-  "requires_api_key": false,
+  "requires_api_key": true,
+  "photo_map": {
+    "list": "photos",
+    "pages": 8,
+    "headers": { "Authorization": "{api_key}" },
+    "params": {
+      "query": "{query}",
+      "orientation": "{orientation}",
+      "per_page": "50",
+      "page": "{page}"
+    },
+    "url": "{src.original}",
+    "photographer": "{photographer}",
+    "photographer_page": "{photographer_url}",
+    "description": "{alt}",
+    "photo_page": "{url}",
+    "colour": "{avg_color}"
+  },
 
   "attribution": {
     "enabled": true,
@@ -27,6 +44,16 @@
   "photos": [],
 
   "settings_schema": [
+    {
+      "key": "api_key",
+      "type": "text",
+      "label": "Pexels API Key",
+      "placeholder": "Paste your API key here",
+      "default": "",
+      "required": true,
+      "secure": true,
+      "help_text": "Get your free API key from https://www.pexels.com/api/ - Keep it private!"
+    },
     {
       "key": "query",
       "type": "text",

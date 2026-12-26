@@ -41,7 +41,6 @@ export type CategoryTag =
 export interface AttributionConfig {
   enabled?: boolean; // Show attribution (default: true)
   photographer_link?: boolean; // Link photographer name (default: true)
-  photographer_url_template?: string; // Override URL template
   source_link?: boolean; // Link source platform name (default: true)
   source_name?: string; // Display name (e.g., "Unsplash", "Pexels")
   source_url?: string; // Platform homepage URL
@@ -49,8 +48,6 @@ export interface AttributionConfig {
   utm_source?: string; // utm_source parameter (default: "mue")
   utm_medium?: string; // utm_medium parameter (default: "referral")
   photo_page_link?: boolean; // Show "Photo" link to original page (default: true)
-  format?: 'default' | 'custom'; // Attribution format style
-  custom_text?: string; // Custom attribution template
 }
 
 export interface PhotoEntry {
@@ -62,10 +59,15 @@ export interface PhotoEntry {
 export interface PhotoMap {
   list: string; // The path to the photos, or their tag in a feed
   take?: number; // How many of them to use, from the first
+  params?: Record<string, string>; // What to put in the address, instead of every setting under its key
+  headers?: Record<string, string>; // What to send beside the address, such as a key
+  pages?: number; // How many pages there are to choose {page} from
   url: string;
   photographer: string;
+  photographer_page?: string;
   description?: string;
   photo_page?: string;
+  colour?: string; // Shown until the photo has loaded
 }
 
 export interface PhotoPackItem {
@@ -99,7 +101,7 @@ export interface PhotoPackItem {
     placeholder?: string;
     default?: unknown;
     required?: boolean;
-    options?: Array<{ value: string; label: string }>;
+    options?: Array<{ value: string; label: string; sends?: string }>; // sends: what a photo_map gets instead of the value
     secure?: boolean; // For API keys - stored base64 encoded
     help_text?: string;
     dynamic?: boolean; // Load options from API
