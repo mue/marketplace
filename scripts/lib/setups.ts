@@ -1,15 +1,12 @@
-import { readSetup, type Look, type Setup, type SetupWidget } from '@mue/widget-kit/setup';
+import {
+  describeDrop,
+  readSetup,
+  type Look,
+  type Setup,
+  type SetupWidget,
+} from '@mue/widget-kit/setup';
 
 import { checkBuiltIn, isDarkColour, type WidgetProblem } from './widgets.js';
-
-const REASONS: Record<string, string> = {
-  'newer-version': 'This was made for a newer version of Mue.',
-  'unknown-field': 'Property not recognised.',
-  'wrong-value': 'Invalid value for this field.',
-  unsafe: 'This address or style is not allowed.',
-  recipe: 'Setups cannot have recipes. Use a marketplace widget ID instead.',
-  'too-many': 'This setup exceeds the maximum number of items.',
-};
 
 const NOT_LOOKS =
   /^(greetingName|birthday|birthdayage|birthdayenabled|location|language|timezone|notes|todo|stats|statsData|achievements|installed|messages|customQuote|customEvents|customBackground|quicklinks|applinks|customWidgets|customcss|firstRun|showWelcome|showReminder|offlineMode|experimental|debugtimeout|undefined|author|(current|next|welcome|favourite|photo_packs|quote_packs|backup).*)$/;
@@ -19,7 +16,7 @@ export function checkSetup(setup: unknown, settings?: Record<string, unknown>): 
 
   const problems = dropped.map(({ path, reason }) => ({
     path: path ? `setup.${path}` : 'setup',
-    message: REASONS[reason] ?? 'This isn’t a setup.',
+    message: describeDrop(reason),
   }));
 
   if (!clean.look && !clean.widgets) {
