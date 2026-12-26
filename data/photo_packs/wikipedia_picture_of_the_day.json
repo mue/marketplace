@@ -33,13 +33,13 @@
     {
       "key": "iiurlwidth",
       "type": "dropdown",
-      "label": "Image Quality",
+      "label": "Image quality",
       "default": "3840",
       "required": false,
       "options": [
         {
           "value": "1280",
-          "label": "Data Saver (Faster)"
+          "label": "Data saver"
         },
         {
           "value": "1920",
@@ -47,7 +47,7 @@
         },
         {
           "value": "3840",
-          "label": "High (Best Quality)"
+          "label": "High"
         }
       ],
       "help_text": "Lower is faster to load"

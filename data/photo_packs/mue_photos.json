@@ -17,13 +17,13 @@
     {
       "key": "quality",
       "type": "dropdown",
-      "label": "Image Quality",
+      "label": "Image quality",
       "default": "high",
       "required": true,
       "options": [
         {
           "value": "datasaver",
-          "label": "Data Saver (Faster)"
+          "label": "Data saver"
         },
         {
           "value": "normal",
@@ -31,7 +31,7 @@
         },
         {
           "value": "high",
-          "label": "High (Best Quality)"
+          "label": "High"
         }
       ]
     },
