@@ -3,7 +3,7 @@
   "display_name": "Flickr Photos",
   "type": "photos",
   "description": "Millions of creative commons photos from Flickr. Requires a free API key from Flickr. Filter by tags and license type to find the perfect photos.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": "The Mue Authors",
   "icon_url": "https://cdn.muetab.com/misc/flickr.png",
   "screenshot_url": "https://cdn.muetab.com/misc/flickr.png",
@@ -13,6 +13,29 @@
   "api_endpoint": "https://api.flickr.com/services/rest/",
   "direct_api": true,
   "requires_api_key": true,
+  "photo_map": {
+    "list": "photos.photo",
+    "pages": 30,
+    "params": {
+      "api_key": "{api_key}",
+      "method": "flickr.photos.search",
+      "tags": "{tags}",
+      "license": "{license}",
+      "extras": "owner_name,url_l",
+      "sort": "interestingness-desc",
+      "content_type": "1",
+      "media": "photos",
+      "per_page": "50",
+      "page": "{page}",
+      "format": "json",
+      "nojsoncallback": "1"
+    },
+    "url": "{url_l}",
+    "photographer": "{ownername}",
+    "photographer_page": "https://www.flickr.com/photos/{owner}/",
+    "description": "{title}",
+    "photo_page": "https://www.flickr.com/photos/{owner}/{id}/"
+  },
 
   "attribution": {
     "enabled": true,
@@ -53,12 +76,12 @@
       "default": "all",
       "required": false,
       "options": [
-        { "value": "all", "label": "All Creative Commons" },
-        { "value": "cc_by", "label": "CC Attribution" },
-        { "value": "cc_by_sa", "label": "CC Attribution-ShareAlike" },
-        { "value": "cc_by_nc", "label": "CC Attribution-NonCommercial" },
-        { "value": "cc_by_nd", "label": "CC Attribution-NoDerivs" },
-        { "value": "cc0", "label": "Public Domain (CC0)" }
+        { "value": "all", "label": "All Creative Commons", "sends": "1,2,3,4,5,6,7,8,9,10" },
+        { "value": "cc_by", "label": "CC Attribution", "sends": "4" },
+        { "value": "cc_by_sa", "label": "CC Attribution-ShareAlike", "sends": "5" },
+        { "value": "cc_by_nc", "label": "CC Attribution-NonCommercial", "sends": "2" },
+        { "value": "cc_by_nd", "label": "CC Attribution-NoDerivs", "sends": "6" },
+        { "value": "cc0", "label": "Public Domain (CC0)", "sends": "9,10" }
       ],
       "help_text": "Filter by Creative Commons license"
     }

@@ -8,7 +8,7 @@ import { FOLDERS } from '@/config.js';
 import { drawLook } from '@/lib/setup-icon.js';
 import { settingsForMue7 } from '@/lib/setups.js';
 import { buildWidgetSchema } from '@/schema.js';
-import type { CollectionFile, ItemData, PresetSettingsItem } from '@/types.js';
+import type { CollectionFile, ItemData, PhotoPackItem, PresetSettingsItem } from '@/types.js';
 
 const DATA_DIR = path.join(import.meta.dir, '..', 'data');
 
@@ -102,6 +102,34 @@ describe('setups', () => {
     '%s gets a picture',
     async (_name, { setup }) => {
       expect((await drawLook(setup.look!)).length).toBeGreaterThan(500);
+    },
+  );
+});
+
+describe('photo packs that ask another site', () => {
+  const packs = published
+    .filter((i) => i.folder === 'photo_packs')
+    .map((i) => [i.name, i.file as PhotoPackItem] as const);
+
+  it.each(packs.filter(([, { photo_map }]) => photo_map))(
+    '%s only sends settings it has',
+    (_name, { photo_map, settings_schema = [] }) => {
+      const texts = Object.values({ ...photo_map!.params, ...photo_map!.headers });
+      const names = texts.flatMap((text) =>
+        [...text.matchAll(/\{(\w+)\}/g)].map(([, name]) => name!),
+      );
+      const known = ['date', 'page', ...settings_schema.map(({ key }) => key)];
+
+      expect(names.filter((name) => !known.includes(name))).toEqual([]);
+      expect(names.includes('page')).toBe(photo_map!.pages !== undefined);
+    },
+  );
+
+  it.each(packs.filter(([, { direct_api }]) => direct_api))(
+    '%s says how to ask it and whom to credit',
+    (_name, { photo_map, attribution }) => {
+      expect(photo_map).toBeDefined();
+      expect(attribution?.source_name).toBeString();
     },
   );
 });

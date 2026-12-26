@@ -36,11 +36,14 @@ Name a file in small letters with `_` for spaces, such as `cat_fact.json`. Don't
 
 ### Photo packs from another site
 
-A pack can ask an API or feed for its photos, if that site lets browsers read it. Set `api_enabled`, `api_endpoint` and `photo_map`, which says where the photo and its credit are in the answer. [wikipedia_picture_of_the_day.json](data/photo_packs/wikipedia_picture_of_the_day.json) reads JSON and [nasa_picture_of_the_day.json](data/photo_packs/nasa_picture_of_the_day.json) reads a feed.
+A pack can ask an API or feed for its photos, if that site lets browsers read it. Set `api_enabled`, `api_endpoint` and `photo_map`, which says where the photo and its credit are in the answer. [wikipedia_picture_of_the_day.json](data/photo_packs/wikipedia_picture_of_the_day.json) reads JSON, [nasa_picture_of_the_day.json](data/photo_packs/nasa_picture_of_the_day.json) reads a feed and [flickr.json](data/photo_packs/flickr.json) searches with a key.
 
 - `list` is the path to the photos, such as `query.pages`, or their tag in a feed. `take` limits how many are used.
-- `url`, `photographer`, `description` and `photo_page` are texts with paths in them, such as `{user.name}`.
+- `url`, `photographer`, `photographer_page`, `description`, `photo_page` and `colour` are texts with paths in them, such as `{user.name}`.
 - `{date}` in the address is today, such as 2027-01-31. Settings are added to the address by their `key`.
+- `params` replaces that when the site wants other names or more than the settings, such as `"q": "{query}"`. `headers` does the same for headers. An empty one is left out.
+- `pages` is how many pages there are. `{page}` in `params` is a random one of them, or the first if that one is empty.
+- `sends` on an option of a setting is what goes to the site instead of its `value`.
 - Mue 7 can't read these.
 
 ### Widgets
