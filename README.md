@@ -1,3 +1,5 @@
+![There’s always more to add. A wall of photo packs, widgets and setups from the marketplace](.github/banner.webp)
+
 <h1 align="center">Mue Marketplace</h1>
 
 <p align="center">The photo packs, quote packs, widgets and setups people can add to Mue.</p>
@@ -8,7 +10,15 @@
   <a href="https://discord.gg/zv8C9F8">Discord</a>
 </p>
 
-If you wish to create your own add-on, please read the [documentation](https://muetab.com/docs/marketplace/create), or make one on the [create page](https://muetab.com/marketplace/create).
+[Mue](https://github.com/mue/mue) works without any of these, but this is how people make it theirs. Everything is a JSON file, so you can add something without writing code. What is merged here appears in Mue and on [muetab.com](https://muetab.com/marketplace).
+
+## Adding something
+
+1. Make it on the [create page](https://muetab.com/marketplace/create), or start from an [example](examples).
+2. Put the file in the right folder below.
+3. Run `bun test` and `bun run build`, then open a pull request.
+
+The [documentation](https://muetab.com/docs/marketplace/create) explains each step.
 
 ## What goes where
 
@@ -57,41 +67,22 @@ Mue 7 reads `settings` instead of `setup`. Leave it out and it is made for you.
 
 ## Development
 
-### Building
+You need [Bun](https://bun.sh).
 
 ```bash
-bun run build
+bun install
+bun run build           # checks every item and writes the manifests to dist/
+bun test                # tests (test:watch to rerun on changes, test:coverage for coverage)
+bun run lint            # oxlint
+bun run format          # oxfmt
 ```
 
-This will process all marketplace items and generate the manifest files in the `dist/` directory.
+## Help and contributing
 
-### Testing
+Ask questions and share ideas on [Discord](https://discord.gg/zv8C9F8). Found a bug? [Open an issue](https://github.com/mue/marketplace/issues). For a security problem, follow our [security policy](https://github.com/mue/.github/blob/main/SECURITY.md) instead.
 
-```bash
-# Run tests once
-bun test
-
-# Run tests in watch mode
-bun run test:watch
-
-# Run tests with coverage
-bun run test:coverage
-```
-
-### Linting and formatting
-
-```bash
-# Lint with oxlint
-bun run lint
-
-# Format with oxfmt
-bun run format
-```
-
-## Contributing
-
-Read the [contributing guidelines](https://github.com/mue/.github/blob/main/CONTRIBUTING.md) and [Code of Conduct](https://github.com/mue/.github/blob/main/CODE_OF_CONDUCT.md). For help, join us on [Discord](https://discord.gg/zv8C9F8).
+Pull requests are welcome. Read the [contributing guidelines](https://github.com/mue/.github/blob/main/CONTRIBUTING.md) and our [Code of Conduct](https://github.com/mue/.github/blob/main/CODE_OF_CONDUCT.md) first.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © The Mue Authors
