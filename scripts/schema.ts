@@ -4,7 +4,6 @@ import { widgetItemSchema } from '@mue/widget-kit/schema';
 import { GALLERY_FILTERS } from './config.js';
 import { writeJSON } from './utils.js';
 
-/** The schema of a widget file, for editors: the package's own, with what the marketplace adds. */
 export function buildWidgetSchema() {
   const schema = widgetItemSchema();
 

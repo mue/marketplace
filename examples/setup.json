@@ -1,6 +1,6 @@
 {
   "name": "Example Setup",
-  "description": "A dark page with a big clock and the date below it.",
+  "description": "A dark layout with a large clock and date.",
   "type": "settings",
   "author": "Mue",
   "version": "1.0.0",

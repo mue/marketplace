@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Days until Christmas",
-  "description": "Counts down to Christmas, every year.",
+  "description": "Shows how many days are left until Christmas.",
   "type": "widget",
   "author": "The Mue Authors",
   "gallery": "time_weather",

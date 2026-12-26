@@ -38,6 +38,7 @@ export async function processCollections(
         canonicalPath,
         idRegistry.hashes.get(stableHash),
       );
+
       process.exit(1);
     }
 
@@ -48,6 +49,7 @@ export async function processCollections(
       file: `./data/collections/${item}`,
       strictDate: true,
     });
+
     const updatedAt = new Date(history.latest!.date).toISOString();
     const createdAt = new Date(history.all[history.all.length - 1].date).toISOString();
 

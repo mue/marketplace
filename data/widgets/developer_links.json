@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Developer links",
-  "description": "The sites developers open every day, ready to press.",
+  "description": "A collection of useful links for developers.",
   "type": "widget",
   "author": "The Mue Authors",
   "gallery": "search_links",

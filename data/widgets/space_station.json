@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Space station position",
-  "description": "Where the International Space Station is right now.",
+  "description": "Shows the current position of the International Space Station.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Cat fact",
-  "description": "A new fact about cats every hour.",
+  "description": "Shows a random fact about cats.",
   "type": "widget",
   "author": "The Mue Authors",
   "gallery": "text",

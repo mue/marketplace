@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Daily checklist",
-  "description": "Things you do every day, ready to tick again each morning. It works without the internet.",
+  "description": "A list of things to do every day, with checkboxes to mark them off.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

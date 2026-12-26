@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/widget.json",
   "name": "Example ready-made widget",
-  "description": "The time in two cities.",
+  "description": "The current time in London and Tokyo.",
   "type": "widget",
   "author": "Mue",
   "version": "1.0.0",

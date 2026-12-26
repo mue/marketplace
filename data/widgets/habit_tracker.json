@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Habit tracker",
-  "description": "Tick a habit each day and watch your streak grow. It works without the internet.",
+  "description": "A simple habit tracker to help you build good habits and break bad ones.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

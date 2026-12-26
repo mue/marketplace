@@ -139,6 +139,7 @@ describe('settingsForMue7', () => {
       greeting: 'false',
       order: '["quote","time","greeting","quicklinks","date","message"]',
     });
+
     expect(Object.values(settings).every((value) => typeof value === 'string')).toBe(true);
   });
 

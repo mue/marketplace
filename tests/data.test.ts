@@ -10,7 +10,6 @@ import { settingsForMue7 } from '@/lib/setups.js';
 import { buildWidgetSchema } from '@/schema.js';
 import type { CollectionFile, ItemData, PresetSettingsItem } from '@/types.js';
 
-// checks the real marketplace content in data/, so a broken pack fails CI before it ships
 const DATA_DIR = path.join(import.meta.dir, '..', 'data');
 
 function readDir<T>(folder: string): Array<{ name: string; file: T }> {
@@ -47,6 +46,7 @@ describe('marketplace data', () => {
 
     it('should use valid http(s) URLs', () => {
       const urls: string[] = [];
+
       if (item.file.icon_url) urls.push(item.file.icon_url);
       if (item.folder === 'photo_packs') {
         for (const photo of (item.file as { photos: unknown[] }).photos) {
@@ -83,8 +83,6 @@ describe('marketplace data', () => {
 describe('setups', () => {
   const setups = published.filter((i) => i.folder === 'preset_settings');
   const packIds = new Set(published.map((i) => idOf(`${i.folder}/${i.name}`, i.file)));
-
-  // the settings for Mue 7 are made from the setup when a file leaves them out
   const withOwnSettings = setups.filter((i) => (i.file as PresetSettingsItem).settings);
 
   it.each(withOwnSettings.map((i) => [i.name, i.file as PresetSettingsItem] as const))(
@@ -164,6 +162,7 @@ describe('examples', () => {
     const file = JSON.parse(
       readFileSync(path.join(DATA_DIR, `../examples/${name}.json`), 'utf8'),
     ) as ItemData;
+
     const result = validateItem(file, folder, `examples/${name}`);
 
     expect(result.success ? 'valid' : formatValidationError(result.error!)).toBe('valid');

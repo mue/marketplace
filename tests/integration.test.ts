@@ -22,7 +22,6 @@ describe('Integration Tests', () => {
 
       const canonicalPath = 'photo_packs/european_cities';
 
-      // generate all metadata
       const hash = generateStableHash(canonicalPath, photopack.author);
       const slug = generateSlug(photopack.name);
       const searchText = generateSearchText(photopack, canonicalPath, photopack.author);
@@ -65,7 +64,6 @@ describe('Integration Tests', () => {
 
       const canonicalPath = 'quote_packs/motivational';
 
-      // generate all metadata
       const hash = generateStableHash(canonicalPath, quotepack.author);
       const slug = generateSlug(quotepack.name);
       const searchText = generateSearchText(quotepack, canonicalPath, quotepack.author);
@@ -92,7 +90,6 @@ describe('Integration Tests', () => {
 
       const hashes = paths.map((path) => generateStableHash(path, 'same_author'));
 
-      // all hashes should be unique
       const uniqueHashes = new Set(hashes);
       expect(uniqueHashes.size).toBe(paths.length);
     });
@@ -108,7 +105,6 @@ describe('Integration Tests', () => {
 
       const hashes = authors.map((author) => generateStableHash('photo_packs/nature', author));
 
-      // all hashes should be unique
       const uniqueHashes = new Set(hashes);
       expect(uniqueHashes.size).toBe(authors.length);
     });
@@ -147,7 +143,6 @@ describe('Integration Tests', () => {
         'anime_artist_2024',
       );
 
-      // should be searchable
       expect(searchText).toContain('anime');
       expect(searchText).toContain('characters');
       expect(searchText).toContain('popular');
@@ -191,7 +186,6 @@ describe('Integration Tests', () => {
 
       const canonicalPath = 'photo_packs/test_pack';
 
-      // run a few times to check for consistency
       const runs = Array(10)
         .fill(null)
         .map(() => ({
@@ -200,7 +194,6 @@ describe('Integration Tests', () => {
           searchText: generateSearchText(item, canonicalPath, item.author),
         }));
 
-      // identical?
       runs.forEach((run, index) => {
         if (index > 0) {
           expect(run.hash).toBe(runs[0].hash);

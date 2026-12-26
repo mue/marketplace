@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Study corner",
-  "description": "A countdown to your exams, a todo list and notes, together in one group.",
+  "description": "A place to keep track of your exams, homework and notes.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

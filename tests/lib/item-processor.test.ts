@@ -64,7 +64,6 @@ beforeAll(async () => {
 });
 
 beforeEach(() => {
-  // absolute paths, so a cwd mix-up can never delete the repo's own folders
   rmSync(path.join(tmp.dir, 'data'), { recursive: true, force: true });
   rmSync(path.join(tmp.dir, 'dist'), { recursive: true, force: true });
 
@@ -241,6 +240,7 @@ describe('processItem', () => {
       item_count: 1,
       isDark: true,
     });
+
     expect(written.icon_url).toMatch(/\/widget_icons\/fact\.png\?v=[0-9a-f]{8}$/);
     expect(written).not.toHaveProperty('sample');
     expect(written).not.toHaveProperty('$schema');

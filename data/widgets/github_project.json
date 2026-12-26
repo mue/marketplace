@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "GitHub project",
-  "description": "Stars, forks and open issues for a project on GitHub.",
+  "description": "Shows information about a GitHub project.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

@@ -25,7 +25,6 @@ export interface ShelfEntry {
 
 const TYPES = { widgets: 'widget', preset_settings: 'settings' } as const;
 
-/** An item as the API answers with it, so adding one from a shelf is the same as from Discover. */
 function asAnswered(
   name: string,
   folder: keyof typeof TYPES,
@@ -55,7 +54,6 @@ async function shelf(folder: keyof typeof TYPES, data: DataStructure): Promise<S
   );
 }
 
-/** What Mue shows beside its own widgets and looks: complete, so it needs no other request. */
 export async function writeShelves(data: DataStructure) {
   await fs.mkdir('./dist/shelf', { recursive: true });
 

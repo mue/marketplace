@@ -40,91 +40,91 @@
   },
   {
     "name": "Catppuccin Mocha",
-    "author": "Catppuccin",
+    "author": "Originally by Catppuccin",
     "background": "#1e1e2e",
     "text": "#cdd6f4",
     "accent": "#cba6f7"
   },
   {
     "name": "Catppuccin Macchiato",
-    "author": "Catppuccin",
+    "author": "Originally by Catppuccin",
     "background": "#24273a",
     "text": "#cad3f5",
     "accent": "#c6a0f6"
   },
   {
     "name": "Catppuccin Frappé",
-    "author": "Catppuccin",
+    "author": "Originally by Catppuccin",
     "background": "#303446",
     "text": "#c6d0f5",
     "accent": "#ca9ee6"
   },
   {
     "name": "Dracula",
-    "author": "Zeno Rocha",
+    "author": "Originally by Zeno Rocha",
     "background": "#282a36",
     "text": "#f8f8f2",
     "accent": "#bd93f9"
   },
   {
     "name": "Everforest Dark",
-    "author": "Sainnhe Park",
+    "author": "Originally by Sainnhe Park",
     "background": "#2d353b",
     "text": "#d3c6aa",
     "accent": "#a7c080"
   },
   {
     "name": "Gruvbox Dark",
-    "author": "Pavel Pertsev",
+    "author": "Originally by Pavel Pertsev",
     "background": "#282828",
     "text": "#ebdbb2",
     "accent": "#fe8019"
   },
   {
     "name": "Kanagawa",
-    "author": "Tommaso Laurenzi",
+    "author": "Originally by Tommaso Laurenzi",
     "background": "#1f1f28",
     "text": "#dcd7ba",
     "accent": "#7e9cd8"
   },
   {
     "name": "Nord",
-    "author": "Arctic Ice Studio",
+    "author": "Originally by Arctic Ice Studio",
     "background": "#2e3440",
     "text": "#eceff4",
     "accent": "#88c0d0"
   },
   {
     "name": "One Dark",
-    "author": "Atom",
+    "author": "Originally by Atom",
     "background": "#282c34",
     "text": "#abb2bf",
     "accent": "#61afef"
   },
   {
     "name": "Rosé Pine",
-    "author": "Rosé Pine",
+    "author": "Originally by Rosé Pine",
     "background": "#191724",
     "text": "#e0def4",
     "accent": "#ebbcba"
   },
   {
     "name": "Rosé Pine Moon",
-    "author": "Rosé Pine",
+    "author": "Originally by Rosé Pine",
     "background": "#232136",
     "text": "#e0def4",
     "accent": "#ea9a97"
   },
   {
     "name": "Solarized Dark",
-    "author": "Ethan Schoonover",
+    "author": "Originally by Ethan Schoonover",
     "background": "#002b36",
     "text": "#93a1a1",
     "accent": "#2aa198"
   },
   {
     "name": "Tokyo Night",
-    "author": "Folke Lemaitre",
+    "author": "Originally by Folke Lemaitre",
     "background": "#1a1b26",
     "text": "#c0caf5",
     "accent": "#7aa2f7"
@@ -151,35 +151,35 @@
   { "name": "Lemon", "author": "Mue", "background": "#fdf9e1", "accent": "#8a7400" },
   {
     "name": "Catppuccin Latte",
-    "author": "Catppuccin",
+    "author": "Originally by Catppuccin",
     "background": "#eff1f5",
     "text": "#4c4f69",
     "accent": "#8839ef"
   },
   {
     "name": "Everforest Light",
-    "author": "Sainnhe Park",
+    "author": "Originally by Sainnhe Park",
     "background": "#fdf6e3",
     "text": "#5c6a72",
     "accent": "#8da101"
   },
   {
     "name": "Gruvbox Light",
-    "author": "Pavel Pertsev",
+    "author": "Originally by Pavel Pertsev",
     "background": "#fbf1c7",
     "text": "#3c3836",
     "accent": "#af3a03"
   },
   {
     "name": "Rosé Pine Dawn",
-    "author": "Rosé Pine",
+    "author": "Originally by Rosé Pine",
     "background": "#faf4ed",
     "text": "#575279",
     "accent": "#d7827e"
   },
   {
     "name": "Solarized Light",
-    "author": "Ethan Schoonover",
+    "author": "Originally by Ethan Schoonover",
     "background": "#fdf6e3",
     "text": "#586e75",
     "accent": "#268bd2"

@@ -39,7 +39,6 @@ await fs.mkdir('dist', { recursive: true });
 await fs.mkdir(CACHE_DIR, { recursive: true });
 await fs.cp('data', 'dist', { recursive: true });
 
-// LOAD CACHE
 let cache: BuildCacheData = { gitHistory: {}, colorCache: {}, photoBlurhashCache: {} };
 
 if (!FULL_REBUILD && (await pathExists(CACHE_FILE))) {
@@ -59,7 +58,6 @@ if (!FULL_REBUILD && (await pathExists(CACHE_FILE))) {
   console.log('Full rebuild requested, skipping cache');
 }
 
-// INIT GIT
 let baseDir = '.';
 if (process.env.CF_PAGES === '1') {
   await simpleGit().clone(REPO_CONFIG.GITHUB_URL, REPO_CONFIG.CF_PAGES_CLONE_DIR, {
@@ -70,16 +68,13 @@ if (process.env.CF_PAGES === '1') {
 
 const git = simpleGit({ baseDir });
 
-// SET LIMITS
 const limit = pLimit(BUILD_CONFIG.CONCURRENCY_LIMIT);
 const photoLimit = pLimit(BUILD_CONFIG.PHOTO_PROCESSING_RATE_LIMIT);
 
-// STATE
 const idRegistry: IdRegistry = { hashes: new Map(), paths: new Set() };
 const data: DataStructure = { preset_settings: {}, photo_packs: {}, quote_packs: {}, widgets: {} };
 const curators: Curators = {};
 
-// fetch history for updated_at, and to detect changes
 const allDataPaths: string[] = [];
 for (const folder of FOLDERS) {
   if (!existsSync(`./data/${folder}`)) continue;
@@ -92,7 +87,6 @@ for (const folder of FOLDERS) {
 console.log('Fetching git history...');
 const gitHistoryMap = await fetchGitHistory(allDataPaths, cache, git);
 
-// process items per folder
 const ctx = { gitHistoryMap, idRegistry, cache, photoLimit };
 
 for (const folder of FOLDERS) {
@@ -106,11 +100,9 @@ for (const folder of FOLDERS) {
   }
 }
 
-// process collections and indexes
 const collections = await processCollections(data, git, idRegistry);
 const idIndex: IdIndex = Object.fromEntries(idRegistry.hashes);
 
-// write outputs
 const packageJson = await readJSON<{ version: string }>('./package.json');
 const generatedAt = new Date().toISOString();
 const { version } = packageJson;
@@ -134,14 +126,12 @@ await Promise.all([
 await writeShelves(data);
 console.log('Written manifest.json, manifest-lite.json, search-index.json, stats.json');
 
-// SET CACHE
 await writeJSON(CACHE_FILE, cache, 2);
 console.log(
   `Saved cache: ${Object.keys(cache.gitHistory).length} git, ` +
     `${Object.keys(cache.colorCache).length} color entries`,
 );
 
-// SUMMARY
 const duration = ((Date.now() - perfStart) / 1000).toFixed(2);
 console.log(`\n Marketplace bundle complete!`);
 console.log(`Total time:  ${duration}s`);

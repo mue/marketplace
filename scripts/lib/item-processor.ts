@@ -96,10 +96,10 @@ export async function processItem(
 
   const timestamps = ctx.gitHistoryMap.get(path);
   const now = new Date().toISOString();
+
   file.created_at = timestamps?.created_at ?? now;
   file.updated_at = timestamps?.updated_at ?? now;
 
-  // it isn't published yet, so its colour can't be read from its address
   const drawn = file.icon_url?.startsWith(SETUP_ICON_URL);
 
   let isDark = false;

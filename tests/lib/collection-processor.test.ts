@@ -39,7 +39,6 @@ function registry(): IdRegistry {
 }
 
 beforeEach(() => {
-  // absolute path, so a cwd mix-up can never delete the repo's own dist
   rmSync(path.join(tmp.dir, 'dist'), { recursive: true, force: true });
   mkdirSync('dist/collections', { recursive: true });
   silenceConsole();
@@ -57,9 +56,9 @@ describe('processCollections', () => {
       description: 'A mix',
       items: ['photo_packs/pics', 'quote_packs/wise'],
     });
+
     const data = makeData();
     const ids = registry();
-
     const collections = await processCollections(data, history('mix'), ids);
     const id = generateStableHash('collections/mix', 'marketplace');
 
@@ -78,6 +77,7 @@ describe('processCollections', () => {
         updated_at: '2025-02-01T00:00:00.000Z',
       },
     });
+
     expect(data.photo_packs.pics.in_collections).toEqual(['mix']);
     expect(data.quote_packs.wise.in_collections).toEqual(['mix']);
     expect(ids.hashes.get(id)).toBe('collections/mix');

@@ -51,7 +51,6 @@ export function generateStableHash(canonicalPath: string, author: string): strin
 
 const KEPT_ID = /^[0-9a-f]{12}$/;
 
-/** An item's id. A file can keep its own, so changing its author doesn't break what people installed. */
 export function idOf(
   canonicalPath: string,
   { id, author }: Pick<ItemData, 'id' | 'author'>,

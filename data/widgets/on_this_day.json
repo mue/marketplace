@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "On this day",
-  "description": "Things that happened on today’s date in the past.",
+  "description": "Shows historical events that happened on this day, from Wikipedia.",
   "type": "widget",
   "author": "The Mue Authors",
   "gallery": "text",

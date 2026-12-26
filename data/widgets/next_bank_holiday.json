@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Next bank holiday",
-  "description": "The next bank holidays in the UK, and how long there is to wait.",
+  "description": "Shows the next bank holiday in the UK, and how long until it.",
   "type": "widget",
   "author": "The Mue Authors",
   "gallery": "time_weather",

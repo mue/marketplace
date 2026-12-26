@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Family clock",
-  "description": "The time where the people you love are. Change the names and cities to your own.",
+  "description": "Shows the time in different places around the world, so you can see what time it is for your family and friends.",
   "type": "widget",
   "author": "The Mue Authors",
   "gallery": "time_weather",

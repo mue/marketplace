@@ -59,12 +59,14 @@ describe('BuildCache.get / set', () => {
 
   it('should overwrite cachedAt with the current time on set', () => {
     const before = Date.now();
+
     cache.set('photo_packs/nature', {
       created_at: '2025-01-01T00:00:00Z',
       updated_at: '2025-01-01T00:00:00Z',
       contentHash: 'abc123',
       cachedAt: 0, // outdated intentionally
     });
+
     const after = Date.now();
 
     const result = cache.get('photo_packs/nature', 'abc123');

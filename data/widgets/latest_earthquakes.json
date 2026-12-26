@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Latest earthquakes",
-  "description": "The newest earthquakes around the world, with their size.",
+  "description": "Shows the most recent earthquakes around the world.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

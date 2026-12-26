@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "GitHub contributions",
-  "description": "A year of someone’s contributions on GitHub, with a square for each day.",
+  "description": "Shows your contributions on GitHub over the last year.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

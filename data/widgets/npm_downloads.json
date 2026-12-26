@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "npm downloads",
-  "description": "How often a package was downloaded this week, with a chart of the month.",
+  "description": "Shows how many times an npm package has been downloaded in the last week and month.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

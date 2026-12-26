@@ -4,14 +4,13 @@ import { checkBuiltIn, isDarkColour, type WidgetProblem } from './widgets.js';
 
 const REASONS: Record<string, string> = {
   'newer-version': 'This was made for a newer version of Mue.',
-  'unknown-field': 'Setups don’t have this.',
-  'wrong-value': 'This value doesn’t fit here.',
+  'unknown-field': 'Property not recognised.',
+  'wrong-value': 'Invalid value for this field.',
   unsafe: 'This address or style is not allowed.',
-  recipe: 'A setup can’t carry a recipe. Name a marketplace widget by its id.',
-  'too-many': 'There are too many of these.',
+  recipe: 'Setups cannot have recipes. Use a marketplace widget ID instead.',
+  'too-many': 'This setup exceeds the maximum number of items.',
 };
 
-/** Keys of Mue 7 that hold something personal or temporary, which a setup must never set. */
 const NOT_LOOKS =
   /^(greetingName|birthday|birthdayage|birthdayenabled|location|language|timezone|notes|todo|stats|statsData|achievements|installed|messages|customQuote|customEvents|customBackground|quicklinks|applinks|customWidgets|customcss|firstRun|showWelcome|showReminder|offlineMode|experimental|debugtimeout|undefined|author|(current|next|welcome|favourite|photo_packs|quote_packs|backup).*)$/;
 
@@ -24,7 +23,7 @@ export function checkSetup(setup: unknown, settings?: Record<string, unknown>): 
   }));
 
   if (!clean.look && !clean.widgets) {
-    problems.push({ path: 'setup', message: 'This changes nothing. Add a look or some widgets.' });
+    problems.push({ path: 'setup', message: 'This setup does not have a look or any widgets.' });
   }
 
   return [
@@ -34,14 +33,13 @@ export function checkSetup(setup: unknown, settings?: Record<string, unknown>): 
       .filter((key) => NOT_LOOKS.test(key))
       .map((key) => ({
         path: `settings.${key}`,
-        message: 'This isn’t a look or a layout, so Mue 7 would change something personal.',
+        message: 'Setups are not allowed to use this property, due to it changing user data on Mue 7.',
       })),
   ];
 }
 
 const flag = (value: unknown) => String(Boolean(value));
 
-/** Orders and switches Mue 7 has. Everything else in a setup is new in Mue 8. */
 const COLUMN = ['greeting', 'time', 'quicklinks', 'quote', 'date', 'message'];
 
 const SWITCHES: Record<string, string> = {
@@ -64,18 +62,23 @@ const SIZES: Record<string, string> = {
   weather: 'zoomWeather',
 };
 
-/** Mue 7 has no themes of its own colours, so it gets the closest of light and dark. */
-function themeForMue7({ theme = 'auto', palette }: Look) {
-  if (theme !== 'custom') return theme;
+type Mue7Look = Look & {
+  palette?: {
+    background?: string;
+  };
+};
 
+function themeForMue7({ theme = 'auto', palette }: Mue7Look) {
+  if (theme !== 'custom') return theme;
   return palette?.background && !isDarkColour(palette.background) ? 'light' : 'dark';
 }
 
-/** What Mue 7 can show of a setup, in the flat settings it reads. */
 export function settingsForMue7({ look = {}, widgets = [] }: Setup): Record<string, string> {
   const { background = {}, widgetFont } = look;
+
   const all = widgets.flatMap((widget): SetupWidget[] => [widget, ...(widget.items ?? [])]);
   const find = (type: string) => all.find((widget) => widget.type === type);
+
   const shown = [...new Set(all.map(({ type }) => type))].filter((type) => COLUMN.includes(type));
   const { format } = find('time')?.settings ?? {};
 

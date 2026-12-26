@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Exchange rate",
-  "description": "What an amount of money is worth in another currency.",
+  "description": "Shows the current exchange rate between two currencies.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

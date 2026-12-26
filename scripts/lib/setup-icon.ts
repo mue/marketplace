@@ -7,15 +7,24 @@ import sharp from 'sharp';
 import { SETUP_ICON_URL } from '../config.js';
 import type { PresetSettingsItem } from '../types.js';
 
+type IconLook = Look & {
+  accent?: string;
+  palette?: {
+    background?: string;
+    accent?: string;
+  };
+  widgetColour?: string;
+};
+
 const SIZE = 256;
 const GRADIENT = /^linear-gradient\(\s*(-?\d+)deg\s*,(.+)\)$/;
 const STOP = /(#[\da-f]{6})(?:\s+(\d+)%)?/gi;
 const HEX = /^#[\da-f]{6}$/i;
 
-const colourOr = (colour: string | undefined, other: string) =>
-  colour && HEX.test(colour) ? colour : other;
+const colourOr = (colour: string | undefined, other: string) => {
+  return colour && HEX.test(colour) ? colour : other;
+};
 
-/** A CSS background as an SVG fill. Anything but a colour or a simple gradient becomes grey. */
 function fillOf(colour = '') {
   const [, degrees, stops = ''] = GRADIENT.exec(colour) ?? [];
 
@@ -38,14 +47,13 @@ function fillOf(colour = '') {
   };
 }
 
-/** Draws a look as a small page: its background, a card and its accent. */
 export function drawLook({
   accent,
   palette,
   widgetColour,
   surface = {},
   background,
-}: Look): Promise<Buffer> {
+}: IconLook): Promise<Buffer> {
   const { fill, defs } = fillOf(background?.colour);
   const text = colourOr(widgetColour, '#ffffff');
   const card = colourOr(surface.colour, palette?.background ?? '#000000');
@@ -66,7 +74,6 @@ export function drawLook({
     .toBuffer();
 }
 
-/** Gives a look without widgets a picture, when it doesn't bring its own. */
 export async function writeSetupIcon(
   name: string,
   item: PresetSettingsItem,

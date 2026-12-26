@@ -62,6 +62,7 @@ describe('BuildCache.getStats', () => {
 
   it('should report the same value for oldest and newest when there is one entry', () => {
     const dateSpy = spyOn(Date, 'now').mockReturnValue(3000);
+
     cache.set('photo_packs/a', {
       created_at: '2025-01-01T00:00:00Z',
       updated_at: '2025-01-01T00:00:00Z',

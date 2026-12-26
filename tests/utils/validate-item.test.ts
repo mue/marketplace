@@ -3,7 +3,6 @@ import { describe, it, expect } from 'bun:test';
 import { validateItem } from '@/utils.js';
 import type { PhotoPackItem, QuotePackItem, PresetSettingsItem } from '@/types.js';
 
-// photo packs
 describe('validateItem: photo_packs', () => {
   it('should pass for a valid photo pack', () => {
     const item: PhotoPackItem = {
@@ -122,7 +121,6 @@ describe('validateItem: photo_packs', () => {
   });
 });
 
-// API photo packs
 describe('validateItem: photo_packs (api_enabled)', () => {
   const baseApiPack: PhotoPackItem = {
     name: 'API Photos',
@@ -191,7 +189,6 @@ describe('validateItem: photo_packs (api_enabled)', () => {
   });
 });
 
-// quotes
 describe('validateItem: quote_packs', () => {
   it('should pass for a valid quote pack', () => {
     const item: QuotePackItem = {
@@ -267,7 +264,6 @@ describe('validateItem: quote_packs', () => {
   });
 });
 
-// preset settings
 describe('validateItem: preset_settings', () => {
   it('should pass for valid preset settings', () => {
     const item: PresetSettingsItem = {

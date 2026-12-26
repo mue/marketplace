@@ -178,12 +178,13 @@ describe('buildStats', () => {
       quote_packs: 1,
       widgets: 1,
     });
+
     expect(stats.total_collections).toBe(1);
     expect(stats.total_curators).toBe(2);
     expect(stats.recent_items.map((i) => i.id)).toEqual(['new', 'mid', 'old']);
     expect(stats.recent_widgets.map((i) => i.id)).toEqual(['made']);
     expect(stats.generated_at).toBe('T');
-    expect(items[0].id).toBe('old'); // input is not mutated
+    expect(items[0].id).toBe('old');
   });
 
   it('should cap recent items at the configured count', () => {

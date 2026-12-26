@@ -11,6 +11,7 @@ describe('BuildCache.load', () => {
     spyOn(fs, 'access').mockRejectedValue(new Error('ENOENT'));
     spyOn(fs, 'readFile').mockResolvedValue('');
     spyOn(fs, 'writeFile').mockResolvedValue(undefined);
+
     cache = new BuildCache('1.0.0');
   });
 
@@ -22,12 +23,12 @@ describe('BuildCache.load', () => {
     spyOn(fs, 'access').mockRejectedValue(new Error('ENOENT'));
 
     await cache.load();
-
     expect(cache.getStats().totalEntries).toBe(0);
   });
 
   it('should load entries from an existing cache file', async () => {
     const now = Date.now();
+
     spyOn(fs, 'access').mockResolvedValue(undefined);
     spyOn(fs, 'readFile').mockResolvedValue(
       JSON.stringify({

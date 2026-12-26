@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Water counter",
-  "description": "Counts the glasses you drink, and starts again each day. It works without the internet.",
+  "description": "Helps you track how many glasses of water you drink each day.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",
@@ -43,7 +43,7 @@
             "add": 1
           },
           {
-            "button": "Take one back",
+            "button": "Undo",
             "save": "glasses",
             "add": -1,
             "when": "{saved.glasses | above:0}"

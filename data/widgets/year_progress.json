@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Year progress",
-  "description": "How much of the year, month, week or day has gone. It works without the internet.",
+  "description": "Shows how far through the year, month, week or day you are.",
   "type": "widget",
   "author": "The Mue Authors",
   "gallery": "time_weather",

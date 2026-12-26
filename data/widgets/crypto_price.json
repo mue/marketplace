@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Crypto price",
-  "description": "The price of a coin, how it changed today and a chart of the week.",
+  "description": "Shows the current price of a cryptocurrency, with a chart of its price over the last week.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.1",

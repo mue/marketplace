@@ -61,7 +61,6 @@ export function buildManifestLite(
   };
 }
 
-/** When each item last changed, so Mue can check for updates with one small request. */
 export function buildVersions(allItems: ExtendedItemSummary[]): Record<string, string> {
   return Object.fromEntries(
     allItems
@@ -117,8 +116,9 @@ export function buildStats(
   curators: Curators,
   generatedAt: string,
 ): StatsOutput {
-  const newest = (wanted: (item: ExtendedItemSummary) => boolean) =>
-    sortedItems.filter(wanted).slice(0, OUTPUT_CONFIG.RECENT_ITEMS_COUNT);
+  const newest = (wanted: (item: ExtendedItemSummary) => boolean) => {
+    return sortedItems.filter(wanted).slice(0, OUTPUT_CONFIG.RECENT_ITEMS_COUNT);
+  };
 
   const sortedItems = [...allItems].sort(
     (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),

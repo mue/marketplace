@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Dog photo",
-  "description": "A different dog every hour.",
+  "description": "Shows a different dog every hour.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

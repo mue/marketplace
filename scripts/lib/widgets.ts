@@ -18,15 +18,14 @@ type Settled = { type: string; settings?: Record<string, unknown>; items?: Settl
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
-// Parts of an item only the marketplace uses. The rest is checked by @mue/widget-kit.
 const OWN_FIELDS = ['colour', 'sample', 'language', 'draft', 'gallery'];
 
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
+const isObject = (value: unknown): value is Record<string, unknown> => {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+};
 
 const say = (where: string, message: string): WidgetProblem => ({ path: where, message });
 
-/** Settings that belong to one person, so nothing in the marketplace may carry them. */
 export function checkBuiltIn(widgets: Settled[], where: string): WidgetProblem[] {
   return widgets.flatMap((widget, index) => {
     const at = `${where}[${index}]`;
@@ -40,7 +39,7 @@ export function checkBuiltIn(widgets: Settled[], where: string): WidgetProblem[]
       ...personal
         .filter((name) => widget.settings?.[name] !== undefined)
         .map((name) =>
-          say(`${at}.settings.${name}`, 'This is personal, so it can’t be in the marketplace.'),
+          say(`${at}.settings.${name}`, 'This setting contains personal data.'),
         ),
       ...checkBuiltIn(widget.items ?? [], `${at}.items`),
     ];
@@ -55,7 +54,7 @@ function checkSample(recipe: Recipe, sample: unknown): WidgetProblem[] {
       ? [
           say(
             'sample',
-            'Add a saved answer from each address, so the widget’s page can show it: { "now": "2027-01-31T12:00:00Z", "data": { "name": … } }.',
+            'Add a saved answer from each address so the widget’s page can show it: { "now": "2027-01-31T12:00:00Z", "data": { "name": … } }.',
           ),
         ]
       : [];
@@ -68,7 +67,7 @@ function checkSample(recipe: Recipe, sample: unknown): WidgetProblem[] {
   }
 
   if (JSON.stringify(sample).length > WIDGET_CONFIG.SAMPLE_MAX_LENGTH) {
-    return [say('sample', 'This is over 20 KB. Leave out the parts the widget doesn’t show.')];
+    return [say('sample', 'This is over 20KB. Leave out the parts the widget doesn’t show.')];
   }
 
   const missing = names.filter((name) => data[name] === undefined);
@@ -94,7 +93,6 @@ export function checkWidget(file: WidgetItem): WidgetProblem[] {
 
   const { problems } = checkWidgetItem(about);
 
-  // a warning means part of the widget does nothing, which is a mistake in a published item
   const found: WidgetProblem[] = problems.map(({ path: where, message }) => say(where, message));
 
   if (!file.icon && !file.icon_url) {
@@ -112,27 +110,28 @@ export function checkWidget(file: WidgetItem): WidgetProblem[] {
   return file.recipe ? checkSample(file.recipe, file.sample) : checkBuiltIn(file.items!, 'items');
 }
 
-export const describeProblems = (problems: WidgetProblem[]) =>
-  problems
+export const describeProblems = (problems: WidgetProblem[]) => {
+  return problems
     .map(({ path: where, message }) => `\n  - ${where ? `${where}: ` : ''}${message}`)
     .join('');
+};
 
-const channels = (colour: string) =>
-  [1, 3, 5].map((start) => parseInt(colour.slice(start, start + 2), 16));
+const channels = (colour: string) => {
+  return [1, 3, 5].map((start) => parseInt(colour.slice(start, start + 2), 16));
+};
 
 export function isDarkColour(colour: string): boolean {
   const [red, green, blue] = channels(colour);
   return (red * 299 + green * 587 + blue * 114) / 1000 < 128;
 }
 
-const shade = (colour: string, towards: number, amount: number) =>
+const shade = (colour: string, towards: number, amount: number) => 
   `rgb(${channels(colour)
     .map((channel) => Math.round(channel + (towards - channel) * amount))
     .join(' ')})`;
 
 const ICON_FOLDER = path.dirname(Bun.resolveSync('lucide-static/package.json', import.meta.dir));
 
-/** Draws a widget's icon as a picture, so every version of Mue can show it like any other. */
 export async function drawIcon(icon: string, colour: string): Promise<Buffer> {
   if (!(ICON_NAMES as readonly string[]).includes(icon)) {
     throw new Error(`There is no icon called "${icon}"`);
@@ -183,7 +182,8 @@ export async function writeWidgetExtras(name: string, file: WidgetItem): Promise
   };
 }
 
-export const countWidgets = ({ items = [] }: WidgetItem): number =>
-  items.reduce((total, item) => total + (item.items?.length || 1), 0) || 1;
+export const countWidgets = ({ items = [] }: WidgetItem): number => {
+  return items.reduce((total, item) => total + (item.items?.length || 1), 0) || 1;
+};
 
 export type { WidgetSample };

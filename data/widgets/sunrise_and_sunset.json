@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Sunrise and sunset",
-  "description": "When the sun comes up and goes down where you are.",
+  "description": "Shows the times of sunrise and sunset for a given location.",
   "type": "widget",
   "author": "The Mue Authors",
   "gallery": "time_weather",

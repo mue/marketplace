@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Next F1 race",
-  "description": "Where and when the next Formula 1 race is, with the ones after it.",
+  "description": "Shows the next Formula 1 race and the ones after it.",
   "type": "widget",
   "author": "The Mue Authors",
   "version": "1.0.0",

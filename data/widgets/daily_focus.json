@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/widget.json",
   "name": "Daily focus",
-  "description": "Asks for the one thing that matters today, and starts again tomorrow. It works without the internet.",
+  "description": "A place to write down your main focus for the day, and check it off when you’re done.",
   "type": "widget",
   "author": "The Mue Authors",
   "gallery": "text",

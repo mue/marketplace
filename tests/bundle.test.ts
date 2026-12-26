@@ -8,8 +8,6 @@ import type { Server } from 'bun';
 
 import { makePng } from './helpers.js';
 
-// runs the real bundle script against a small fixture repo, fully offline:
-// icons and photos are served from a local server and git history comes from a temp repo.
 const BUNDLE = path.join(import.meta.dir, '..', 'scripts', 'bundle.ts');
 const COMMIT_DATE = '2025-01-02T03:04:05Z';
 
@@ -30,7 +28,10 @@ function git(dir: string, ...args: string[]) {
       env: { ...process.env, GIT_AUTHOR_DATE: COMMIT_DATE, GIT_COMMITTER_DATE: COMMIT_DATE },
     },
   );
-  if (result.exitCode !== 0) throw new Error(result.stderr.toString());
+
+  if (result.exitCode !== 0) {
+    throw new Error(result.stderr.toString());
+  }
 }
 
 function createFixture(): string {
@@ -116,7 +117,6 @@ function readOut(dir: string, file: string) {
   return JSON.parse(readFileSync(path.join(dir, file), 'utf8'));
 }
 
-// async on purpose: a sync spawn would block the local image server the child fetches from
 async function runBundle(dir: string, ...args: string[]) {
   const env: Record<string, string | undefined> = { ...process.env };
   delete env.CF_PAGES;
@@ -152,7 +152,6 @@ afterAll(async () => {
 
 describe('bundle', () => {
   it('should build the marketplace outputs from the data folder', async () => {
-    // an older cache file without photoBlurhashCache should be upgraded, not rejected
     write(fixture, '.build-cache/build-cache.json', { gitHistory: {}, colorCache: {} });
     process.chdir(fixture);
     delete process.env.CF_PAGES;
@@ -183,7 +182,6 @@ describe('bundle', () => {
     expect(pics.id).toBe(manifest.photo_packs.pics.id);
     for (const photo of pics.photos) expect(photo.blur_hash).toBeString();
 
-    // drafts are copied as raw data but not published in any index
     expect(readOut(fixture, 'dist/quote_packs/draft.json').id).toBeUndefined();
     expect(readOut(fixture, 'dist/featured.json')).toEqual({ title: 'T' });
 

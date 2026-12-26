@@ -51,6 +51,7 @@ export async function generatePhotoBlurhash(
   photoLimit: Limiter,
 ): Promise<string | null> {
   const cached = cache.photoBlurhashCache[photoUrl];
+
   if (cached && cached.fileHash === fileHash) {
     return cached.blurhash;
   }
@@ -139,6 +140,7 @@ export async function attachPhotoBlurhashes(
   for (const photo of photoPackFile.photos) {
     if (typeof photo === 'object' && photo !== null) {
       const url = (photo as PhotoEntry).url?.default;
+
       if (url && photoBlurhashes[url]) {
         (photo as PhotoEntry).blur_hash = photoBlurhashes[url];
       }

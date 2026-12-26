@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/widget.json",
   "name": "Example custom widget",
-  "description": "A new fact about cats every hour.",
+  "description": "A new cat fact, updated every hour.",
   "type": "widget",
   "author": "Mue",
   "version": "1.0.0",
