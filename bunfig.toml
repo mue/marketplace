@@ -1,0 +1,30 @@
+[fmt]
+printWidth = 100
+singleQuote = true
+
+[lint]
+typeAware = true
+ignorePatterns = ["dist/**", "coverage/**"]
+
+[lint.categories]
+correctness = "error"
+
+[lint.rules]
+"no-console" = ["warn", { allow = ["log", "warn", "error"] }]
+"no-var" = "error"
+"prefer-const" = "warn"
+"no-unused-vars" = ["warn", { argsIgnorePattern = "^_", ignoreRestSiblings = true }]
+"@typescript-eslint/no-explicit-any" = "warn"
+# On by default in bun lint
+"@typescript-eslint/no-unnecessary-type-assertion" = "off"
+"@typescript-eslint/no-unsafe-argument" = "off"
+"@typescript-eslint/no-unsafe-assignment" = "off"
+"@typescript-eslint/no-unsafe-call" = "off"
+"@typescript-eslint/no-unsafe-member-access" = "off"
+"@typescript-eslint/no-unsafe-return" = "off"
+"@typescript-eslint/only-throw-error" = "off"
+"@typescript-eslint/require-await" = "off"
+
+[[lint.overrides]]
+files = ["scripts/**/*.ts"]
+rules = { "@typescript-eslint/no-floating-promises" = "error" }

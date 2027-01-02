@@ -74,7 +74,7 @@ describe('widget icons', () => {
   });
 
   it('should refuse a name that is not in the list', () => {
-    expect(drawIcon('../../secret', '#f0a43a')).rejects.toThrow('no icon');
+    return expect(drawIcon('../../secret', '#f0a43a')).rejects.toThrow('no icon');
   });
 
   it('should tell dark colours from light ones', () => {

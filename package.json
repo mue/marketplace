@@ -10,14 +10,15 @@
   "author": "The Mue Authors (https://github.com/mue/marketplace/graphs/contributors)",
   "license": "MIT",
   "version": "1.0.0",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "build": "bun scripts/bundle.ts",
     "build:full": "bun scripts/bundle.ts --full",
-    "schema": "bun scripts/schema.ts && oxfmt schema",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "format": "oxfmt",
-    "format:check": "oxfmt --check",
+    "schema": "bun scripts/schema.ts && bun fmt schema",
+    "lint": "bun lint",
+    "lint:fix": "bun lint --fix",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
     "test": "bun test",
     "test:watch": "bun test --watch",
     "test:coverage": "bun test --coverage"
@@ -32,9 +33,6 @@
     "simple-git": "^3.36.0"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
-    "oxlint-tsgolint": "^7.1.2000"
+    "@types/bun": "^1.4.5"
   }
 }
